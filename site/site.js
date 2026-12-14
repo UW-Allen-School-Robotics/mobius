@@ -111,6 +111,7 @@ $("#kit").innerHTML = CATALOG.parts.map((g) => `<div><h3>${esc(g.name)}</h3><ul>
 // ---- the CAD model ----------------------------------------------------------------------------------
 // Autodesk's viewer is heavy and sets cookies, so it loads only when someone asks for it.
 $("#cad button").addEventListener("click", () => {
+  if (matchMedia("(pointer: coarse)").matches) return open($("#cad").dataset.touch, "_blank", "noopener");   // on a phone, the embedded viewer only offers its app
   const f = document.createElement("iframe");
   Object.assign(f, { src: $("#cad").dataset.src, title: "The MÖBIUS CAD model in Autodesk's viewer", allowFullscreen: true });
   $("#cad").replaceChildren(f);
