@@ -22,20 +22,18 @@
   <header class="hero">
     <div class="herotop">
       <div class="herotext">
-        <h1>Real Robots.<br>Real Parts.<br>No Resets.<sup class="star">*</sup></h1>
+        <h1>Real Robots.<br>Real Parts.<br>No Resets.</h1>
         <p class="lede">Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is a
           benchmark that resets itself. Four conveyors return each part to your robot, so trials run unattended.</p>
-        <p class="lede">A motorized turntable presents four task fixtures, from peg insertion to screw threading. Swap a quadrant to reproduce a task
-          from another benchmark or add your own.</p>
+        <p class="lede">A motorized turntable presents four task plates, so one unattended experiment can climb a ladder of difficulty. Swap a plate to
+          reproduce a task from another benchmark, or design your own.</p>
         <div class="claims">
           <span>Automated scoring and video</span>
           <span>Tasks from established benchmarks</span>
-          <span>Support for your own robot and policy<sup>*</sup></span>
+          <span>Support for your own robot and policy</span>
           <span>Open hardware design</span>
         </div>
-        <p class="fine"><sup>*</sup> MÖBIUS supports robots that can reach the belt and the turntable and can grasp the parts. A person sets it up, selects the
-          tasks and clears any jams. We are designing the first unit and have not built it yet. We posed
-          the animations by hand, and nothing in them is simulated.</p>
+        <p class="fine">We are designing the first unit and have not built it yet. We posed the animations by hand, and nothing in them is simulated.</p>
       </div>
       <figure class="film herofilm"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/run.webp" data-src="films/run.mp4" aria-label="An animation of MÖBIUS at work. The belts carry pegs round while two arms put a peg through a block. The table turns, one arm holds a sprung lid open and the other puts its peg in."></video>
         <button class="chip pause-all" type="button"></button></figure>
@@ -86,7 +84,8 @@
 
   <section class="panel" id="how" aria-labelledby="how-h">
     <header class="sechead"><h2 id="how-h">How it works</h2>
-      <p class="muted">The belts bring each part to your robot and take it away again. The turntable brings the next task.</p></header>
+      <p class="muted">The belts bring each part to your robot and take it away again. The turntable brings the next task.
+        A person sets it up, chooses the tasks and clears any jams. It works with any robot that can reach the belt and the turntable and can grasp the parts.</p></header>
     <div class="paths">
       <article class="pathcard">
         <img class="shot" src="img/insert.webp" width="1000" height="625" loading="lazy" alt="A gripper holds a rectangular peg above its hole. Two more pegs already stand in theirs.">
@@ -110,6 +109,10 @@
       <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> The peg that one drops rides round to the other.</figcaption></figure>
       <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp" data-src="films/mobile.mp4" aria-label="An animation of one mobile robot. It drops a peg, drives to the far side, meets the same peg there and does another task."></video><figcaption><b>One robot that drives round.</b> It meets the same peg on the far side and does another task.</figcaption></figure>
     </div>
+    <h3 class="subhead">Add a table that rolls and lifts</h3>
+    <p class="muted">The optional tabletop brings the arms and five inserts up level with the turntable. It stands on a standing-desk base with wheels, so it can move between labs and set its own height.
+      MÖBIUS also works without it. The table is a sketch for now.</p>
+    <img class="shot whole" src="img/table.webp" width="1600" height="900" loading="lazy" alt="MÖBIUS inside a wooden table on four lifting legs with wheels. Two arms work through an opening in the clear top. Five green inserts hold parts, a tool, a screw block, a tag reader and a motor with a lever.">
   </section>
 
   <section class="panel" id="experiment" aria-labelledby="exp-h">
@@ -209,6 +212,7 @@ look_at = { x = -70, y = 0, z = 0 }</code></pre>
     <div class="shelf" data-shelf="inserts" hidden>
       <p class="muted">An insert drops into a cut-out in the optional tabletop. No task needs one, because every task also works without the tabletop. The tabletop is
         still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/table.webp" data-src="films/table.mp4" aria-label="An animation of the optional table. It rolls in on its wheels, its legs lift it, and five inserts drop into the cut-outs in its top."></video><figcaption><b>The optional tabletop.</b> It rolls in, goes up, and takes five inserts. The table is a sketch.</figcaption></figure>
       <div class="cards" id="insert-cards"></div>
     </div>
     <div class="shelf" data-shelf="objects" hidden>
