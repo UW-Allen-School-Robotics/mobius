@@ -76,7 +76,13 @@ def pin_test(t, where, bad):
         if not (d / "entry.toml").exists():
             bad.append(f"{where}: no plate is called {plate!r}")
             continue
-        can = load(d / "entry.toml")["tasks"]
+        entry = load(d / "entry.toml")
+        if entry.get("passive"):                              # it only holds things, so it has no trials of its own
+            if "task" in q:
+                bad.append(f"{where}: quadrant {n}, {plate}, only holds things and has no task")
+            quadrants.append({"plate": plate, "shape": seen(d)})
+            continue
+        can = entry["tasks"]
         task = q.get("task") or (can[0] if len(can) == 1 else None)
         if task not in can:
             bad.append(f"{where}: quadrant {n}, {plate}, needs a task from {', '.join(can)}")
@@ -85,10 +91,10 @@ def pin_test(t, where, bad):
         if not steps:
             bad.append(f"{where}: the task {task} has no steps yet")
         quadrants.append({"plate": plate, "shape": seen(d), "task": task, "steps": [s["seen_by"] for s in steps]})
-    if all(q["plate"] == BLANK for q in quadrants):
-        bad.append(f"{where}: at least one quadrant needs a plate")
-    if quadrants and t["turning"] == "same" and quadrants[0]["plate"] == BLANK:
-        bad.append(f"{where}: the first quadrant stays in front, and it is blank")
+    if all("task" not in q for q in quadrants):
+        bad.append(f"{where}: at least one quadrant needs a plate with a task")
+    if quadrants and t["turning"] == "same" and "task" not in quadrants[0]:
+        bad.append(f"{where}: the first quadrant stays in front, and it has no task")
     objects = {}
     for o, n in t["objects"].items():
         d = ROOT / "catalog" / "objects" / o
@@ -99,7 +105,7 @@ def pin_test(t, where, bad):
         else:
             objects[o] = {"count": n, "shape": seen(d)}
     for q in quadrants:
-        if q["plate"] != BLANK and not set(load(ROOT / "catalog" / "plates" / q["plate"] / "entry.toml")["objects"]) & set(objects):
+        if "task" in q and not set(load(ROOT / "catalog" / "plates" / q["plate"] / "entry.toml")["objects"]) & set(objects):
             bad.append(f"{where}: none of these objects suits {q['plate']}")
     if t["turning"] not in TURNING:
         bad.append(f"{where}: turning is one of {', '.join(TURNING)}")

@@ -41,7 +41,7 @@ tabletop = false
 
 | Setting | What it means |
 |---|---|
-| `quadrants` | Four places. The first faces the robot, and the rest go anticlockwise from above. Use `"blank"` for an empty one. Name the task when a plate has more than one. |
+| `quadrants` | Four places. The first faces the robot, and the rest go anticlockwise from above. Use `"blank"` for an empty one. A plate that only holds things takes a place and has no trials. Name the task when a plate has more than one. |
 | `objects` | How many of each object ride the belts |
 | `turning` | `"same"` keeps the first quadrant in front. `"in order"` and `"random"` change it each trial. `"robot"` lets the robot ask for each turn. |
 | `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s. If the robot controls the belts, `rest_mm_s` is the top speed. |
