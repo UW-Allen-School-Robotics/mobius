@@ -8,7 +8,7 @@ $("#legend").innerHTML = CATALOG.levels.map((l) => `<span><i class="dot ${l}"></
 $("#task-table").innerHTML = `<thead><tr><th>Task</th><th>Skill</th><th>Arms</th><th>Closest task elsewhere</th><th>Status</th></tr></thead><tbody>` + CATALOG.tasks.map((t) => {
   const m = t.match, name = m && `${esc(m.benchmark)}, ${esc(m.task)}`;
   const plate = CATALOG.plates.find((p) => p.tasks.includes(t.id) && !p.clip);          // a plate with its own clip does not show the task's
-  return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="Watch: ${esc(t.name)}"><img src="clips/${t.id}.webp?v=${t.clip_version}" width="640" height="480" alt="" loading="lazy"></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
+  return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="See the plate for: ${esc(t.name)}"><video muted loop playsinline preload="none" width="640" height="480" tabindex="-1" aria-hidden="true" poster="clips/${t.id}.webp?v=${t.clip_version}" data-src="clips/${t.id}.mp4?v=${t.clip_version}"></video></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
     `<td>${m ? `${m.link ? `<a href="${esc(m.link)}" rel="noopener">${name}</a>` : name}<small>${esc(m.differs)}</small>` : t.easier_than ? `<span class="muted">The easy version of “${esc(CATALOG.tasks.find((o) => o.id === t.easier_than).name)}”</span>` : '<span class="muted">We found no close match</span>'}</td>` +
     `<td><span class="state"><i class="dot ${t.status.level}"></i>${t.status.proof && t.status.level !== "simulated" ? `<a href="${esc(t.status.proof.replace(/^site\//, ""))}">${LEVEL[t.status.level][0]}</a>` : LEVEL[t.status.level][0]}</span>${t.simulated ? `<small>A scripted policy finished ${t.simulated.successes} of ${t.simulated.trials} trials. The script knew where the peg was.</small>` : ""}</td></tr>`;
 }).join("") + "</tbody>";
@@ -31,7 +31,7 @@ $("#plate-cards").innerHTML = CATALOG.plates.map((p) => {
 // ---- the clips -----------------------------------------------------------------------------------
 // A clip loads when its card comes near, plays only on screen, and stops for the pause button and for people who ask for less motion.
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const near = new Set(), videos = [...document.querySelectorAll(".clip video, .film video")];
+const near = new Set(), videos = [...document.querySelectorAll(".withclip video, .clip video, .film video")];
 const run = () => { for (const v of videos) if (near.has(v) && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
 function show(card, id) {
   const v = card.querySelector("video"), say = card.querySelector(".caption"), own = TASK[id] ?? PLATE[id], lines = own.clip;
