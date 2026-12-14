@@ -45,7 +45,7 @@ main > * { min-width: 0; }
 .claims sup { color: var(--accent); }
 .herorender { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); }
 @media (max-width: 860px) { .herotop { grid-template-columns: minmax(0, 1fr); } .herorender { max-width: 520px; margin: 0 auto; } }
-.hero h1 { font-size: clamp(44px, 6.6vw, 84px); line-height: 0.92; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(36px, 5.2vw, 66px); line-height: 0.96; letter-spacing: -0.035em; }
 .lede { font-size: 18px; max-width: 62ch; }
 
 /* the moving sketches */
