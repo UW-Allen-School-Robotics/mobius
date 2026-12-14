@@ -189,6 +189,26 @@ const CATALOG = {
    ]
   },
   {
+   "id": "knowledge",
+   "group": "run",
+   "name": "Knowledge",
+   "question": "What does the robot know about a part?",
+   "settings": [
+    {
+     "id": "told",
+     "name": "Everything"
+    },
+    {
+     "id": "ask",
+     "name": "It can ask the reader"
+    },
+    {
+     "id": "task",
+     "name": "The task alone"
+    }
+   ]
+  },
+  {
    "id": "tool",
    "group": "run",
    "name": "Tool",

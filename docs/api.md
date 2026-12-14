@@ -184,6 +184,7 @@ The stream is a WebSocket at `/events`. Each event has a number, so `/events?aft
 | `signal` | The machine becomes ready, starts moving or stops on a fault | `ready`, `moving` or `fault` |
 | `table` | The table unlocks, turns or locks | The quadrant in front |
 | `belts` | The loop changes speed or stops | The new speed in mm/s, and who asked |
+| `asked` | The robot asks about a part | The object, and the facts that it got |
 | `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the object if known, and what to do |
 | `state` | The run starts, pauses, stops or ends | The new state, and who asked |
 
@@ -281,6 +282,7 @@ signals, whatever the setting.
 | `events` | Gates and tags as they happen, so the robot knows which part is coming |
 | `table` | Calls that [turn the table](turntable-api.md) |
 | `belts` | Calls that change the belts' speed or stop them |
+| `ask` | Facts about the part that it holds against the robot's own reader |
 
 The log keeps the setting beside the score, and two runs compare fairly only when it matches. Your experiment key always sees everything, so you can
 watch the camera during any run.
@@ -310,6 +312,27 @@ belts.speed(50)            # run again
 - **The log keeps every change.** A `belts` event holds the new speed and who asked for it.
 
 A policy that stops the belts for every pick has an easier task, so `may_use` is part of the test's code.
+
+## Let the robot ask about a part
+
+Two parts can look the same and still belong in different places. An optional NFC reader lets the robot find out, if the experiment allows it with
+`may_use = ["task", "ask"]`. The robot holds the part against the reader and asks.
+
+```python
+facts = cell.reader.ask()          # None if no part is at the reader
+if facts:
+    place(part, facts["goes_to"])
+```
+
+```json
+{ "goes_to": "lid-quadrant", "handle_with": "care" }
+```
+
+- **The experiment file says what each part is.** It lists the facts for every tagged part, and the robot gets only those.
+- **The robot never sees the tag's own number,** so it can't learn the answers by heart from one run to the next.
+- **Asking costs time.** The trial's clock keeps running, and the log holds an `asked` event for every question.
+
+This sets how much the robot knows. It can be told everything, it can ask, or it can get the task alone. The reader is in design, and nobody has tested it yet.
 
 ## When something goes wrong
 

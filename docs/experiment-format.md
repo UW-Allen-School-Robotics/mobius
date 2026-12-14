@@ -45,10 +45,18 @@ tabletop = false
 | `objects` | How many of each object ride the belts |
 | `turning` | `"same"` keeps the first quadrant in front. `"in order"` and `"random"` change it each trial. `"robot"` lets the robot ask for each turn. |
 | `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s. If the robot controls the belts, `rest_mm_s` is the top speed. |
-| `may_use` | What the robot receives: `"task"`, and `"camera"`, `"events"`, `"table"` or `"belts"` if you add them |
+| `may_use` | What the robot receives: `"task"`, and `"camera"`, `"events"`, `"table"`, `"belts"` or `"ask"` if you add them |
 | `tabletop` | Whether the optional tabletop is fitted |
 | `inserts` | Inserts in the tabletop, each with its `id` and `slot`. The catalog has none yet. |
 | `tools` | Tools the robot may pick up, each with its `id` and its place. The catalog has none yet. |
+
+If the robot can ask about a part, list what it may learn. Name each tagged part after its object, with a number:
+
+```toml
+[test.facts]
+round-peg-1 = { goes_to = "lid-quadrant" }
+round-peg-2 = { goes_to = "shapes-quadrant", handle_with = "care" }
+```
 
 ## Each test has a code
 

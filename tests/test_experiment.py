@@ -26,7 +26,7 @@ def test_the_name_does_not_change_the_code():
     assert x.code(pin()[0]) == x.code(pin(name="Another name", summary="Other words")[0])
 
 
-@pytest.mark.parametrize("change", [dict(trials=200), dict(time_limit_s=30), dict(turning="in order"), dict(belt=dict(pick_mm_s=25, rest_mm_s=50)), dict(may_use=["task", "camera"]), dict(may_use=["task", "belts"]), dict(tabletop=True),
+@pytest.mark.parametrize("change", [dict(trials=200), dict(time_limit_s=30), dict(turning="in order"), dict(belt=dict(pick_mm_s=25, rest_mm_s=50)), dict(may_use=["task", "camera"]), dict(may_use=["task", "belts"]), dict(may_use=["task", "ask"], facts={"round-peg-1": {"goes_to": "lid-quadrant"}}), dict(tabletop=True),
                                     dict(objects={"round-peg": 3, "hexagon-peg": 2, "rectangle-peg": 2}), dict(quadrants=["fmb-quadrant", "shapes-quadrant", "blank", "blank"])])
 def test_every_condition_changes_the_code(change):
     test, bad = pin(**change)
@@ -34,7 +34,7 @@ def test_every_condition_changes_the_code(change):
 
 
 @pytest.mark.parametrize("change, says", [(dict(quadrants=["fmb-quadrant"]), "four quadrants"), (dict(quadrants=["nothing", "blank", "blank", "blank"]), "no plate"), (dict(objects={"headless-screw": 2}), "suits"), (dict(objects={"round-peg": 0}), "how many"),
-                                         (dict(turning="robot"), "table"), (dict(inserts=[{"id": "kit"}]), "tabletop"), (dict(quadrants=["drawer-quadrant", "blank", "blank", "blank"], objects={"round-peg": 1}), "needs a task"), (dict(speed=3), "not a setting")])
+                                         (dict(turning="robot"), "table"), (dict(inserts=[{"id": "kit"}]), "tabletop"), (dict(quadrants=["drawer-quadrant", "blank", "blank", "blank"], objects={"round-peg": 1}), "needs a task"), (dict(speed=3), "not a setting"), (dict(may_use=["task", "ask"]), "go together"), (dict(may_use=["task", "ask"], facts={"ball-1": {"goes_to": "bin"}}), "an object's name")])
 def test_the_checker_refuses(change, says):
     test, bad = pin(**change)
     assert test is None and any(says in b for b in bad), bad

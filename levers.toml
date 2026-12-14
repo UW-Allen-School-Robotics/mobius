@@ -65,6 +65,13 @@ question = "How do two arms share a part?"
 settings = [{ id = "tray", name = "Through a tray" }, { id = "hands", name = "Hand to hand" }]
 
 [[lever]]
+id = "knowledge"
+group = "run"
+name = "Knowledge"
+question = "What does the robot know about a part?"
+settings = [{ id = "told", name = "Everything" }, { id = "ask", name = "It can ask the reader" }, { id = "task", name = "The task alone" }]
+
+[[lever]]
 id = "tool"
 group = "run"
 name = "Tool"
