@@ -1,9 +1,9 @@
 {
  "standard": 1,
- "sha256": "db94596a53cff266e6b7a27914655d0ef437ead9dac1a7c8a29b59bc8c1378e5",
+ "sha256": "8d8baf5a846090185c9f478731d5b3fd338fd259a3f8eacbf4ff7dd8e9d0554d",
  "shape": {
-  "plate.step": "4852f06a406e",
-  "lid.step": "11300071dec4",
+  "plate.step": "8cb81eceb3fc",
+  "lid.step": "666a0fa044a3",
   "shutter.step": "09d40e096bab",
   "crank.step": "1bfdc1c7cfe2",
   "knob.step": "8c679105911b"
