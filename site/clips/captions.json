@@ -341,5 +341,38 @@
     "say": "Then the part goes through the plain hole"
    }
   ]
+ },
+ "squeeze": {
+  "seconds": 10.9,
+  "captions": [
+   {
+    "at": 0,
+    "say": "This soft part is too wide for its hole"
+   },
+   {
+    "at": 1.0,
+    "say": "Squeeze it too little, and it stays too wide"
+   },
+   {
+    "at": 2.35,
+    "say": "Squeeze it too much, and it gets too long"
+   },
+   {
+    "at": 3.85,
+    "say": "Squeeze it just right, and it goes in"
+   },
+   {
+    "at": 5.65,
+    "say": "Let go, and it springs open and falls"
+   },
+   {
+    "at": 6.65,
+    "say": "The second part has springy arms"
+   },
+   {
+    "at": 7.65,
+    "say": "Squeeze its top, and its feet close"
+   }
+  ]
  }
 }

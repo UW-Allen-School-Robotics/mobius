@@ -1,0 +1,15 @@
+name = "Squeeze a soft part through"
+order = 15
+summary = "A soft part is too wide for its hole. The robot lines it up and squeezes it by the right amount, and it goes through."
+skill = "Handling soft parts"
+arms = 1
+levers = { path = "drop", release = "none" }
+steps = [
+  { do = "Pick the soft part", seen_by = "camera" },
+  { do = "Line it up and squeeze it", seen_by = "camera" },
+  { do = "Lower it through and let go", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/squeeze-cad.webp"

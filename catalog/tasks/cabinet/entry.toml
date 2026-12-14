@@ -1,5 +1,5 @@
 name = "Put a part away in a cabinet"
-order = 15
+order = 18
 summary = "The robot opens a side-hinged door, lays the part on the shelf that the task names and shuts the door. Shutting it drops the part into the chute."
 skill = "Steps in order"
 arms = 1

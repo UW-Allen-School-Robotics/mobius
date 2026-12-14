@@ -11,8 +11,8 @@ steps = [
 ]
 
 [status]
-level = "sketch"
-proof = "site/img/sketch-box-drawer.webp"
+level = "cad"
+proof = "site/img/box-drawer-cad.webp"
 
 [match]
 benchmark = "RLBench"
