@@ -1221,7 +1221,7 @@ const CATALOG = {
    },
    "steps": [
     {
-     "do": "Open the door by its knob",
+     "do": "Open the door by its handle",
      "seen_by": "camera"
     },
     {
@@ -1238,8 +1238,8 @@ const CATALOG = {
     }
    ],
    "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-cabinet.webp"
+    "level": "cad",
+    "proof": "site/img/cabinet-cad.webp"
    },
    "match": {
     "benchmark": "RLBench",
@@ -1249,7 +1249,7 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet",
-   "picture": "img/task-cabinet.webp?v=b7a0d475"
+   "picture": "img/task-cabinet.webp?v=6875061f"
   },
   {
    "name": "Steer through a 3D maze",
@@ -1277,11 +1277,11 @@ const CATALOG = {
     }
    ],
    "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-maze-3d.webp"
+    "level": "cad",
+    "proof": "site/img/maze-3d-cad.webp"
    },
    "id": "maze-3d",
-   "picture": "img/task-maze-3d.webp?v=33d8d646"
+   "picture": "img/task-maze-3d.webp?v=1d182288"
   }
  ],
  "plates": [
@@ -2543,8 +2543,9 @@ const CATALOG = {
     },
     {
      "qty": 4,
-     "name": "Roller encoder",
-     "detail": "Same Sky AMT102-V"
+     "name": "Belt sensor",
+     "detail": "M5Stack Unit OP180. It counts the slots of a small wheel under each belt.",
+     "link": "https://docs.m5stack.com/en/unit/Unit_OP180"
     }
    ]
   },
@@ -2717,33 +2718,39 @@ const CATALOG = {
    "parts": [
     {
      "qty": 1,
-     "name": "Pimoroni Servo 2040",
-     "detail": "It runs the belts, the turntable and the sensors.",
-     "link": "https://www.adafruit.com/product/5437"
+     "name": "M5Stack StamPLC",
+     "detail": "The controller. It runs the belts, the turntable and the sensors.",
+     "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381"
     },
     {
      "qty": 1,
-     "name": "I2C hub",
-     "detail": "Adafruit 5626, one port for each tag reader",
-     "link": "https://www.adafruit.com/product/5626"
+     "name": "M5Stack Unit 8Servos2-I2C",
+     "detail": "It drives the belts' controllers and the two servos.",
+     "link": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C"
     },
     {
      "qty": 1,
-     "name": "16-input board",
-     "detail": "Adafruit 5346. It reads the chute's light beams.",
-     "link": "https://www.adafruit.com/product/5346"
+     "name": "M5Stack Unit PaHub v2.1",
+     "detail": "One port for each tag reader",
+     "link": "https://docs.m5stack.com/en/unit/Unit_PaHub_v2.1"
     },
     {
      "qty": 1,
-     "name": "5 V regulator",
-     "detail": "Pololu 2851. It powers the two servos.",
-     "link": "https://www.pololu.com/product/2851"
+     "name": "M5Stack Unit PbHub v1.1",
+     "detail": "It connects the belt sensors and the status light.",
+     "link": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1"
+    },
+    {
+     "qty": 11,
+     "name": "Grove cable",
+     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, two of 1 m and four of 2 m.",
+     "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064"
     },
     {
      "qty": 1,
      "name": "Status light",
-     "detail": "Adafruit 1586. It shows ready, moving and fault.",
-     "link": "https://www.adafruit.com/product/1586"
+     "detail": "M5Stack Unit NeoHEX. It shows ready, moving and fault.",
+     "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754"
     },
     {
      "qty": 1,
@@ -2764,7 +2771,7 @@ const CATALOG = {
      "link": "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501"
     },
     {
-     "qty": 6,
+     "qty": 5,
      "name": "Terminal strip",
      "detail": "Phoenix Contact PTFIX 18X2,5",
      "link": "https://www.phoenixcontact.com/us/products/3273308/pdf"
