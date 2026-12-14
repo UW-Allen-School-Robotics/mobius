@@ -1,0 +1,11 @@
+# A test on the scoreboard. Changing anything but its name and summary makes it a new test with a new code.
+name = "Drop"
+summary = "Put each peg through its own hole. The holes are shallow."
+quadrants = ["shapes-quadrant", "blank", "blank", "blank"]   # from the front, counted anticlockwise from above
+objects = { round-peg = 2, hexagon-peg = 2, rectangle-peg = 2 }
+turning = "same"
+belt = { pick_mm_s = 0, rest_mm_s = 50 }
+time_limit_s = 60
+trials = 400
+may_use = ["task"]
+tabletop = false

@@ -1,0 +1,30 @@
+{
+ "sha256": "8409e1e0f38d53767a9e28675b40c3c7de204cde2f527e582e9a9b207947fecc",
+ "shape": {
+  "object.step": "4f91c7096e2f"
+ },
+ "ok": true,
+ "size": [
+  60.0,
+  32.4,
+  20.9
+ ],
+ "grams": 52,
+ "rules": [
+  {
+   "rule": "One valid solid",
+   "ok": true,
+   "say": "The file holds 1 solid."
+  },
+  {
+   "rule": "It is short enough for the chute",
+   "ok": true,
+   "say": "Its longest side is 60.0 mm. The limit is 60 mm."
+  },
+  {
+   "rule": "It fits the chute's opening",
+   "ok": true,
+   "say": "Its next side is 32.4 mm. The opening is 44 mm wide."
+  }
+ ]
+}

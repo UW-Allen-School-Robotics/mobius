@@ -1,0 +1,15 @@
+name = "Drawer quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A drawer covers the hole. The drawer's own hole lines up only in the last 3 mm of the pull. Add a spring to make it shut by itself. Take the roof off to put the part in first."
+tasks = ["drawer", "drawer-hold"]
+objects = ["round-peg"]
+hardware = ["Two 4 mm steel pins", "For the sprung drawer: one Lee Spring LEM045B 13 M and two M3 × 16 button-head screws"]
+print = "PETG"
+license = "CC-BY-4.0"
+extra_files = ["drawer.step", "drawer_print.stl", "roof.step", "roof_print.stl"]
+
+[status]
+level = "cad"
+proof = "check.json"

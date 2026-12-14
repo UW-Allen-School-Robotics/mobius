@@ -1,0 +1,22 @@
+name = "Hold a drawer open"
+order = 12
+summary = "One arm holds a sprung drawer open while the other puts the part in. The drawer shuts by itself."
+skill = "Two arms at once"
+arms = 2
+levers = { path = "drop", drawer = "spring", release = "none" }
+steps = [
+  { do = "Pick the part", seen_by = "camera" },
+  { do = "Hold the drawer open", seen_by = "camera" },
+  { do = "Put the part through", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/drawer-spring-cad.webp"
+
+[match]
+benchmark = "DuoBench"
+task = "Spring-Door"
+kind = "skill"
+differs = "Their task holds a sprung microwave door, in simulation."
+link = "https://duobench.github.io/"

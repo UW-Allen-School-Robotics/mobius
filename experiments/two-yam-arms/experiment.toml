@@ -1,0 +1,57 @@
+# Our own setup, as designed. Nothing here has been built or measured yet.
+schema = "mobius-experiment/1"
+name = "Two YAM arms on the Peg test"
+by = "The MÖBIUS Authors"
+runs_on = "real"                        # or "sim"
+use_test = "peg"                        # or write your own under [test]
+seed = 1
+
+[robot]
+name = "Two YAM arms"
+policy = "not chosen yet"
+version = "none"
+trained_on_this_test = false
+
+[[robot.arm]]
+id = "left"
+model = "I2RT YAM"
+gripper = "I2RT linear_4310"
+side = "front"
+base = { x = -554, y = 150, z = 250, yaw = 0 }
+known = "design"
+
+[[robot.arm]]
+id = "right"
+model = "I2RT YAM"
+gripper = "I2RT linear_4310"
+side = "front"
+base = { x = -554, y = -150, z = 250, yaw = 0 }
+known = "design"
+
+[[robot.camera]]
+id = "left wrist"
+model = "Intel RealSense D405"
+on = "left"
+mount = "I2RT's D405 bracket"
+
+[[robot.camera]]
+id = "right wrist"
+model = "Intel RealSense D405"
+on = "right"
+mount = "I2RT's D405 bracket"
+
+[[robot.camera]]
+id = "top"
+model = "Intel RealSense D435"
+on = "scene"
+at = { x = -654, y = 0, z = 900 }
+look_at = { x = -134, y = 0, z = 0 }
+image = [640, 360]
+fps = 30
+fov_deg = 69
+known = "estimated"
+
+[machine]
+id = ""                                 # which MÖBIUS ran it
+software = ""
+calibration = ""

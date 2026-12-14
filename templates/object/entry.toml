@@ -1,0 +1,11 @@
+# Copy this folder to catalog/objects/<your-object>/ and put your CAD beside it as object.step. First look for an object you can reuse.
+name = "My object"
+by = "Your name or your lab"
+summary = "Its size and what makes it different."
+print = "The plastic and which way up"
+license = "CC-BY-4.0"
+# show_side = 0                    # if the picture hides something: which side to show, in degrees round from +X
+
+[status]
+level = "cad"                      # cad, built or tested
+proof = "check.json"

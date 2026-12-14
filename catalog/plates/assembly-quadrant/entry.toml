@@ -1,0 +1,16 @@
+name = "Assembly quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "The robot pushes a finished piece along a track to the hole. A loose or half-screwed part sits too low, so a solid step stops it."
+tasks = ["assemble"]
+objects = ["headless-screw", "tapped-block"]
+hardware = ["Two 4 mm steel pins"]
+way_in = "The sliding frame carries the part in from the side."
+print = "PETG, with supports under the step near the middle"
+license = "CC-BY-4.0"
+extra_files = ["frame.step", "frame_print.stl"]
+
+[status]
+level = "cad"
+proof = "check.json"

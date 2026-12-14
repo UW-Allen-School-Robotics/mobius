@@ -1,0 +1,68 @@
+# The parts for one MÖBIUS with one robot side. The site shows this list under "Build it".
+
+[[group]]
+name = "Belts"
+parts = [
+  { qty = 4, name = "Desktop belt conveyor", detail = "4 in wide belt with variable speed", link = "https://www.amazon.com/Moonshan-Step-Less-Adjustment-Packaging-Production/dp/B0D945H8TG" },
+  { qty = 4, name = "Motor controller", detail = "ServoCity 1x5A, 6 to 24 V", link = "https://www.servocity.com/1x5a-motor-controller-6-24v-input-9a-burst/" },
+  { qty = 4, name = "Roller encoder", detail = "Same Sky AMT102-V" },
+]
+
+[[group]]
+name = "Frame"
+parts = [
+  { qty = 1, name = "Plywood board", detail = "18 mm birch, 1220 × 762 mm" },
+  { qty = 2, name = "goBILDA U-channel, 384 mm", detail = "1120 Series, 15 hole", link = "https://www.gobilda.com/1120-series-u-channel-15-hole-384mm-length/" },
+  { qty = 4, name = "goBILDA U-channel, 288 mm", detail = "1120 Series, 11 hole", link = "https://www.gobilda.com/1120-series-u-channel-11-hole-288mm-length/" },
+  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2", link = "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/" },
+]
+
+[[group]]
+name = "Turntable"
+parts = [
+  { qty = 1, name = "goBILDA gear-driven turret", detail = "2.75:1, 105 mm bore", link = "https://www.servocity.com/gear-driven-turret-2-75-1-ratio-105mm-id/" },
+  { qty = 1, name = "goBILDA 5-turn servo", detail = "2000-0025-0502. It turns the deck.", link = "https://www.gobilda.com/2000-series-5-turn-dual-mode-servo-25-2-torque/" },
+  { qty = 1, name = "goBILDA compact ServoBlock", detail = "It holds the servo.", link = "https://www.gobilda.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/" },
+  { qty = 4, name = "goRAIL post, 216 mm", detail = "1109-0024-0216", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
+  { qty = 1, name = "FEETECH FS90 servo", detail = "It unlocks the deck.", link = "https://www.pololu.com/product/2818" },
+  { qty = 4, name = "M5 × 10 thumbscrew", detail = "One for each quadrant" },
+]
+
+[[group]]
+name = "Sensors"
+parts = [
+  { qty = 1, name = "Raspberry Pi Camera Module 3", detail = "It films every run from above.", link = "https://www.raspberrypi.com/products/camera-module-3/" },
+  { qty = 1, name = "goRAIL camera post, 912 mm", detail = "It stands still while the deck turns.", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
+  { qty = 1, name = "Camera extension kit", detail = "Arducam, for a long cable to the camera", link = "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/" },
+  { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
+  { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916" },
+  { qty = 50, name = "NFC tag, 12 × 19 mm", detail = "NTAG213, two for each object", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
+  { qty = 1, name = "Lever switch", detail = "Pololu 1402. It shows that the deck is locked.", link = "https://www.pololu.com/product/1402" },
+]
+
+[[group]]
+name = "Control"
+parts = [
+  { qty = 1, name = "Pimoroni Servo 2040", detail = "It runs the belts, the turntable and the sensors.", link = "https://www.adafruit.com/product/5437" },
+  { qty = 1, name = "I2C hub", detail = "Adafruit 5626, one port for each tag reader", link = "https://www.adafruit.com/product/5626" },
+  { qty = 1, name = "16-input board", detail = "Adafruit 5346. It reads the chute's light beams.", link = "https://www.adafruit.com/product/5346" },
+  { qty = 1, name = "5 V regulator", detail = "Pololu 2851. It powers the two servos.", link = "https://www.pololu.com/product/2851" },
+  { qty = 1, name = "Status light", detail = "Adafruit 1586. It shows ready, moving and fault.", link = "https://www.adafruit.com/product/1586" },
+  { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
+  { qty = 1, name = "7-inch touch screen", detail = "Raspberry Pi Touch Display 2", link = "https://www.raspberrypi.com/products/touch-display-2/" },
+  { qty = 1, name = "Emergency stop button", detail = "Schneider XB5AS8445, with a 24 V relay", link = "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501" },
+  { qty = 6, name = "Terminal strip", detail = "Phoenix Contact PTFIX 18X2,5", link = "https://www.phoenixcontact.com/us/products/3273308/pdf" },
+  { qty = 1, name = "Raspberry Pi power supply", detail = "27 W, USB-C", link = "https://www.raspberrypi.com/products/27w-power-supply/" },
+  { qty = 1, name = "24 V power supply", detail = "Sealed desktop supply of about 150 W" },
+]
+
+[[group]]
+name = "Printed and cut"
+parts = [
+  { qty = 4, name = "Corner block and scoop", detail = "PETG, for a 256 mm print bed" },
+  { qty = 1, name = "Covered chute", detail = "PETG, in four pieces" },
+  { qty = 4, name = "Task quadrant", detail = "PETG, for a 256 mm print bed" },
+  { qty = 1, name = "Clear fence", detail = "6 mm cast acrylic, for a 400 × 300 mm laser bed" },
+  { qty = 1, name = "Clear inner wall", detail = "3 mm cast acrylic, in four pieces" },
+  { qty = 1, name = "Control box", detail = "Six 6 mm panels on ten printed parts" },
+]

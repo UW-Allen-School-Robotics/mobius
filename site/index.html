@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MÖBIUS: a manipulation benchmark that resets itself</title>
+<meta name="description" content="MÖBIUS is a real-world manipulation benchmark that resets itself, so you can evaluate a policy on hardware unattended.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="#top"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks">
+    <a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#experiment">Run an experiment</a><a href="#scores">Scoreboard</a><a href="#plates">Plates</a><a href="#design">Add yours</a><a href="#build">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a>
+  </span>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="herotop">
+      <div class="herotext">
+        <h1>Real Robots.<br>Real Parts.<br>No Resets.<sup class="star">*</sup></h1>
+        <p class="lede">Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is a
+          benchmark that resets itself. Four conveyors return each part to your robot, so trials run unattended.</p>
+        <p class="lede">A motorized turntable presents four task fixtures, from peg insertion to screw threading. Swap a quadrant to reproduce a task
+          from another benchmark or add your own.</p>
+        <div class="claims">
+          <span>Automated scoring and video</span>
+          <span>Tasks from established benchmarks</span>
+          <span>Support for your own robot and policy<sup>*</sup></span>
+          <span>Open hardware design</span>
+        </div>
+        <p class="fine"><sup>*</sup> MÖBIUS supports robots that can reach the belt and the turntable and can grasp the parts. A person sets it up, selects the
+          tasks and clears any jams. We are designing the first unit and have not built it yet.</p>
+      </div>
+      <img class="herorender" src="img/hero.webp" width="1400" height="1176"
+           alt="Two robot arms work at MÖBIUS. One lifts a part off a belt, and the other lowers a part into the turntable.">
+    </div>
+    <div class="sketches">
+      <figure class="sketch tall">
+        <figcaption><h2>Evaluate any robot on the same tasks</h2>
+          <p>Your robot picks a part from the belt and inserts it into the task fixture. The conveyors return the part, and
+            the next trial begins.</p></figcaption>
+        <svg id="sk-loop" viewBox="-345 -462 690 1110" role="img" aria-label="MÖBIUS from above. Parts ride four belts round a square. Two arms pick each part and put it through the turntable, and a chute returns it to the belts. Light beams, tag readers and a camera watch them."></svg>
+        <div class="senses">
+          <h3>Automated scoring and jam detection</h3>
+          <ol>
+            <li class="b1"><b>Break-beam sensors</b> detect each part as it drops through a hole and passes a corner.</li>
+            <li class="b2"><b>NFC readers</b> identify the part by its embedded tag. A success counts only when the beam and the tag agree.</li>
+            <li class="b3"><b>An overhead camera</b> records every trial and locates each part.</li>
+          </ol>
+          <p>A blocked beam, or a part that misses its next beam, signals a jam. MÖBIUS stops the belts and logs the
+            location.</p>
+        </div>
+      </figure>
+      <figure class="sketch">
+        <figcaption><h2>Run tasks from other benchmarks</h2>
+          <p>A quarter turn brings the next task fixture to your robot.</p></figcaption>
+        <svg id="sk-turn" viewBox="-290 -204 580 432" role="img" aria-label="The turntable from above. It makes a quarter turn, and a different task comes to the front."></svg>
+        <p class="say" id="sk-turn-say"></p>
+      </figure>
+      <figure class="sketch">
+        <figcaption><h2>Change the task and keep the same setup</h2>
+          <p>Every quadrant shares one mounting interface, so yours fits too.</p></figcaption>
+        <svg id="sk-swap" viewBox="-204 -204 640 408" role="img" aria-label="One quadrant of the turntable comes off, and a different one takes its place."></svg>
+        <p class="say" id="sk-swap-say"></p>
+      </figure>
+    </div>
+    <p class="skline"><button class="chip" id="sk-pause" type="button"></button></p>
+  </header>
+
+  <section class="panel" id="tasks" aria-labelledby="tasks-h">
+    <header class="sechead">
+      <h2 id="tasks-h">What you can test</h2>
+      <p class="muted">Each task fits on one quadrant of the turntable. Most of them have a close counterpart in an established
+        benchmark.</p>
+    </header>
+    <div class="legend" id="legend"></div>
+    <div class="tablewrap"><table class="tasks" id="task-table"></table></div>
+    <p class="fine">A task here gives you a score that is easier to compare. It does not give you the other benchmark's official score.</p>
+  </section>
+
+  <section class="panel" id="how" aria-labelledby="how-h">
+    <header class="sechead"><h2 id="how-h">How it works</h2></header>
+    <div class="paths">
+      <article class="pathcard">
+        <img class="shot" src="img/insert.webp" width="1000" height="625" loading="lazy" alt="A gripper holds a rectangular peg above its hole. Two more pegs already stand in theirs.">
+        <span class="pathtag">The record</span>
+        <h3>Every trial leaves a record</h3>
+        <p>MÖBIUS saves the time, the part, the hole and the video of every trial. You can look up any score and watch what
+          happened.</p>
+        <div class="flow"><span>Trial</span><i></i><span>Time, part and hole</span><i></i><span>Video</span><i></i><span class="me">Run log</span></div>
+      </article>
+      <article class="pathcard">
+        <img class="shot" src="img/robot.webp" width="1000" height="625" loading="lazy" alt="Two robot arms reach over the clear fence to the belt and the turntable.">
+        <span class="pathtag b">Your robot</span>
+        <h3>Your robot keeps its own controller and cameras</h3>
+        <p>MÖBIUS sends your robot the next task over the network and records what happens. Your robot decides how to do it. A
+          second robot can work from the opposite side at the same time.</p>
+        <div class="flow"><span class="me">MÖBIUS</span><i></i><span>Next task</span><i></i><span>Your robot</span><i></i><span>Run log</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="experiment" aria-labelledby="exp-h">
+    <header class="sechead">
+      <h2 id="exp-h">Set up an experiment</h2>
+      <p class="muted">An experiment is a set of tasks, a set of fixed conditions and a number of trials.</p>
+    </header>
+    <div class="split">
+      <ol class="steps">
+        <li><b>Choose the tasks.</b> Fit four quadrants. Use the same task four times, or mix them.</li>
+        <li><b>Load the objects.</b> Print the objects that each quadrant lists, add their NFC tags and place them on the belts.</li>
+        <li><b>Fix the conditions.</b> Use the same settings for every policy that you compare.</li>
+        <li><b>Connect your robot.</b> It receives each task over the network and runs your policy on its own controller.</li>
+        <li><b>Start the run.</b> MÖBIUS presents each task, scores the trial and returns the part.</li>
+        <li><b>Compare the results.</b> The run log holds the outcome, time and video of every trial.</li>
+      </ol>
+      <div class="tablewrap"><table class="spec">
+        <thead><tr><th>Condition</th><th>Your choice</th></tr></thead>
+        <tbody>
+          <tr><td>Tasks</td><td>One quadrant for each quarter of the turntable</td></tr>
+          <tr><td>Objects</td><td>The parts on the belts, and the number of each</td></tr>
+          <tr><td>Task order</td><td>One task throughout, a fixed order, a random order, or the robot's choice</td></tr>
+          <tr><td>Belt speed</td><td>Stopped during each pick, or any speed in mm/s</td></tr>
+          <tr><td>Trials</td><td>The number of trials, and the time limit for each one</td></tr>
+          <tr><td>Robot's inputs</td><td>The task alone, or also the overhead camera, the sensor events and the turntable</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h3 class="subhead">One file describes all of it</h3>
+    <div class="split">
+      <div class="filetext">
+        <p>The experiment file names every quadrant, object, arm and camera. It gives every position in one coordinate system. MÖBIUS
+          checks the file, records the exact version of each design and gives the test a short code. Two labs with the same code ran the
+          same test.</p>
+        <pre class="code"><code>[test]
+quadrants = ["fmb-quadrant", "blank", "blank", "blank"]
+objects   = { round-peg = 2, hexagon-peg = 2, rectangle-peg = 2 }
+trials    = 400
+
+[[robot.arm]]
+id    = "left"
+model = "I2RT YAM"
+base  = { x = -554, y = 150, z = 250, yaw = 0 }
+
+[[robot.camera]]
+id      = "top"
+model   = "Intel RealSense D435"
+on      = "scene"
+at      = { x = -654, y = 0, z = 900 }
+look_at = { x = -134, y = 0, z = 0 }</code></pre>
+        <p class="muted">Every position is in millimetres. The origin is the centre of the four belts, on top of the board.</p>
+        <div class="get" id="setup-files"></div>
+      </div>
+      <figure class="setup"><img id="setup-map" alt="" loading="lazy"><figcaption class="muted" id="setup-note"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel" id="scores" aria-labelledby="sc-h">
+    <header class="sechead">
+      <h2 id="sc-h">Scoreboard</h2>
+      <p class="muted">Each test has its own table and its own code. Two scores share a table only when the tasks, the objects and every
+        condition match. The robot and its cameras can differ.</p>
+    </header>
+    <div class="chips" role="group" aria-label="Which runs to show" id="score-kind"></div>
+    <div class="boards" id="boards"></div>
+    <p class="fine">MÖBIUS computes every score from the run's log, and nobody types one in. Progress is the average share of
+      a task's steps that the robot completes. The range under each success rate is a 95% confidence interval. Robots share a place when their
+      intervals overlap.</p>
+  </section>
+
+  <section class="panel" id="plates" aria-labelledby="pl-h">
+    <header class="sechead">
+      <h2 id="pl-h">Task plates</h2>
+      <p class="muted">A plate is the part of the turntable that your robot works on. Download one, print it and fit it. Every plate here
+        passed the same fit check.</p>
+    </header>
+    <div class="cards" id="plate-cards"></div>
+    <h3 class="subhead">Objects</h3>
+    <p class="muted">Your robot handles these parts. Several plates share the same ones, so you print them once.</p>
+    <div class="cards small" id="object-cards"></div>
+    <h3 class="subhead">Plates we would like to see</h3>
+    <p class="muted">We have sketched these tasks, and nobody has designed their plates yet.</p>
+    <div class="wanted" id="wanted"></div>
+  </section>
+
+  <section class="panel" id="design" aria-labelledby="des-h">
+    <header class="sechead">
+      <h2 id="des-h">Add your own plate</h2>
+      <p class="muted">Start from a blank that already fits the turntable. You design only the part that your robot touches.</p>
+    </header>
+    <div class="split">
+      <div>
+        <img class="shot" src="img/blanks.webp" width="1000" height="625" loading="lazy" alt="One quadrant lifts off the turntable.">
+      </div>
+      <div style="display:grid;gap:14px">
+        <ol class="steps">
+          <li>Download a blank and open it in your CAD software.</li>
+          <li>Cut your task into it. Keep to the sizes in the table.</li>
+          <li><a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/CONTRIBUTING.md" rel="noopener">Run the fit check.</a> It tells you what to change if the plate does not fit.</li>
+          <li>Print it, hook it under the middle of the turntable and tighten one thumbscrew.</li>
+          <li>Open a pull request with your plate, so other labs can run it.</li>
+        </ol>
+        <div class="files">
+          <a class="file" href="files/blank-quadrant.step" download><b>Blank quadrant</b><small>STEP, for one task</small></a>
+          <a class="file" href="files/blank-deck.step" download><b>Blank deck</b><small>STEP, the whole circle in one piece</small></a>
+        </div>
+      </div>
+    </div>
+    <h3 class="subhead">The plate standard</h3>
+    <div class="tablewrap"><table class="spec">
+      <thead><tr><th>What</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>Outline</td><td>A quarter of a 390 mm circle, 10 mm thick</td></tr>
+        <tr><td>Hole positions</td><td>154 mm from the centre, at +48, 0 and −48 mm across</td></tr>
+        <tr><td>Chute opening</td><td>44 mm wide under the holes</td></tr>
+        <tr><td>Longest part</td><td>60 mm</td></tr>
+        <tr><td>Space above</td><td>100 mm high, from 120 mm out to the edge</td></tr>
+        <tr><td>Space below</td><td>14 mm at the 0 and −48 mm holes, and none anywhere else</td></tr>
+        <tr><td>Flat ring</td><td>A flat underside from 188 mm out to the edge</td></tr>
+        <tr><td>Fixings</td><td>Two 6 mm pins and one M5 thumbscrew, already in the blanks</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="build" aria-labelledby="build-h">
+    <header class="sechead">
+      <h2 id="build-h">Build it</h2>
+      <p class="muted">These are the main parts for one MÖBIUS with a robot on one side. The list leaves out your robot and its stand.</p>
+    </header>
+    <img class="shot wide" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
+    <div class="kit" id="kit"></div>
+    <p class="fine">You also need M4 screws, threaded inserts and wood screws. The printed parts and the assembly steps will
+      join this page after the first build.</p>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js"></script>
+<script src="site.js"></script>
+<script src="sketches.js"></script>
+</body>
+</html>

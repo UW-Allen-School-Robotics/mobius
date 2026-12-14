@@ -1,0 +1,16 @@
+name = "Turn a knob to release"
+order = 8
+summary = "The part rests on a trap door until the robot turns a powered knob."
+skill = "Steps in order"
+arms = 1
+levers = { path = "drop", cover = "open", release = "turn" }
+
+[status]
+level = "sketch"
+
+[match]
+benchmark = "BusyBox"
+task = "Knob"
+kind = "skill"
+differs = "Their knob stops at a number. Ours releases a part."
+link = "https://arxiv.org/html/2602.05441"

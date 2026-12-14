@@ -1,0 +1,73 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: fmb-quadrant
+description: The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB).
+category:
+- fixture
+- plate
+- fmb
+mass: 0.48675
+dimensions:
+- 0.133
+- 0.27506
+- 0.05
+material: PETG
+mujoco:
+  xml_path: fmb-quadrant.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - fmb quadrant
+  - peg board
+frames:
+  asset: 'The plate standard''s frame, in metres: the origin is the turntable''s centre on the plate''s underside, the robot
+    is at -X and up is +Z.'
+mobius:
+  copies: Functional Manipulation Benchmark (FMB), small set
+  standard: 1
+  tasks:
+  - fmb-insertion
+  holes:
+  - name: round
+    accepts: round-peg
+    top:
+    - -0.154
+    - 0.048
+    - 0.05
+    depth: 0.05
+    opening:
+    - 0.0354
+    - 0.0354
+    clearance: 0.0015
+  - name: hexagon
+    accepts: hexagon-peg
+    top:
+    - -0.154
+    - 0.0
+    - 0.05
+    depth: 0.05
+    opening:
+    - 0.0324
+    - 0.0374
+    clearance: 0.0015
+  - name: rectangle
+    accepts: rectangle-peg
+    top:
+    - -0.154
+    - -0.048
+    - 0.05
+    depth: 0.05
+    opening:
+    - 0.0354
+    - 0.0239
+    clearance: 0.0015
+provenance:
+  geometry: plate.step, by The MÖBIUS Authors
+  step_sha256: 2237ffbe485b281791aec8c7aeb2640dc646c6c7c3b2ea7f4db8d4399281417e
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

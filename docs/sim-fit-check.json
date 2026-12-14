@@ -1,0 +1,488 @@
+{
+ "mujoco": "4.1.0",
+ "machine": "arm64",
+ "timestep": 0.0005,
+ "seed": 0,
+ "plates": {
+  "fmb-quadrant": {
+   "own_hole": [
+    {
+     "peg": "hexagon-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "hexagon-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "rectangle-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "rectangle-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "round-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "round-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    }
+   ],
+   "every_hole": [
+    {
+     "peg": "hexagon-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 0.72,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 39,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 33
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -2.75,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 0.72,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 39,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 33
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -2.75,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -1.58,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -0.95,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 5,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 5
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -1.58,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -0.95,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 5,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 5
+    },
+    {
+     "peg": "round-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "round-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": 0.0,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -4.25,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "round",
+     "depth_mm": 50.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "round-peg",
+     "hole": "hexagon",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": 0.0,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "rectangle",
+     "depth_mm": 50.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -4.25,
+     "angles_with_a_gap": 0
+    }
+   ]
+  },
+  "shapes-quadrant": {
+   "own_hole": [
+    {
+     "peg": "hexagon-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "hexagon-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "rectangle-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "rectangle-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "round-peg",
+     "mode": "free",
+     "drops": 40,
+     "passed": 40
+    },
+    {
+     "peg": "round-peg",
+     "mode": "guided",
+     "drops": 40,
+     "passed": 40
+    }
+   ],
+   "every_hole": [
+    {
+     "peg": "hexagon-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 39,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 33
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -2.75,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 0.72,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 39,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 33
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -2.75,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "hexagon-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 0.72,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -0.95,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 5,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 5
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -1.58,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -0.95,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 5,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 5
+    },
+    {
+     "peg": "rectangle-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -1.58,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": 0.0,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "free",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -4.25,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": true,
+     "mode": "free",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 72
+    },
+    {
+     "peg": "round-peg",
+     "hole": "hexagon",
+     "depth_mm": 10.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": 0.0,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "rectangle",
+     "depth_mm": 24.0,
+     "own": false,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 0,
+     "gap_mm": -4.25,
+     "angles_with_a_gap": 0
+    },
+    {
+     "peg": "round-peg",
+     "hole": "round",
+     "depth_mm": 24.0,
+     "own": true,
+     "mode": "guided",
+     "drops": 72,
+     "passed": 72,
+     "gap_mm": 1.5,
+     "angles_with_a_gap": 72
+    }
+   ]
+  }
+ }
+}

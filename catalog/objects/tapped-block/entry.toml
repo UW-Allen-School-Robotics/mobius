@@ -1,0 +1,9 @@
+name = "Tapped block"
+by = "The MÖBIUS Authors"
+summary = "This block has a thread for the headless screw. A thin lip stops the screw after about one turn."
+print = "PETG, lip down"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

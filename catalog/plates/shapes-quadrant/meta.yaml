@@ -1,0 +1,71 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: shapes-quadrant
+description: This is the easy version of the FMB quadrant, with the same three shapes. The hexagon hole is 10 mm deep, and the other two are 24 mm deep.
+category:
+- fixture
+- plate
+mass: 0.2542
+dimensions:
+- 0.133
+- 0.27506
+- 0.024
+material: PETG
+mujoco:
+  xml_path: shapes-quadrant.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - shapes quadrant
+  - shape sorter
+frames:
+  asset: 'The plate standard''s frame, in metres: the origin is the turntable''s centre on the plate''s underside, the robot
+    is at -X and up is +Z.'
+mobius:
+  standard: 1
+  tasks:
+  - drop-through
+  holes:
+  - name: hexagon
+    accepts: hexagon-peg
+    top:
+    - -0.154
+    - 0.048
+    - 0.01
+    depth: 0.01
+    opening:
+    - 0.0324
+    - 0.0374
+    clearance: 0.0015
+  - name: rectangle
+    accepts: rectangle-peg
+    top:
+    - -0.154
+    - 0.0
+    - 0.01
+    depth: 0.024
+    opening:
+    - 0.0354
+    - 0.0239
+    clearance: 0.0015
+  - name: round
+    accepts: round-peg
+    top:
+    - -0.154
+    - -0.048
+    - 0.01
+    depth: 0.024
+    opening:
+    - 0.0354
+    - 0.0354
+    clearance: 0.0015
+provenance:
+  geometry: plate.step, by The MÖBIUS Authors
+  step_sha256: c27595ee526751cdcda6ba202977653ba0588dca9d42dd68087ffee059d2d703
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

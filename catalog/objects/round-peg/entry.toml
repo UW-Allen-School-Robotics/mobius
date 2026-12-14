@@ -1,0 +1,9 @@
+name = "Round peg"
+by = "The MÖBIUS Authors"
+summary = "It is 32.4 mm across, like FMB's small round peg."
+print = "PETG, standing up"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

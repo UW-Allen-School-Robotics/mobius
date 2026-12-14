@@ -1,0 +1,17 @@
+# Copy this folder to catalog/plates/<your-plate>/ and fill it in. Put your CAD in the same folder as plate.step.
+name = "My quadrant"
+kind = "quadrant"                  # quadrant, or deck for the whole circle in one piece
+standard = 1                       # the plate standard you designed to (docs/plate-standard.md)
+by = "Your name or your lab"
+summary = "One or two sentences that say what the robot has to do."
+tasks = ["drop-through"]           # folder names from catalog/tasks. Add a task there if yours is new.
+objects = ["round-peg"]            # folder names from catalog/objects. Reuse an object if you can, or add yours there.
+hardware = []                      # bought parts that the plate needs, such as a pin or a spring
+# way_in = "The part slides in from the side."   # only for a plate with a fixed roof over its hole
+print = "The plastic, which way up, and whether it needs supports"
+license = "CC-BY-4.0"
+extra_files = []                   # files for parts that move, such as "lid.step"
+
+[status]
+level = "cad"                      # cad, simulated, built or tested
+proof = "check.json"               # built needs a photo in this folder, and tested needs a video or a run log

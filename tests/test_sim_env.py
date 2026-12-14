@@ -1,0 +1,163 @@
+"""The episode environment starts the same way for the same seed, and scores every outcome as docs/api.md says.
+
+    MOBIUS_YAM_XML=<a MuJoCo file of the YAM> uv run --python 3.12 --group dev pytest tests/test_sim_env.py
+"""
+import json
+import os
+
+import gymnasium as gym
+import numpy as np
+import pytest
+
+import mobius_sim
+from mobius_sim import InsertionEnv, SimCell, yam_bench
+from mobius_sim.scripted import ScriptedInsert
+
+pytestmark = pytest.mark.skipif(not os.environ.get("MOBIUS_YAM_XML"), reason="MOBIUS_YAM_XML isn't set")
+
+
+def make(**k):
+    return InsertionEnv(yam_bench(), cameras=False, **k)
+
+
+def put(env, xyz, quat=(1, 0, 0, 0)):
+    """Moves the peg by hand."""
+    env.d.qpos[env.padr:env.padr + 7] = [*xyz, *quat]
+    env.d.qvel[:] = 0
+
+
+def wait(env, seconds=2.0):
+    hold = np.r_[env.robot.home, 0]
+    for _ in range(int(seconds * 30)):
+        _, reward, over, late, info = env.step(hold)
+        if over or late:
+            return reward, over, late, info
+    return None
+
+
+def hole(env, gate):
+    return np.array(env.judge.gates[gate]["top"]) + [0, 0, 0.284]
+
+
+def test_the_holes_have_the_apis_names():
+    env = make(object="hexagon-peg")
+    _, info = env.reset(seed=0)
+    assert info["trial"] == dict(task="fmb-insertion", quadrant="fmb-quadrant", object="hexagon-peg", hole="middle", time_limit_s=60.0, instruction="Put the hexagon peg through its hole.")
+    assert [env.judge.gates[g]["name"] for g in ("hole_left", "hole_middle", "hole_right")] == ["round", "hexagon", "rectangle"]
+
+
+def test_the_same_seed_starts_the_same_trial():
+    a, b = make(), make()
+    for seed in range(4):
+        a.reset(seed=seed), b.reset(seed=seed)
+        assert a.object == b.object and np.array_equal(a.d.qpos, b.d.qpos)
+    assert len({make().reset(seed=s)[1]["trial"]["object"] for s in range(12)}) == 3
+
+
+def test_the_peg_stands_still_on_the_belt():
+    env = make()
+    for seed in range(5):
+        env.reset(seed=seed)
+        before = env.d.xpos[env.part].copy()
+        assert wait(env, 1.0) is None
+        assert np.linalg.norm(env.d.xpos[env.part] - before) < 1e-3
+
+
+def test_a_peg_through_its_own_hole_is_a_success():
+    env = make(object="hexagon-peg")
+    env.reset(seed=0)
+    put(env, hole(env, "hole_middle") + [0, 0, 0.032])
+    reward, over, late, info = wait(env)
+    assert (reward, over, late, info["outcome"], info["is_success"]) == (1.0, True, False, "success", True)
+    assert [e["kind"] for e in env.judge.events] == ["trial_started", "gate", "tag", "trial_ended"]
+    with pytest.raises(RuntimeError):
+        env.step(env.action_space.low)
+
+
+def test_the_hexagon_through_the_round_hole_is_the_wrong_hole():
+    env = make(object="hexagon-peg")
+    env.reset(seed=0)
+    put(env, hole(env, "hole_left") + [0, 0, 0.032])
+    reward, over, _, info = wait(env)
+    assert (reward, over, info["outcome"], info["is_success"]) == (0.0, True, "wrong_hole", False)
+
+
+def test_a_peg_on_the_board_is_missed():
+    env = make()
+    env.reset(seed=0)
+    put(env, [-0.40, -0.20, 0.10])
+    assert wait(env)[3]["outcome"] == "missed"
+
+
+def test_time_runs_out():
+    env = make(time_limit_s=0.5)
+    env.reset(seed=0)
+    reward, over, late, info = wait(env)
+    assert (reward, over, late, info["outcome"]) == (0.0, False, True, "timeout")
+    assert env.judge.events[-1]["data"]["duration_s"] == 0.5
+
+
+def test_a_peg_left_in_a_hole_is_stuck():
+    env = make(object="round-peg", time_limit_s=0.1)
+    env.reset(seed=0)
+    env.m.opt.gravity[:] = 0                         # nothing pulls it through
+    put(env, hole(env, "hole_left") + [0, 0, 0.005])
+    assert wait(env)[3]["outcome"] == "stuck"
+
+
+@pytest.mark.parametrize("why", ["timeout", "done"])
+def test_a_peg_that_is_still_falling_counts(why):
+    env = make(object="round-peg", time_limit_s=1 / 30 if why == "timeout" else 60)
+    env.reset(seed=0)
+    put(env, hole(env, "hole_left") + [0, 0, 0.032])
+    if why == "timeout":
+        reward, over, late, info = wait(env)
+        assert (reward, over, late, info["outcome"]) == (1.0, True, False, "success")
+    else:
+        assert env.close_trial("done") == "success"
+
+
+def test_a_lifted_peg_counts_as_the_first_step():
+    env = make(object="hexagon-peg")
+    env.reset(seed=0)
+    policy = ScriptedInsert(env)
+    policy.reset()
+    while not policy.inserting:
+        env.step(policy.act())
+    assert env.judge.picked and env.close_trial("gave_up") == "gave_up"
+    assert env.judge.events[-1]["data"]["steps_done"] == 1
+
+
+def test_the_robot_gets_only_what_the_experiment_allows():
+    assert list(InsertionEnv(yam_bench()).cameras) == ["wrist"]
+    assert list(InsertionEnv(yam_bench(), may_use=("task", "camera")).cameras) == ["wrist", "overhead"]
+
+
+def test_the_trial_loop_from_the_api(tmp_path):
+    log = tmp_path / "log.jsonl"
+    cell = SimCell(yam_bench(), trials=3, seed=1, cameras=False, log=log)
+    policy = ScriptedInsert(cell.env)
+    seen = []
+    while trial := cell.next_trial():
+        if trial.number == 1:
+            policy.reset(trial.task, trial.object)
+            while trial.running:
+                cell.robot.step(policy.act(cell.robot.observe()))
+        elif trial.number == 2:
+            trial.give_up("testing")
+        else:
+            trial.done()
+        seen.append(trial)
+    assert [t.outcome for t in seen] == ["success", "gave_up", "missed"]
+    score = cell.score()
+    assert (score["trials"], score["successes"], score["rate"]) == (3, 1, 0.333)
+    ends = [x["data"] for x in map(json.loads, log.read_text().splitlines()) if x["kind"] == "trial_ended"]
+    assert [(e["steps_done"], e["steps"]) for e in ends] == [(2, 2), (0, 2), (0, 2)]
+    assert [json.loads(x)["data"]["outcome"] for x in log.read_text().splitlines() if '"trial_ended"' in x] == ["success", "gave_up", "missed"]
+
+
+@pytest.mark.parametrize("name", ["mobius/fmb-insertion-v0", "mobius/drop-through-v0"])
+def test_gymnasium_accepts_the_environment(name):
+    from gymnasium.utils.env_checker import check_env
+    env = gym.make(name, robot=mobius_sim.yam_bench(), image_size=(96, 128))
+    check_env(env.unwrapped, skip_render_check=True)

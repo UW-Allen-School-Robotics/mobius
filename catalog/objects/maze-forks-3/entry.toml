@@ -1,0 +1,10 @@
+name = "Maze part, forks"
+by = "The MÖBIUS Authors"
+summary = "This maze takes 9 moves, with 4 turns and 1 lift. It has 5 dead ends. Run tools/maze_part.py --level forks --seed 3 to make it again."
+print = "PETG, standing up with the handle on top"
+license = "CC-BY-4.0"
+show_side = 225                     # the picture shows this side, in degrees round from +X
+
+[status]
+level = "cad"
+proof = "check.json"

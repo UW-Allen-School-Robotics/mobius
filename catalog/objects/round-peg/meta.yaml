@@ -1,0 +1,39 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: round-peg
+description: It is 32.4 mm across, like FMB's small round peg.
+category:
+- peg
+- graspable
+- fmb
+mass: 0.06283
+dimensions:
+- 0.0324
+- 0.0324
+- 0.06
+material: PETG
+geometric_properties:
+  type: cylinder
+  height: 0.06
+  radius: 0.0162
+mujoco:
+  xml_path: round-peg.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - round peg
+  - fmb round
+frames:
+  asset: The origin is the peg's middle, +Z runs along the peg, and the units are metres.
+mobius:
+  copies: Functional Manipulation Benchmark (FMB), small set
+provenance:
+  geometry: object.step, by The MÖBIUS Authors
+  step_sha256: e0ed4afb71681a287e5c9e047b07606f4bd05e42d4a7f2bb1255f9906bcc62b4
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

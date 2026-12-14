@@ -1,0 +1,13 @@
+name = "FMB quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB)."
+tasks = ["fmb-insertion"]
+objects = ["round-peg", "hexagon-peg", "rectangle-peg"]
+print = "PETG, underside down, no supports"
+license = "CC-BY-4.0"
+
+[status]
+level = "simulated"
+proof = "check.json"

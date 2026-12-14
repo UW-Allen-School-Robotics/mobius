@@ -1,0 +1,15 @@
+name = "Maze quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A short pin stands in each hole, and the maze is cut into the part. One plate takes mazes of any complexity."
+tasks = ["maze"]
+objects = ["maze-stairs-2", "maze-forks-3"]
+hardware = ["Three 3 × 20 mm steel dowel pins"]
+print = "PETG"
+license = "CC-BY-4.0"
+extra_files = ["pin.step"]
+
+[status]
+level = "cad"
+proof = "check.json"

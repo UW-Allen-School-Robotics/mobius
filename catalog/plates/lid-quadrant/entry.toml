@@ -1,0 +1,15 @@
+name = "Sprung-lid quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "One lid covers three holes. One arm holds it open while the other puts the part in, and a spring shuts it."
+tasks = ["sprung-lid"]
+objects = ["round-peg", "hexagon-peg", "rectangle-peg"]
+hardware = ["12 mm rod, 224 mm long", "4 mm steel pin, 136 mm long", "Two small torsion springs"]
+print = "PETG"
+license = "CC-BY-4.0"
+extra_files = ["lid.step", "lid_print.stl"]
+
+[status]
+level = "cad"
+proof = "check.json"

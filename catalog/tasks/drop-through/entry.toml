@@ -1,0 +1,23 @@
+name = "Drop a part through"
+order = 1
+summary = "The robot matches a part to its hole and lets go. The holes are 10 or 24 mm deep, so it doesn't have to hold the part as straight."
+easier_than = "fmb-insertion"
+skill = "Pick and place"
+arms = 1
+levers = { path = "drop", cover = "open", release = "none" }
+steps = [
+  { do = "Pick the part", seen_by = "camera" },
+  { do = "Put it through its hole", seen_by = "gate and tag" },
+]
+
+[status]
+level = "simulated"
+proof = "site/img/turntable.webp"
+
+[simulated]
+environment = "mobius/drop-through-v0"
+policy = "A script that is told where the peg is"
+trials = 12
+successes = 12
+arm_height_mm = 250
+date = "2026-12-13"

@@ -1,0 +1,9 @@
+name = "Hexagon peg"
+by = "The MÖBIUS Authors"
+summary = "It measures 29.4 mm across its flats, like FMB's small hexagon peg."
+print = "PETG, standing up"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

@@ -1,0 +1,73 @@
+# The levers: each one makes a task easier or harder. Settings run from easier to harder.
+# group "task" changes the quadrant. group "run" changes what happens around it.
+
+[[lever]]
+id = "shape"
+group = "task"
+name = "Shape"
+question = "Which outline must the part match?"
+settings = [{ id = "round", name = "Round" }, { id = "rectangle", name = "Rectangle" }, { id = "hexagon", name = "Hexagon" }]
+
+[[lever]]
+id = "clearance"
+group = "task"
+name = "Fit"
+question = "How tight is the hole?"
+settings = [{ id = "loose", name = "Loose" }, { id = "tight", name = "Tight" }]
+
+[[lever]]
+id = "path"
+group = "task"
+name = "Path"
+question = "How does the part go through?"
+settings = [{ id = "drop", name = "Drop it in" }, { id = "screw", name = "Screw it in" }, { id = "maze", name = "Steer it through a maze" }]
+
+[[lever]]
+id = "cover"
+group = "task"
+name = "Cover"
+question = "Does a lid cover the hole?"
+settings = [{ id = "open", name = "No lid" }, { id = "stays", name = "A lid that stays open" }, { id = "lid", name = "A lid that springs shut" }, { id = "latch", name = "A lid that springs shut and latches" }]
+
+[[lever]]
+id = "drawer"
+group = "task"
+name = "Drawer"
+question = "Must the robot open a drawer?"
+settings = [{ id = "none", name = "No drawer" }, { id = "stays", name = "It stays open" }, { id = "spring", name = "It springs shut" }, { id = "first", name = "The part goes in first" }, { id = "shut", name = "Shut it again" }]
+
+[[lever]]
+id = "release"
+group = "task"
+name = "Trap door"
+question = "What lets the part fall?"
+settings = [{ id = "none", name = "Nothing holds it" }, { id = "turn", name = "Turn a knob afterwards" }, { id = "hold", name = "Hold a knob open" }]
+
+[[lever]]
+id = "pattern"
+group = "run"
+name = "Pattern"
+question = "Which quadrant comes next?"
+settings = [{ id = "same", name = "The same one" }, { id = "random", name = "One of four, at random" }]
+
+[[lever]]
+id = "speed"
+group = "run"
+name = "Belt speed"
+question = "Is the part moving?"
+settings = [{ id = "stopped", name = "Stopped" }, { id = "slow", name = "Slow" }, { id = "fast", name = "Fast" }]
+
+[[lever]]
+id = "pass"
+group = "run"
+name = "Handover"
+question = "How do two arms share a part?"
+settings = [{ id = "tray", name = "Through a tray" }, { id = "hands", name = "Hand to hand" }]
+
+[[lever]]
+id = "tool"
+group = "run"
+name = "Tool"
+question = "What turns the screw?"
+needs = { path = "screw" }
+settings = [{ id = "fingers", name = "Fingers" }, { id = "driver", name = "A driver" }]

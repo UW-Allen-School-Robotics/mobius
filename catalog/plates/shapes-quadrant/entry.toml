@@ -1,0 +1,13 @@
+name = "Shapes quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "This is the easy version of the FMB quadrant, with the same three shapes. The hexagon hole is 10 mm deep, and the other two are 24 mm deep."
+tasks = ["drop-through"]
+objects = ["round-peg", "hexagon-peg", "rectangle-peg"]
+print = "PETG"
+license = "CC-BY-4.0"
+
+[status]
+level = "simulated"
+proof = "check.json"

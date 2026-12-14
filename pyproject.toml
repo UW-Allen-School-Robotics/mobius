@@ -1,0 +1,39 @@
+[project]
+name = "mobius_assets"
+version = "0.1.0"
+description = "MuJoCo models of the MÖBIUS benchmark's objects and task plates"
+readme = "docs/sim-assets.md"
+requires-python = ">=3.11"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE-CODE", "LICENSE-DESIGN", "AUTHORS"]
+authors = [{ name = "The MÖBIUS Authors" }]
+dependencies = []
+
+[project.optional-dependencies]
+# mobius_sim, the episode environments. asset_manager comes from GitHub, as the Personal Robotics Lab ships it.
+sim = ["mujoco>=4.0.1", "numpy>=1.26", "gymnasium>=1.0", "asset_manager"]
+
+[dependency-groups]
+# Tests and the fit check. MuJoCo 4.0.1 is the Personal Robotics Lab stack's minimum.
+dev = ["mujoco>=4.0.1", "numpy>=1.26", "pyyaml>=6.0", "pytest>=8", "asset_manager", "gymnasium>=1.0"]
+# tools/build_sim.py reads the STEP files.
+cad = ["cadquery>=2.5", "shapely>=2.1"]
+
+# build.py and the fit checks need none of the groups, so a plain `uv run` stays quick.
+[tool.uv]
+default-groups = []
+
+[tool.uv.sources]
+asset_manager = { git = "https://github.com/personalrobotics/asset_manager", rev = "v0.2.0" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mobius_assets", "src/mobius_sim"]
+
+# The models live beside their CAD in catalog/, and the wheel carries a copy of both folders.
+[tool.hatch.build.targets.wheel.force-include]
+"catalog/objects" = "mobius_assets/catalog/objects"
+"catalog/plates" = "mobius_assets/catalog/plates"

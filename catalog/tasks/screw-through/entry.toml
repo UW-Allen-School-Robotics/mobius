@@ -1,0 +1,22 @@
+name = "Screw a part through"
+order = 3
+summary = "The robot turns a screw 1½ turns. The screw drops when its thread runs out."
+skill = "Turning and regrasping"
+arms = 1
+levers = { path = "screw", cover = "open", release = "none", tool = "fingers" }
+steps = [
+  { do = "Pick the screw", seen_by = "camera" },
+  { do = "Turn it until the thread catches", seen_by = "camera" },
+  { do = "Turn it all the way through", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/screw.webp"
+
+[match]
+benchmark = "FurnitureBench"
+task = "Table leg"
+kind = "skill"
+differs = "Both tasks take a 540° turn. Their leg ends up tight."
+link = "https://github.com/clvrai/furniture-bench"

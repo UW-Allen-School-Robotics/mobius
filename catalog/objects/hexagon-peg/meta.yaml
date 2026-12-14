@@ -1,0 +1,42 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: hexagon-peg
+description: It measures 29.4 mm across its flats, like FMB's small hexagon peg.
+category:
+- peg
+- graspable
+- fmb
+mass: 0.05704
+dimensions:
+- 0.0294
+- 0.03395
+- 0.06
+material: PETG
+geometric_properties:
+  type: prism
+  height: 0.06
+  sides: 6
+  across_flats: 0.0294
+  across_corners: 0.03395
+mujoco:
+  xml_path: hexagon-peg.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - hexagon peg
+  - hex peg
+  - fmb hexagon
+frames:
+  asset: The origin is the peg's middle, +Z runs along the peg, and the units are metres.
+mobius:
+  copies: Functional Manipulation Benchmark (FMB), small set
+provenance:
+  geometry: object.step, by The MÖBIUS Authors
+  step_sha256: 3df535d90b20ce98e8b5360f9fda1de5719a8f9bb72d889ae44ab921eec0c41d
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

@@ -1,0 +1,94 @@
+# MÖBIUS in simulation
+
+Run a policy on a MÖBIUS task without the hardware. The simulation gives out trials, reports events and scores outcomes with the same names as the
+[API](api.md), so one policy loop can run on both.
+
+**This is a first version.** It has one arm, one peg at a time and two tasks. The arm stands on a 250 mm riser, as in
+[our setup](../experiments/two-yam-arms/experiment.toml).
+
+| Environment | Plate | Task |
+|---|---|---|
+| `mobius/fmb-insertion-v0` | `fmb-quadrant` | Put a peg through a hole 50 mm deep |
+| `mobius/drop-through-v0` | `shapes-quadrant` | Put a peg through a hole 10 or 24 mm deep |
+
+## Run one trial
+
+```python
+import gymnasium as gym
+import mobius_sim
+
+env = gym.make("mobius/fmb-insertion-v0", robot=mobius_sim.yam_bench(), object="hexagon-peg")
+observation, info = env.reset(seed=0)
+print(info["trial"]["instruction"])              # Put the hexagon peg through its hole.
+observation, reward, terminated, truncated, info = env.step(env.action_space.sample())
+```
+
+| What | Value |
+|---|---|
+| Action | Each joint's target angle in radians, then the gripper from 0 (open) to 1 (closed), 30 times a second |
+| `agent_pos` | The same numbers, measured |
+| `pixels` | The wrist camera. `may_use=("task", "camera")` adds the overhead camera. |
+| Reward | 1 when the trial ends in a success, and 0 otherwise |
+| `info["outcome"]` | How the trial ended, in the API's words |
+| Start | The same seed gives the same peg in the same place. Leave out `object` to get a peg at random. |
+| Time limit | 60 seconds |
+
+## Run a set of trials
+
+```python
+from mobius_sim import SimCell, yam_bench
+
+cell = SimCell(yam_bench(), trials=20, seed=7, log="events.jsonl")
+while trial := cell.next_trial():
+    policy.reset(trial.task, trial.object)
+    while trial.running:
+        cell.robot.step(policy.act(cell.robot.observe()))
+print(cell.score())
+```
+
+## How a trial ends
+
+| Outcome | What happened in the simulation |
+|---|---|
+| `success` | The whole peg passed the beam under its own hole |
+| `wrong_hole` | It passed the beam under another hole |
+| `missed` | It left the belt and passed no hole, or the robot called `done()` too early |
+| `timeout` | Time ran out |
+| `stuck` | Time ran out, or the robot called `done()`, with the peg left in a hole |
+| `gave_up` | The robot called `give_up()` |
+
+A trial that closes waits 2 seconds, as the API says, so a peg that is still falling counts. The simulation skips the API's 5 seconds for letting go,
+because it can tell whether the robot still holds the peg. A held peg ends as `timeout`, or as `missed` after `done()`.
+
+## What it leaves out
+
+- **The belts stand still,** and only belt A is there. The peg starts standing on it.
+- **Only the front quadrant is there.** The other three, the fence, the chute and the camera post are missing.
+- **Nobody has compared it with a real MÖBIUS.** Friction, mass and the arm's gains are estimates, so a score here doesn't predict a score on hardware.
+- **No learned policy has run on it yet.** `mobius_sim.scripted` is a scripted policy that reads the peg's true place. It shows that the task can be
+  done, and its score isn't a baseline. It succeeded in 24 of 24 trials with the arm at 250 mm, 12 on each plate.
+
+## Record demonstrations
+
+`tools/record_demos.py` records the scripted policy as a [LeRobot](https://github.com/huggingface/lerobot) dataset on your computer. It keeps only
+successes, and it uploads nothing. `--check` loads the dataset and replays every recorded action.
+
+```sh
+uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py demos/fmb --each 50
+uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py demos/fmb --check
+```
+
+- **Train with both cameras.** The wrist camera can't see the peg when a trial starts, and the script goes straight to it. The overhead camera needs
+  `may_use=("task", "camera")`, so say so beside the score.
+- **Evaluate with seeds under a million.** The demonstrations use seeds from a million up.
+
+## Robots
+
+**You need an arm's model to run a trial.** `yam_bench()` is our YAM, and its model isn't public yet. If you have a MuJoCo file of the YAM with the same
+names, set `MOBIUS_YAM_XML` to its path. The [pegs and plates](sim-assets.md) load without any arm. To use another arm, describe it with
+`mobius_sim.Robot`: its MuJoCo file, its joints, its gripper, its gains and where it stands.
+
+```sh
+uv run --python 3.12 --group dev python tools/run_scripted.py --trials 6
+uv run --python 3.12 --group dev pytest tests/test_sim_env.py
+```

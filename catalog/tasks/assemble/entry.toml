@@ -1,0 +1,22 @@
+name = "Screw two parts together"
+order = 10
+summary = "The robot screws a headless screw into a block. Only a finished piece reaches the hole."
+skill = "Assembly with threads"
+arms = 2
+levers = { path = "drop", cover = "open", drawer = "none", release = "none" }
+steps = [
+  { do = "Pick both parts", seen_by = "camera" },
+  { do = "Screw them together", seen_by = "camera" },
+  { do = "Push the piece across the track", seen_by = "gate and both tags" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/assembly-cad.webp"
+
+[match]
+benchmark = "NIST Assembly Task Board 1"
+task = "Nut threading"
+kind = "skill"
+differs = "Their board also tests pegs, gears and connectors."
+link = "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"

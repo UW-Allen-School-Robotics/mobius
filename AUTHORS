@@ -1,0 +1,11 @@
+# The MÖBIUS Authors
+
+The licences and CITATION.cff name "The MÖBIUS Authors" as the copyright holder. They are the people listed here.
+Everywhere else, the project says "we" or "the maintainers". A catalog entry can also credit the person or lab that made it.
+
+Emma Romig, project lead
+
+## How to be added
+
+We add you only with your agreement. Open a pull request that adds one line in the form `Name, role`, and sign it
+off as CONTRIBUTING.md explains. You can use a handle if you prefer. You don't have to be listed to contribute.

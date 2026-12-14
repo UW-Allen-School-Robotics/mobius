@@ -1,0 +1,15 @@
+name = "Steer through a maze"
+order = 7
+summary = "The robot lowers, turns and lifts a part until a hidden pin has been through its maze. A program makes new mazes."
+skill = "Moving by touch"
+arms = 1
+levers = { path = "maze", cover = "open", release = "none" }
+steps = [
+  { do = "Pick the part", seen_by = "camera" },
+  { do = "Find the way in", seen_by = "camera" },
+  { do = "Bring the part through", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/maze-cad.webp"

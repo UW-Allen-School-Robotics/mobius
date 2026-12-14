@@ -1,0 +1,9 @@
+name = "Rectangle peg"
+by = "The MÖBIUS Authors"
+summary = "It measures 32.4 × 20.9 mm, like FMB's small rectangle peg."
+print = "PETG, standing up"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

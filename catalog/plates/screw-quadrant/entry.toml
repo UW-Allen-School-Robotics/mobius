@@ -1,0 +1,13 @@
+name = "Screw quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "One screw fits all three threaded holes, from loose to snug. It drops through after 1½ turns."
+tasks = ["screw-through"]
+objects = ["headless-screw"]
+print = "PETG"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

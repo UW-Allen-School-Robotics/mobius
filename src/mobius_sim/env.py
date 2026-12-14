@@ -1,0 +1,211 @@
+"""One trial of a MÖBIUS insertion task, as a Gymnasium environment.
+
+The frame is MÖBIUS's own: the origin is the middle of the belts' square on the board's top face, the robot is at -X and up is +Z.
+The sizes come from the CAD. The belt is a still stand-in for belt A, and the peg starts standing on it.
+"""
+import math
+
+import gymnasium as gym
+import mujoco
+import numpy as np
+from asset_manager import AssetManager
+
+from mobius_assets import CATALOG_DIR
+
+from .robots import Robot
+from .scoring import SETTLE_S, Judge
+
+UNDERSIDE = 0.284                                   # the plate's underside above the board
+BELT = dict(x=-0.254, y_in=0.2835, y_out=-0.1615, z_in=0.090, z_out=0.150, width=0.102)       # belt A: its rollers and its top
+START = dict(x=0.015, y=(0.090, 0.190))             # the peg starts this far either side of the belt's middle line, and between these two places along it
+OVERHEAD = dict(pos=[-0.045, 0, 1.0], fovy=41.0)    # the camera post's front lens. The angle is the Raspberry Pi Camera Module 3's.
+LIFTED = 0.030                                      # a held part this far above its start counts as picked
+FPS, SUBSTEPS = 30, 20                              # 1.67 ms of physics at a time: the models need 2 ms or less
+
+
+class InsertionEnv(gym.Env):
+    """Put one peg through its own hole.
+
+    Action: the target angle of each joint in radians, then the gripper from 0 (open) to 1 (closed).
+    Observation: `agent_pos` has the same numbers, measured. `pixels` has one picture for each camera that the trial allows.
+    may_use works as in docs/api.md. The robot gets its own wrist camera, and the overhead camera only with "camera".
+    """
+    metadata = {"render_modes": ["rgb_array"], "render_fps": FPS}
+
+    def __init__(self, robot: Robot, plate="fmb-quadrant", object=None, time_limit_s=60.0, may_use=("task",), image_size=(480, 640), cameras=True, render_mode=None):
+        self.robot, self.plate, self.render_mode = robot, plate, render_mode
+        self.assets = AssetManager(CATALOG_DIR)
+        self.holes = self.assets.get(plate)["mobius"]["holes"]
+        self.objects = [h["accepts"] for h in self.holes]
+        if object is not None and object not in self.objects:
+            raise ValueError(f"{plate} has no hole for {object!r}. It accepts {', '.join(self.objects)}.")
+        self.fixed_object, self.object = object, None
+        self.time_limit_s, self._max_episode_steps = time_limit_s, int(round(time_limit_s * FPS))
+        self.image_size = image_size
+        self.cameras = {}
+        if cameras:
+            if robot.wrist_camera:
+                self.cameras["wrist"] = f"robot/{robot.wrist_camera}"
+            if "camera" in may_use:
+                self.cameras["overhead"] = "overhead"
+        self._models, self._renderers = {}, {}
+        self.task = self.assets.get(plate)["mobius"]["tasks"][0]
+        self._use(object or self.objects[0])
+        lo, hi = (self.m.jnt_range[self.joint_ids, i] for i in (0, 1))
+        self.action_space = gym.spaces.Box(np.r_[lo, 0].astype(np.float32), np.r_[hi, 1].astype(np.float32), dtype=np.float32)
+        spaces = dict(agent_pos=gym.spaces.Box(-np.inf, np.inf, (len(lo) + 1,), np.float32))
+        if self.cameras:
+            spaces["pixels"] = gym.spaces.Dict({c: gym.spaces.Box(0, 255, (*image_size, 3), np.uint8) for c in self.cameras})
+        self.observation_space = gym.spaces.Dict(spaces)
+
+    # --- the scene ---------------------------------------------------------------------------------------------------------------
+
+    def _use(self, name):
+        """Switch to the model that holds this object."""
+        if name not in self._models:
+            self._models[name] = self._build(name)
+        self.object, self.m = name, self._models[name]
+        self.d = mujoco.MjData(self.m)
+        m, r = self.m, self.robot
+        self.joint_ids = [m.joint(f"robot/{j}").id for j in r.joints]
+        self.qadr = m.jnt_qposadr[self.joint_ids]
+        self.gadr = m.jnt_qposadr[m.joint(f"robot/{r.gripper}").id]
+        self.part = m.body(f"part/{name}").id
+        self.padr = m.jnt_qposadr[m.body_jntadr[self.part]]
+        root = m.body(f"robot/{r.root}").id
+        self.robot_geoms = np.array([m.body_rootid[b] == m.body_rootid[root] for b in m.geom_bodyid])
+
+    def _build(self, name):
+        s = mujoco.MjSpec()
+        s.option.timestep = 1 / (FPS * SUBSTEPS)
+        s.option.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+        s.option.cone, s.option.impratio = mujoco.mjtCone.mjCONE_ELLIPTIC, 10
+        s.visual.global_.offwidth, s.visual.global_.offheight = 1280, 960
+        s.visual.headlight.ambient, s.visual.headlight.diffuse, s.visual.headlight.specular = [0.25] * 3, [0.15] * 3, [0] * 3
+        w, box = s.worldbody, mujoco.mjtGeom.mjGEOM_BOX
+        w.add_light(pos=[-0.6, 0.5, 1.8], dir=[0.3, -0.25, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[0.5] * 3, specular=[0.1] * 3)
+        w.add_light(pos=[0.5, -0.8, 1.8], dir=[-0.3, 0.4, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL, diffuse=[0.2] * 3, specular=[0] * 3, castshadow=False)
+        w.add_geom(name="board", type=box, pos=[-0.1, 0, -0.009], size=[0.61, 0.381, 0.009], rgba=[0.80, 0.69, 0.53, 1])
+        w.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, pos=[0, 0, -0.018], size=[3, 3, 0.1], rgba=[0.55, 0.57, 0.60, 1])
+        b = BELT
+        run, rise = b["y_in"] - b["y_out"], b["z_out"] - b["z_in"]
+        self.slope = math.atan2(rise, run)                                                   # the belt climbs toward -Y, so it turns about X by the negative of this
+        half, thick = math.hypot(run, rise) / 2 + 0.016, 0.010
+        mid = np.array([b["x"], (b["y_in"] + b["y_out"]) / 2, (b["z_in"] + b["z_out"]) / 2]) - thick * np.array([0, math.sin(self.slope), math.cos(self.slope)])
+        w.add_geom(name="belt_A", type=box, pos=mid, size=[b["width"] / 2, half, thick], quat=[math.cos(self.slope / 2), -math.sin(self.slope / 2), 0, 0], rgba=[0.20, 0.21, 0.23, 1], friction=[0.6, 0.005, 0.0001])
+        w.add_camera(name="overhead", pos=OVERHEAD["pos"], quat=[math.sqrt(0.5), 0, 0, -math.sqrt(0.5)], fovy=OVERHEAD["fovy"])
+        w.add_camera(name="view", pos=[-0.75, 0.85, 0.75], xyaxes=[-0.83, -0.56, 0, 0.25, -0.37, 0.89], fovy=42)
+        x, y, z = self.robot.base
+        if z > 0:
+            w.add_geom(name="riser", type=box, pos=[x, y, z / 2], size=[0.05, 0.05, z / 2], rgba=[0.62, 0.64, 0.67, 1])
+        w.add_frame(pos=[0, 0, UNDERSIDE]).attach_body(mujoco.MjSpec.from_file(self.assets.get_path(self.plate, "mujoco")).body(self.plate), "plate/", "")
+        s.attach(self.robot.spec(), prefix="robot/", frame=w.add_frame(pos=[x, y, z]))
+        w.add_frame().attach_body(mujoco.MjSpec.from_file(self.assets.get_path(name, "mujoco")).body(name), "part/", "")
+        m = s.compile()
+        if z > 0:                                                                            # the base stands on its riser
+            g = m.geom("riser").id
+            m.geom_contype[g] = m.geom_conaffinity[g] = 0
+        return m
+
+    # --- one trial ---------------------------------------------------------------------------------------------------------------
+
+    def reset(self, *, seed=None, options=None):
+        """The same seed gives the same object and starting place. options may hold `object`."""
+        super().reset(seed=seed)
+        pick = self.np_random.integers(len(self.objects))
+        place = self.np_random.uniform([-START["x"], START["y"][0], -math.pi], [START["x"], START["y"][1], math.pi])
+        self._use((options or {}).get("object") or self.fixed_object or self.objects[pick])
+        meta = self.assets.get(self.object)
+        size = meta["dimensions"]
+        target = next(h for h in self.holes if h["accepts"] == self.object)
+        self.judge = Judge([h | {"top": list(h["top"])} for h in self.holes], UNDERSIDE, self.object, (size[2], math.hypot(size[0], size[1]) / 2))
+        noun = self.object.replace("-", " ")
+        self.task_description = f"Put the {noun} through its hole."
+        self.trial = dict(task=self.task, quadrant=self.plate, object=self.object, hole=self.judge.target.removeprefix("hole_"), time_limit_s=self.time_limit_s, instruction=self.task_description)
+        self.target = np.array(target["top"]) + [0, 0, UNDERSIDE]
+        x, y, yaw = BELT["x"] + place[0], *place[1:]
+        up = np.array([0, math.sin(self.slope), math.cos(self.slope)])
+        z = BELT["z_in"] + (BELT["y_in"] - y) * math.tan(self.slope)
+        tilt, turn, quat = np.array([math.cos(self.slope / 2), -math.sin(self.slope / 2), 0, 0]), np.array([math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]), np.zeros(4)
+        mujoco.mju_mulQuat(quat, tilt, turn)
+        self.d.qpos[self.padr:self.padr + 7] = [*(np.array([x, y, z]) + (size[2] / 2 + 0.0005) * up), *quat]
+        self.d.qpos[self.qadr] = self.robot.home
+        for j in self.robot.fingers or [self.robot.gripper]:
+            self.d.qpos[self.m.jnt_qposadr[self.m.joint(f"robot/{j}").id]] = self.robot.open_close[0]
+        self.d.ctrl[:] = [*self.robot.home, self.robot.open_close[0]]
+        mujoco.mj_step(self.m, self.d, nstep=int(0.3 / self.m.opt.timestep))                 # the peg settles before the clock starts
+        self.began, self.steps, self.rest = self.d.time, 0, self.d.xpos[self.part][2]
+        self.judge.events.append(dict(time=0.0, kind="trial_started", data={k: self.trial[k] for k in ("task", "quadrant", "object")}))
+        return self._observe(), self._info()
+
+    def step(self, action):
+        if self.judge.outcome:
+            raise RuntimeError("The trial is over. Call reset() first.")
+        a = np.clip(np.asarray(action, float), self.action_space.low, self.action_space.high)
+        opened, closed = self.robot.open_close
+        self.d.ctrl[:] = [*a[:-1], opened + a[-1] * (closed - opened)]
+        for _ in range(SUBSTEPS):
+            mujoco.mj_step(self.m, self.d)
+            if self.judge.see(self.time, *self._part()):
+                break
+        self.steps += 1
+        if not self.judge.picked and self.d.xpos[self.part][2] > self.rest + LIFTED and self.held():
+            self.judge.picked = True
+        over = self.judge.outcome is not None
+        late = not over and self.steps >= self._max_episode_steps
+        if late and self.close_trial("timeout") not in ("timeout", "stuck"):
+            over, late = True, False                                                         # the part fell through while the trial closed
+        return self._observe(), float(self.judge.outcome == "success"), over, late, self._info()
+
+    def close_trial(self, why):
+        """Ends the trial without another action: `done`, `gave_up` or `timeout`. The arm holds still while a falling part may still score."""
+        self.judge.closed = self.time
+        for _ in range(0 if why == "gave_up" else int(SETTLE_S / self.m.opt.timestep)):
+            mujoco.mj_step(self.m, self.d)
+            if self.judge.see(self.time, *self._part()):
+                break
+        return self.judge.close(self.time, *self._part(), self.held(), why)
+
+    @property
+    def time(self):
+        return self.d.time - self.began
+
+    def held(self):
+        """Whether the robot touches the part."""
+        for c in self.d.contact[:self.d.ncon]:
+            g = c.geom
+            if any(self.m.geom_bodyid[g[i]] == self.part and self.robot_geoms[g[1 - i]] for i in (0, 1)):
+                return True
+        return False
+
+    def _part(self):
+        return self.d.xpos[self.part], self.d.xmat[self.part].reshape(3, 3)[:, 2]
+
+    def _observe(self):
+        opened, closed = self.robot.open_close
+        out = dict(agent_pos=np.r_[self.d.qpos[self.qadr], (self.d.qpos[self.gadr] - opened) / (closed - opened)].astype(np.float32))
+        if self.cameras:
+            out["pixels"] = {k: self.picture(c) for k, c in self.cameras.items()}
+        return out
+
+    def _info(self):
+        out = dict(is_success=self.judge.outcome == "success", signal="ready", trial=dict(self.trial))
+        if self.judge.outcome:
+            out["outcome"] = self.judge.outcome
+        return out
+
+    def picture(self, camera, size=None):
+        key = (self.object, size or self.image_size)
+        if key not in self._renderers:
+            self._renderers[key] = mujoco.Renderer(self.m, *key[1])
+        r = self._renderers[key]
+        r.update_scene(self.d, camera)
+        return r.render().copy()
+
+    def render(self):
+        return self.picture("view", (720, 960))
+
+    def close(self):
+        for r in self._renderers.values():
+            r.close()
+        self._renderers = {}

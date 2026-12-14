@@ -1,0 +1,16 @@
+name = "Hold a knob open"
+order = 9
+summary = "One arm holds the knob while the other puts the part in."
+skill = "Two arms at once"
+arms = 2
+levers = { path = "drop", cover = "open", release = "hold" }
+
+[status]
+level = "sketch"
+
+[match]
+benchmark = "DuoBench"
+task = "Spring-Door"
+kind = "skill"
+differs = "Their task holds a sprung microwave door, in simulation."
+link = "https://duobench.github.io/"

@@ -1,0 +1,1389 @@
+// Written by build.py. Edit the TOML files instead.
+const CATALOG = {
+ "levels": [
+  "sketch",
+  "cad",
+  "simulated",
+  "built",
+  "tested"
+ ],
+ "levers": [
+  {
+   "id": "shape",
+   "group": "task",
+   "name": "Shape",
+   "question": "Which outline must the part match?",
+   "settings": [
+    {
+     "id": "round",
+     "name": "Round"
+    },
+    {
+     "id": "rectangle",
+     "name": "Rectangle"
+    },
+    {
+     "id": "hexagon",
+     "name": "Hexagon"
+    }
+   ]
+  },
+  {
+   "id": "clearance",
+   "group": "task",
+   "name": "Fit",
+   "question": "How tight is the hole?",
+   "settings": [
+    {
+     "id": "loose",
+     "name": "Loose"
+    },
+    {
+     "id": "tight",
+     "name": "Tight"
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "group": "task",
+   "name": "Path",
+   "question": "How does the part go through?",
+   "settings": [
+    {
+     "id": "drop",
+     "name": "Drop it in"
+    },
+    {
+     "id": "screw",
+     "name": "Screw it in"
+    },
+    {
+     "id": "maze",
+     "name": "Steer it through a maze"
+    }
+   ]
+  },
+  {
+   "id": "cover",
+   "group": "task",
+   "name": "Cover",
+   "question": "Does a lid cover the hole?",
+   "settings": [
+    {
+     "id": "open",
+     "name": "No lid"
+    },
+    {
+     "id": "stays",
+     "name": "A lid that stays open"
+    },
+    {
+     "id": "lid",
+     "name": "A lid that springs shut"
+    },
+    {
+     "id": "latch",
+     "name": "A lid that springs shut and latches"
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "group": "task",
+   "name": "Drawer",
+   "question": "Must the robot open a drawer?",
+   "settings": [
+    {
+     "id": "none",
+     "name": "No drawer"
+    },
+    {
+     "id": "stays",
+     "name": "It stays open"
+    },
+    {
+     "id": "spring",
+     "name": "It springs shut"
+    },
+    {
+     "id": "first",
+     "name": "The part goes in first"
+    },
+    {
+     "id": "shut",
+     "name": "Shut it again"
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "group": "task",
+   "name": "Trap door",
+   "question": "What lets the part fall?",
+   "settings": [
+    {
+     "id": "none",
+     "name": "Nothing holds it"
+    },
+    {
+     "id": "turn",
+     "name": "Turn a knob afterwards"
+    },
+    {
+     "id": "hold",
+     "name": "Hold a knob open"
+    }
+   ]
+  },
+  {
+   "id": "pattern",
+   "group": "run",
+   "name": "Pattern",
+   "question": "Which quadrant comes next?",
+   "settings": [
+    {
+     "id": "same",
+     "name": "The same one"
+    },
+    {
+     "id": "random",
+     "name": "One of four, at random"
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "group": "run",
+   "name": "Belt speed",
+   "question": "Is the part moving?",
+   "settings": [
+    {
+     "id": "stopped",
+     "name": "Stopped"
+    },
+    {
+     "id": "slow",
+     "name": "Slow"
+    },
+    {
+     "id": "fast",
+     "name": "Fast"
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "group": "run",
+   "name": "Handover",
+   "question": "How do two arms share a part?",
+   "settings": [
+    {
+     "id": "tray",
+     "name": "Through a tray"
+    },
+    {
+     "id": "hands",
+     "name": "Hand to hand"
+    }
+   ]
+  },
+  {
+   "id": "tool",
+   "group": "run",
+   "name": "Tool",
+   "question": "What turns the screw?",
+   "needs": {
+    "path": "screw"
+   },
+   "settings": [
+    {
+     "id": "fingers",
+     "name": "Fingers"
+    },
+    {
+     "id": "driver",
+     "name": "A driver"
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Drop a part through",
+   "order": 1,
+   "summary": "The robot matches a part to its hole and lets go. The holes are 10 or 24 mm deep, so it doesn't have to hold the part as straight.",
+   "easier_than": "fmb-insertion",
+   "skill": "Pick and place",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put it through its hole",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "simulated",
+    "proof": "site/img/turntable.webp"
+   },
+   "simulated": {
+    "environment": "mobius/drop-through-v0",
+    "policy": "A script that is told where the peg is",
+    "trials": 12,
+    "successes": 12,
+    "arm_height_mm": 250,
+    "date": "2026-12-13"
+   },
+   "id": "drop-through"
+  },
+  {
+   "name": "Insert a peg",
+   "order": 2,
+   "summary": "The holes are 50 mm deep, so the robot has to hold the peg straight.",
+   "skill": "Precise insertion",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the peg",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put it through its hole",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "simulated",
+    "proof": "site/img/insert.webp"
+   },
+   "match": {
+    "benchmark": "FMB",
+    "task": "Peg insertion",
+    "kind": "direct",
+    "differs": "The holes are as deep as FMB's. Our pegs are 60 mm long, and FMB's are 100 or 150 mm.",
+    "link": "https://functional-manipulation-benchmark.github.io/"
+   },
+   "simulated": {
+    "environment": "mobius/fmb-insertion-v0",
+    "policy": "A script that is told where the peg is",
+    "trials": 12,
+    "successes": 12,
+    "arm_height_mm": 250,
+    "date": "2026-12-13"
+   },
+   "id": "fmb-insertion"
+  },
+  {
+   "name": "Screw a part through",
+   "order": 3,
+   "summary": "The robot turns a screw 1½ turns. The screw drops when its thread runs out.",
+   "skill": "Turning and regrasping",
+   "arms": 1,
+   "levers": {
+    "path": "screw",
+    "cover": "open",
+    "release": "none",
+    "tool": "fingers"
+   },
+   "steps": [
+    {
+     "do": "Pick the screw",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn it until the thread catches",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn it all the way through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/screw.webp"
+   },
+   "match": {
+    "benchmark": "FurnitureBench",
+    "task": "Table leg",
+    "kind": "skill",
+    "differs": "Both tasks take a 540° turn. Their leg ends up tight.",
+    "link": "https://github.com/clvrai/furniture-bench"
+   },
+   "id": "screw-through"
+  },
+  {
+   "name": "Turn a driver",
+   "order": 4,
+   "summary": "The robot takes a driver from its holster and finishes a short screw.",
+   "skill": "Tool use",
+   "arms": 1,
+   "levers": {
+    "path": "screw",
+    "cover": "open",
+    "release": "none",
+    "tool": "driver"
+   },
+   "status": {
+    "level": "sketch"
+   },
+   "match": {
+    "benchmark": "ContactBench",
+    "task": "Screwdriver",
+    "kind": "direct",
+    "differs": "Our screw drops through at the end.",
+    "link": "https://jingyi-xiang.github.io/contactbench"
+   },
+   "id": "driver"
+  },
+  {
+   "name": "Hold a lid open",
+   "order": 5,
+   "summary": "One arm holds a sprung lid while the other puts the part in.",
+   "skill": "Two arms at once",
+   "arms": 2,
+   "levers": {
+    "path": "drop",
+    "cover": "lid",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Hold the lid open",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the part through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/lid.webp"
+   },
+   "match": {
+    "benchmark": "DuoBench",
+    "task": "Hinge-Chest",
+    "kind": "skill",
+    "differs": "Their task opens a small chest for a cube.",
+    "link": "https://duobench.github.io/"
+   },
+   "id": "sprung-lid"
+  },
+  {
+   "name": "Open and shut a drawer",
+   "order": 6,
+   "summary": "The robot pulls a drawer all the way open, drops the part through, and shuts the drawer for the next trial.",
+   "skill": "Steps in order",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "drawer": "shut",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pull the drawer all the way open",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the part through",
+     "seen_by": "gate and tag"
+    },
+    {
+     "do": "Shut the drawer",
+     "seen_by": "camera"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/drawer-cad.webp"
+   },
+   "match": {
+    "benchmark": "LIBERO",
+    "task": "Open the top drawer and put the bowl inside",
+    "kind": "skill",
+    "differs": "Their task is in simulation, and the bowl stays in the drawer.",
+    "link": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+   },
+   "id": "drawer"
+  },
+  {
+   "name": "Steer through a maze",
+   "order": 7,
+   "summary": "The robot lowers, turns and lifts a part until a hidden pin has been through its maze. A program makes new mazes.",
+   "skill": "Moving by touch",
+   "arms": 1,
+   "levers": {
+    "path": "maze",
+    "cover": "open",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Find the way in",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Bring the part through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/maze-cad.webp"
+   },
+   "id": "maze"
+  },
+  {
+   "name": "Turn a knob to release",
+   "order": 8,
+   "summary": "The part rests on a trap door until the robot turns a powered knob.",
+   "skill": "Steps in order",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "release": "turn"
+   },
+   "status": {
+    "level": "sketch"
+   },
+   "match": {
+    "benchmark": "BusyBox",
+    "task": "Knob",
+    "kind": "skill",
+    "differs": "Their knob stops at a number. Ours releases a part.",
+    "link": "https://arxiv.org/html/2602.05441"
+   },
+   "id": "knob-release"
+  },
+  {
+   "name": "Hold a knob open",
+   "order": 9,
+   "summary": "One arm holds the knob while the other puts the part in.",
+   "skill": "Two arms at once",
+   "arms": 2,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "release": "hold"
+   },
+   "status": {
+    "level": "sketch"
+   },
+   "match": {
+    "benchmark": "DuoBench",
+    "task": "Spring-Door",
+    "kind": "skill",
+    "differs": "Their task holds a sprung microwave door, in simulation.",
+    "link": "https://duobench.github.io/"
+   },
+   "id": "knob-hold"
+  },
+  {
+   "name": "Screw two parts together",
+   "order": 10,
+   "summary": "The robot screws a headless screw into a block. Only a finished piece reaches the hole.",
+   "skill": "Assembly with threads",
+   "arms": 2,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "drawer": "none",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick both parts",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Screw them together",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Push the piece across the track",
+     "seen_by": "gate and both tags"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/assembly-cad.webp"
+   },
+   "match": {
+    "benchmark": "NIST Assembly Task Board 1",
+    "task": "Nut threading",
+    "kind": "skill",
+    "differs": "Their board also tests pegs, gears and connectors.",
+    "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
+   },
+   "id": "assemble"
+  },
+  {
+   "name": "Take two parts apart",
+   "order": 11,
+   "summary": "The robot unscrews the piece and puts each part through its own hole.",
+   "skill": "Disassembly",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "cover": "open",
+    "drawer": "none",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the piece",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Unscrew it",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the screw through its hole",
+     "seen_by": "gate and tag"
+    },
+    {
+     "do": "Put the block through its slot",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/assembly-cad.webp"
+   },
+   "id": "take-apart"
+  },
+  {
+   "name": "Hold a drawer open",
+   "order": 12,
+   "summary": "One arm holds a sprung drawer open while the other puts the part in. The drawer shuts by itself.",
+   "skill": "Two arms at once",
+   "arms": 2,
+   "levers": {
+    "path": "drop",
+    "drawer": "spring",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Hold the drawer open",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the part through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/drawer-spring-cad.webp"
+   },
+   "match": {
+    "benchmark": "DuoBench",
+    "task": "Spring-Door",
+    "kind": "skill",
+    "differs": "Their task holds a sprung microwave door, in simulation.",
+    "link": "https://duobench.github.io/"
+   },
+   "id": "drawer-hold"
+  }
+ ],
+ "plates": [
+  {
+   "name": "Shapes quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "This is the easy version of the FMB quadrant, with the same three shapes. The hexagon hole is 10 mm deep, and the other two are 24 mm deep.",
+   "tasks": [
+    "drop-through"
+   ],
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "simulated",
+    "proof": "check.json"
+   },
+   "id": "shapes-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "FMB quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB).",
+   "tasks": [
+    "fmb-insertion"
+   ],
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg"
+   ],
+   "print": "PETG, underside down, no supports",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "simulated",
+    "proof": "check.json"
+   },
+   "id": "fmb-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "Screw quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "One screw fits all three threaded holes, from loose to snug. It drops through after 1½ turns.",
+   "tasks": [
+    "screw-through"
+   ],
+   "objects": [
+    "headless-screw"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "screw-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "Sprung-lid quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "One lid covers three holes. One arm holds it open while the other puts the part in, and a spring shuts it.",
+   "tasks": [
+    "sprung-lid"
+   ],
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg"
+   ],
+   "hardware": [
+    "12 mm rod, 224 mm long",
+    "4 mm steel pin, 136 mm long",
+    "Two small torsion springs"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "lid.step",
+    "lid_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "lid-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "lid.step",
+    "lid_print.stl"
+   ]
+  },
+  {
+   "name": "Drawer quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A drawer covers the hole. The drawer's own hole lines up only in the last 3 mm of the pull. Add a spring to make it shut by itself. Take the roof off to put the part in first.",
+   "tasks": [
+    "drawer",
+    "drawer-hold"
+   ],
+   "objects": [
+    "round-peg"
+   ],
+   "hardware": [
+    "Two 4 mm steel pins",
+    "For the sprung drawer: one Lee Spring LEM045B 13 M and two M3 × 16 button-head screws"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "drawer.step",
+    "drawer_print.stl",
+    "roof.step",
+    "roof_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "drawer-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "drawer.step",
+    "drawer_print.stl",
+    "roof.step",
+    "roof_print.stl"
+   ]
+  },
+  {
+   "name": "Maze quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A short pin stands in each hole, and the maze is cut into the part. One plate takes mazes of any complexity.",
+   "tasks": [
+    "maze"
+   ],
+   "objects": [
+    "maze-stairs-2",
+    "maze-forks-3"
+   ],
+   "hardware": [
+    "Three 3 × 20 mm steel dowel pins"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "pin.step"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "maze-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "pin.step"
+   ]
+  },
+  {
+   "name": "Assembly quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "The robot pushes a finished piece along a track to the hole. A loose or half-screwed part sits too low, so a solid step stops it.",
+   "tasks": [
+    "assemble"
+   ],
+   "objects": [
+    "headless-screw",
+    "tapped-block"
+   ],
+   "hardware": [
+    "Two 4 mm steel pins"
+   ],
+   "way_in": "The sliding frame carries the part in from the side.",
+   "print": "PETG, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "frame.step",
+    "frame_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "assembly-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "frame.step",
+    "frame_print.stl"
+   ]
+  },
+  {
+   "name": "Take-apart quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A round hole takes the screw and a slot takes the block. A finished piece fits neither. A square pocket holds the block for a robot with one arm.",
+   "tasks": [
+    "take-apart"
+   ],
+   "objects": [
+    "headless-screw",
+    "tapped-block"
+   ],
+   "hardware": [],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "take-apart-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "Headless screw",
+   "by": "The MÖBIUS Authors",
+   "summary": "This is a 24 mm shaft with a short 30 mm thread in the middle. It works either way up.",
+   "print": "PETG, standing up, with a brim",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "headless-screw",
+   "size": [
+    60.0,
+    30.0,
+    30.0
+   ],
+   "grams": 36,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Hexagon peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It measures 29.4 mm across its flats, like FMB's small hexagon peg.",
+   "print": "PETG, standing up",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "hexagon-peg",
+   "size": [
+    60.0,
+    33.9,
+    29.4
+   ],
+   "grams": 57,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Maze part, forks",
+   "by": "The MÖBIUS Authors",
+   "summary": "This maze takes 9 moves, with 4 turns and 1 lift. It has 5 dead ends. Run tools/maze_part.py --level forks --seed 3 to make it again.",
+   "print": "PETG, standing up with the handle on top",
+   "license": "CC-BY-4.0",
+   "show_side": 225,
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "maze-forks-3",
+   "size": [
+    60.0,
+    32.4,
+    32.4
+   ],
+   "grams": 52,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Maze part, stairs",
+   "by": "The MÖBIUS Authors",
+   "summary": "This maze takes 7 moves, with 3 turns and no dead ends. Run tools/maze_part.py --level stairs --seed 2 to make it again.",
+   "print": "PETG, standing up with the handle on top",
+   "license": "CC-BY-4.0",
+   "show_side": 0,
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "maze-stairs-2",
+   "size": [
+    60.0,
+    32.4,
+    32.4
+   ],
+   "grams": 55,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Rectangle peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It measures 32.4 × 20.9 mm, like FMB's small rectangle peg.",
+   "print": "PETG, standing up",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "rectangle-peg",
+   "size": [
+    60.0,
+    32.4,
+    20.9
+   ],
+   "grams": 52,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Round peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It is 32.4 mm across, like FMB's small round peg.",
+   "print": "PETG, standing up",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "round-peg",
+   "size": [
+    60.0,
+    32.4,
+    32.4
+   ],
+   "grams": 63,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Tapped block",
+   "by": "The MÖBIUS Authors",
+   "summary": "This block has a thread for the headless screw. A thin lip stops the screw after about one turn.",
+   "print": "PETG, lip down",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "tapped-block",
+   "size": [
+    40.0,
+    40.0,
+    15.0
+   ],
+   "grams": 18,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  }
+ ],
+ "boards": [
+  {
+   "id": "drop",
+   "code": "MB-BFTXB",
+   "name": "Drop",
+   "summary": "Put each peg through its own hole. The holes are shallow.",
+   "trials": 400,
+   "time_limit_s": 60,
+   "turning": "the first quadrant stays in front",
+   "tabletop": false,
+   "quadrants": [
+    "Shapes quadrant"
+   ],
+   "objects": [
+    {
+     "name": "Round peg",
+     "count": 2
+    },
+    {
+     "name": "Hexagon peg",
+     "count": 2
+    },
+    {
+     "name": "Rectangle peg",
+     "count": 2
+    }
+   ],
+   "belt": {
+    "pick_mm_s": 0,
+    "rest_mm_s": 50
+   },
+   "may_use": [
+    "task"
+   ]
+  },
+  {
+   "id": "peg",
+   "code": "MB-43SK0",
+   "name": "Peg",
+   "summary": "Put each peg through its own hole. The holes are 50 mm deep.",
+   "trials": 400,
+   "time_limit_s": 60,
+   "turning": "the first quadrant stays in front",
+   "tabletop": false,
+   "quadrants": [
+    "FMB quadrant"
+   ],
+   "objects": [
+    {
+     "name": "Round peg",
+     "count": 2
+    },
+    {
+     "name": "Hexagon peg",
+     "count": 2
+    },
+    {
+     "name": "Rectangle peg",
+     "count": 2
+    }
+   ],
+   "belt": {
+    "pick_mm_s": 0,
+    "rest_mm_s": 50
+   },
+   "may_use": [
+    "task"
+   ]
+  },
+  {
+   "id": "screw",
+   "code": "MB-CCHFF",
+   "name": "Screw",
+   "summary": "Turn a headless screw all the way through a threaded hole.",
+   "trials": 400,
+   "time_limit_s": 60,
+   "turning": "the first quadrant stays in front",
+   "tabletop": false,
+   "quadrants": [
+    "Screw quadrant"
+   ],
+   "objects": [
+    {
+     "name": "Headless screw",
+     "count": 4
+    }
+   ],
+   "belt": {
+    "pick_mm_s": 0,
+    "rest_mm_s": 50
+   },
+   "may_use": [
+    "task"
+   ]
+  }
+ ],
+ "setups": [
+  {
+   "id": "two-yam-arms",
+   "name": "Two YAM arms on the Peg test",
+   "test": "MB-43SK0",
+   "missing": 14
+  }
+ ],
+ "scores": [],
+ "parts": [
+  {
+   "name": "Belts",
+   "parts": [
+    {
+     "qty": 4,
+     "name": "Desktop belt conveyor",
+     "detail": "4 in wide belt with variable speed",
+     "link": "https://www.amazon.com/Moonshan-Step-Less-Adjustment-Packaging-Production/dp/B0D945H8TG"
+    },
+    {
+     "qty": 4,
+     "name": "Motor controller",
+     "detail": "ServoCity 1x5A, 6 to 24 V",
+     "link": "https://www.servocity.com/1x5a-motor-controller-6-24v-input-9a-burst/"
+    },
+    {
+     "qty": 4,
+     "name": "Roller encoder",
+     "detail": "Same Sky AMT102-V"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "parts": [
+    {
+     "qty": 1,
+     "name": "Plywood board",
+     "detail": "18 mm birch, 1220 × 762 mm"
+    },
+    {
+     "qty": 2,
+     "name": "goBILDA U-channel, 384 mm",
+     "detail": "1120 Series, 15 hole",
+     "link": "https://www.gobilda.com/1120-series-u-channel-15-hole-384mm-length/"
+    },
+    {
+     "qty": 4,
+     "name": "goBILDA U-channel, 288 mm",
+     "detail": "1120 Series, 11 hole",
+     "link": "https://www.gobilda.com/1120-series-u-channel-11-hole-288mm-length/"
+    },
+    {
+     "qty": 8,
+     "name": "goBILDA quad block",
+     "detail": "1201 Series, 43-2",
+     "link": "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/"
+    }
+   ]
+  },
+  {
+   "name": "Turntable",
+   "parts": [
+    {
+     "qty": 1,
+     "name": "goBILDA gear-driven turret",
+     "detail": "2.75:1, 105 mm bore",
+     "link": "https://www.servocity.com/gear-driven-turret-2-75-1-ratio-105mm-id/"
+    },
+    {
+     "qty": 1,
+     "name": "goBILDA 5-turn servo",
+     "detail": "2000-0025-0502. It turns the deck.",
+     "link": "https://www.gobilda.com/2000-series-5-turn-dual-mode-servo-25-2-torque/"
+    },
+    {
+     "qty": 1,
+     "name": "goBILDA compact ServoBlock",
+     "detail": "It holds the servo.",
+     "link": "https://www.gobilda.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/"
+    },
+    {
+     "qty": 4,
+     "name": "goRAIL post, 216 mm",
+     "detail": "1109-0024-0216",
+     "link": "https://www.servocity.com/gobilda-gorail/#gorail"
+    },
+    {
+     "qty": 1,
+     "name": "FEETECH FS90 servo",
+     "detail": "It unlocks the deck.",
+     "link": "https://www.pololu.com/product/2818"
+    },
+    {
+     "qty": 4,
+     "name": "M5 × 10 thumbscrew",
+     "detail": "One for each quadrant"
+    }
+   ]
+  },
+  {
+   "name": "Sensors",
+   "parts": [
+    {
+     "qty": 1,
+     "name": "Raspberry Pi Camera Module 3",
+     "detail": "It films every run from above.",
+     "link": "https://www.raspberrypi.com/products/camera-module-3/"
+    },
+    {
+     "qty": 1,
+     "name": "goRAIL camera post, 912 mm",
+     "detail": "It stands still while the deck turns.",
+     "link": "https://www.servocity.com/gobilda-gorail/#gorail"
+    },
+    {
+     "qty": 1,
+     "name": "Camera extension kit",
+     "detail": "Arducam, for a long cable to the camera",
+     "link": "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/"
+    },
+    {
+     "qty": 8,
+     "name": "Light beam",
+     "detail": "Adafruit 2167",
+     "link": "https://www.adafruit.com/product/2167"
+    },
+    {
+     "qty": 2,
+     "name": "M5Stack Unit NFC",
+     "detail": "It reads each object's tag.",
+     "link": "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916"
+    },
+    {
+     "qty": 50,
+     "name": "NFC tag, 12 × 19 mm",
+     "detail": "NTAG213, two for each object",
+     "link": "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html"
+    },
+    {
+     "qty": 1,
+     "name": "Lever switch",
+     "detail": "Pololu 1402. It shows that the deck is locked.",
+     "link": "https://www.pololu.com/product/1402"
+    }
+   ]
+  },
+  {
+   "name": "Control",
+   "parts": [
+    {
+     "qty": 1,
+     "name": "Pimoroni Servo 2040",
+     "detail": "It runs the belts, the turntable and the sensors.",
+     "link": "https://www.adafruit.com/product/5437"
+    },
+    {
+     "qty": 1,
+     "name": "I2C hub",
+     "detail": "Adafruit 5626, one port for each tag reader",
+     "link": "https://www.adafruit.com/product/5626"
+    },
+    {
+     "qty": 1,
+     "name": "16-input board",
+     "detail": "Adafruit 5346. It reads the chute's light beams.",
+     "link": "https://www.adafruit.com/product/5346"
+    },
+    {
+     "qty": 1,
+     "name": "5 V regulator",
+     "detail": "Pololu 2851. It powers the two servos.",
+     "link": "https://www.pololu.com/product/2851"
+    },
+    {
+     "qty": 1,
+     "name": "Status light",
+     "detail": "Adafruit 1586. It shows ready, moving and fault.",
+     "link": "https://www.adafruit.com/product/1586"
+    },
+    {
+     "qty": 1,
+     "name": "Raspberry Pi 5",
+     "detail": "It runs the experiment and keeps the video.",
+     "link": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+    },
+    {
+     "qty": 1,
+     "name": "7-inch touch screen",
+     "detail": "Raspberry Pi Touch Display 2",
+     "link": "https://www.raspberrypi.com/products/touch-display-2/"
+    },
+    {
+     "qty": 1,
+     "name": "Emergency stop button",
+     "detail": "Schneider XB5AS8445, with a 24 V relay",
+     "link": "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501"
+    },
+    {
+     "qty": 6,
+     "name": "Terminal strip",
+     "detail": "Phoenix Contact PTFIX 18X2,5",
+     "link": "https://www.phoenixcontact.com/us/products/3273308/pdf"
+    },
+    {
+     "qty": 1,
+     "name": "Raspberry Pi power supply",
+     "detail": "27 W, USB-C",
+     "link": "https://www.raspberrypi.com/products/27w-power-supply/"
+    },
+    {
+     "qty": 1,
+     "name": "24 V power supply",
+     "detail": "Sealed desktop supply of about 150 W"
+    }
+   ]
+  },
+  {
+   "name": "Printed and cut",
+   "parts": [
+    {
+     "qty": 4,
+     "name": "Corner block and scoop",
+     "detail": "PETG, for a 256 mm print bed"
+    },
+    {
+     "qty": 1,
+     "name": "Covered chute",
+     "detail": "PETG, in four pieces"
+    },
+    {
+     "qty": 4,
+     "name": "Task quadrant",
+     "detail": "PETG, for a 256 mm print bed"
+    },
+    {
+     "qty": 1,
+     "name": "Clear fence",
+     "detail": "6 mm cast acrylic, for a 400 × 300 mm laser bed"
+    },
+    {
+     "qty": 1,
+     "name": "Clear inner wall",
+     "detail": "3 mm cast acrylic, in four pieces"
+    },
+    {
+     "qty": 1,
+     "name": "Control box",
+     "detail": "Six 6 mm panels on ten printed parts"
+    }
+   ]
+  }
+ ]
+};

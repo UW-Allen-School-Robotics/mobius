@@ -1,0 +1,22 @@
+name = "Hold a lid open"
+order = 5
+summary = "One arm holds a sprung lid while the other puts the part in."
+skill = "Two arms at once"
+arms = 2
+levers = { path = "drop", cover = "lid", release = "none" }
+steps = [
+  { do = "Pick the part", seen_by = "camera" },
+  { do = "Hold the lid open", seen_by = "camera" },
+  { do = "Put the part through", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/lid.webp"
+
+[match]
+benchmark = "DuoBench"
+task = "Hinge-Chest"
+kind = "skill"
+differs = "Their task opens a small chest for a cube."
+link = "https://duobench.github.io/"

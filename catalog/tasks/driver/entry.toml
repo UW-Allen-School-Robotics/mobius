@@ -1,0 +1,16 @@
+name = "Turn a driver"
+order = 4
+summary = "The robot takes a driver from its holster and finishes a short screw."
+skill = "Tool use"
+arms = 1
+levers = { path = "screw", cover = "open", release = "none", tool = "driver" }
+
+[status]
+level = "sketch"
+
+[match]
+benchmark = "ContactBench"
+task = "Screwdriver"
+kind = "direct"
+differs = "Our screw drops through at the end."
+link = "https://jingyi-xiang.github.io/contactbench"

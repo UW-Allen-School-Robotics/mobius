@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use MÖBIUS in academic work, please cite it as below."
+title: "MÖBIUS: Manipulation Open Benchmark for Infinite, Unattended Sorting"
+abstract: >-
+  MÖBIUS is an open benchmark for robot manipulation that resets itself. Four conveyors return each part to the
+  robot, and a motorized turntable presents the task fixtures, so trials can run unattended.
+type: software
+authors:
+  # "The MÖBIUS Authors" are the people listed in AUTHORS.
+  - name: "The MÖBIUS Authors"
+repository-code: "https://github.com/UW-Allen-School-Robotics/mobius"
+url: "https://uw-allen-school-robotics.github.io/mobius/"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - robotics
+  - manipulation
+  - benchmark
+  - open hardware

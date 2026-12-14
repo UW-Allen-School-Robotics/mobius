@@ -1,0 +1,16 @@
+name = "Take two parts apart"
+order = 11
+summary = "The robot unscrews the piece and puts each part through its own hole."
+skill = "Disassembly"
+arms = 1
+levers = { path = "drop", cover = "open", drawer = "none", release = "none" }
+steps = [
+  { do = "Pick the piece", seen_by = "camera" },
+  { do = "Unscrew it", seen_by = "camera" },
+  { do = "Put the screw through its hole", seen_by = "gate and tag" },
+  { do = "Put the block through its slot", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/assembly-cad.webp"

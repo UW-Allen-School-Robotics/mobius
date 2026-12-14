@@ -1,0 +1,14 @@
+name = "Take-apart quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A round hole takes the screw and a slot takes the block. A finished piece fits neither. A square pocket holds the block for a robot with one arm."
+tasks = ["take-apart"]
+objects = ["headless-screw", "tapped-block"]
+hardware = []
+print = "PETG"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

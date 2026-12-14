@@ -1,0 +1,22 @@
+name = "Open and shut a drawer"
+order = 6
+summary = "The robot pulls a drawer all the way open, drops the part through, and shuts the drawer for the next trial."
+skill = "Steps in order"
+arms = 1
+levers = { path = "drop", drawer = "shut", release = "none" }
+steps = [
+  { do = "Pull the drawer all the way open", seen_by = "camera" },
+  { do = "Put the part through", seen_by = "gate and tag" },
+  { do = "Shut the drawer", seen_by = "camera" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/drawer-cad.webp"
+
+[match]
+benchmark = "LIBERO"
+task = "Open the top drawer and put the bowl inside"
+kind = "skill"
+differs = "Their task is in simulation, and the bowl stays in the drawer."
+link = "https://github.com/Lifelong-Robot-Learning/LIBERO"

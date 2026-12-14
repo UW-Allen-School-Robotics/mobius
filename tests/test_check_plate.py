@@ -1,0 +1,79 @@
+"""The fit check has to pass our plates and catch plates that are broken on purpose.
+
+    uv run --python 3.12 --with cadquery --with pytest python -m pytest tests
+"""
+import sys
+import tomllib
+from pathlib import Path
+
+import cadquery as cq
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import check_plate as c  # noqa: E402
+
+V, PLATES, FILES = cq.Vector, ROOT / "catalog" / "plates", ROOT / "site" / "files"
+
+
+def failed(shape, kind, tmp_path):
+    f = tmp_path / "plate.step"
+    cq.exporters.export(cq.Workplane(obj=shape), str(f))
+    return [r["rule"] for r in c.check(f, kind)[0] if not r["ok"]]
+
+
+@pytest.mark.parametrize("plate", sorted(p.parent.name for p in PLATES.glob("*/plate.step")))
+def test_our_plates_fit(plate):
+    entry = tomllib.loads((PLATES / plate / "entry.toml").read_text())
+    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", "quadrant", entry.get("way_in"))[0])
+
+
+@pytest.mark.parametrize("kind", ["quadrant", "deck"])
+def test_a_blank_only_lacks_a_hole(kind):
+    assert [r["rule"] for r in c.check(FILES / f"blank-{kind}.step", kind)[0] if not r["ok"]] == ["A part can drop into the chute"]
+
+
+def test_a_deck_with_one_hole_fits(tmp_path):
+    deck = c.one(c.solids(FILES / "blank-deck.step")).cut(cq.Solid.makeCylinder(16, 40, V(0, 154, -10)))
+    assert failed(deck, "deck", tmp_path) == []
+
+
+def test_a_roof_needs_a_way_in_and_headroom(tmp_path):
+    rule, plate = "A part can drop into the chute", c.one(c.solids(PLATES / "shapes-quadrant" / "plate.step"))
+    for z, named, fits in ((80, False, False), (80, True, True), (40, True, False)):      # no way in named, a good roof, and a roof too low for the longest part
+        f = tmp_path / "plate.step"
+        cq.exporters.export(cq.Workplane(obj=plate.fuse(c.box(-176, -130, -72, 72, z, z + 4))), str(f))
+        rows = c.check(f, "quadrant", "It comes in from the side." if named else None)[0]
+        assert next(r["ok"] for r in rows if r["rule"] == rule) is fits
+
+
+BAD = {
+    "too tall": (lambda q: q.fuse(c.box(-170, -150, 20, 28, 9, 119)), "It stays inside its space"),
+    "leans over the thumbscrew": (lambda q: q.fuse(c.box(-125, -85, -10, -2, 9, 39)), "It stays inside its space"),
+    "hangs into the chute's cover": (lambda q: q.fuse(c.box(-175, -155, 40, 60, -12, 1)), "It stays inside its space"),
+    "crosses the seam": (lambda q: q.fuse(c.box(-130, -110, 120, 140, 0, 10)), "It stays inside its space"),
+    "a pin hole is filled": (lambda q: q.fuse(c.box(-104, -96, 36, 44, 3, 9)), "The fixings match the blank"),
+    "the ring is cut": (lambda q: q.cut(c.box(-196, -186, -20, 20, -1, 4)), "The outer ring is flat underneath"),
+    "moved by 2 mm": (lambda q: q.translate(V(2, 0, 0)), "The fixings match the blank"),
+    "on the wrong side": (lambda q: q.rotate(V(0, 0, 0), V(0, 0, 1), 180), "It faces the robot"),
+}
+
+
+@pytest.mark.parametrize("name", BAD)
+def test_broken_plates_fail(name, tmp_path):
+    change, rule = BAD[name]
+    assert rule in failed(change(c.one(c.solids(PLATES / "shapes-quadrant" / "plate.step"))), "quadrant", tmp_path)
+
+
+@pytest.mark.parametrize("name", sorted(p.parent.name for p in (ROOT / "catalog" / "objects").glob("*/object.step")))
+def test_our_objects_fit(name):
+    import check_object
+    assert all(r["ok"] for r in check_object.check(ROOT / "catalog" / "objects" / name / "object.step")[0])
+
+
+@pytest.mark.parametrize("size, rule", [((30, 30, 70), "It is short enough for the chute"), ((50, 50, 50), "It fits the chute's opening")])
+def test_big_objects_fail(size, rule, tmp_path):
+    import check_object
+    f = tmp_path / "object.step"
+    cq.exporters.export(cq.Workplane().box(*size), str(f))
+    assert rule in [r["rule"] for r in check_object.check(f)[0] if not r["ok"]]

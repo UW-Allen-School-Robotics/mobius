@@ -1,0 +1,43 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: rectangle-peg
+description: It measures 32.4 × 20.9 mm, like FMB's small rectangle peg.
+category:
+- peg
+- graspable
+- fmb
+mass: 0.0516
+dimensions:
+- 0.0324
+- 0.0209
+- 0.06
+material: PETG
+geometric_properties:
+  type: box
+  height: 0.06
+  size:
+  - 0.0324
+  - 0.0209
+  - 0.06
+mujoco:
+  xml_path: rectangle-peg.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - rectangle peg
+  - rectangular peg
+  - fmb rectangle
+frames:
+  asset: The origin is the peg's middle, +Z runs along the peg, and the units are metres.
+mobius:
+  copies: Functional Manipulation Benchmark (FMB), small set
+provenance:
+  geometry: object.step, by The MÖBIUS Authors
+  step_sha256: 8409e1e0f38d53767a9e28675b40c3c7de204cde2f527e582e9a9b207947fecc
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction
