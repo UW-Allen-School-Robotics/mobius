@@ -75,7 +75,7 @@ addEventListener("hashchange", follow);
 document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#plate-"], a[href^="#insert-"], a[href^="#object-"], a[href^="#tool-"]'); if (a && a.getAttribute("href") === location.hash) follow(); });
 follow();
 const made = new Set(CATALOG.plates.flatMap((p) => p.tasks));
-$("#wanted").innerHTML = CATALOG.tasks.filter((t) => !made.has(t.id) && t.status.level === "sketch").map((t) => `<div class="want"><b>${esc(t.name)}</b><span>${esc(t.summary)}</span></div>`).join("");
+$("#wanted").innerHTML = CATALOG.tasks.filter((t) => !made.has(t.id) && t.status.level === "sketch").map((t) => `<div class="want">${t.status.proof ? `<a href="${esc(t.status.proof.replace(/^site\//, ""))}"><img src="${esc(t.status.proof.replace(/^site\//, ""))}" width="1600" height="560" alt="Sketch: ${esc(t.name)}" loading="lazy"></a>` : ""}<b>${esc(t.name)}</b><span>${esc(t.summary)}</span></div>`).join("");
 
 $("#wanted-part").hidden = !$("#wanted").children.length;
 
