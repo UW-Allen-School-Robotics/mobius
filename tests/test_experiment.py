@@ -74,10 +74,16 @@ def test_a_deck_covers_the_whole_turntable():
 def test_our_own_setup_is_valid():
     bad, missing, pinned = x.check(OURS.parent)
     assert not bad and pinned["test_code"] == x.code(pin()[0])
-    assert any("estimate" in m for m in missing)
+    assert sum("a design value" in m for m in missing) == 3                # both arms and the top camera, until someone measures them
 
 
-@pytest.mark.parametrize("old, new, says", [('on = "left"', 'on = "middle"', "on one of the arms"), ("x = -490, y = 150", "x = -100, y = 150", "inside the belts"), ('known = "estimated"', 'known = "maybe"', "known is one of"), ('id = "right"', 'id = "left"', "used twice")])
+def test_an_estimated_place_is_listed(tmp_path):
+    (tmp_path / "experiment.toml").write_text(OURS.read_text().replace('known = "design"', 'known = "estimated"', 1))
+    bad, missing, _ = x.check(tmp_path)
+    assert not bad and sum("an estimate" in m for m in missing) == 1
+
+
+@pytest.mark.parametrize("old, new, says", [('on = "left"', 'on = "middle"', "on one of the arms"), ("x = -490, y = 150", "x = -100, y = 150", "inside the belts"), ('known = "design"', 'known = "maybe"', "known is one of"), ('id = "right"', 'id = "left"', "used twice")])
 def test_a_wrong_robot_is_refused(old, new, says, tmp_path):
     text = OURS.read_text()
     assert old in text

@@ -40,16 +40,18 @@ model = "Intel RealSense D405"
 on = "right"
 mount = "I2RT's D405 bracket"
 
+# Where I2RT's YAM station and the ABC simulator put it: 166 mm behind the arms' bases, 954 mm above them, 60 degrees down.
+# https://github.com/i2rt-robotics/i2rt, i2rt/robot_models/station/yam_station_linear_4310_d405
 [[robot.camera]]
 id = "top"
-model = "Intel RealSense D435"
+model = "Intel RealSense D405"
 on = "scene"
-at = { x = -590, y = 0, z = 900 }
-look_at = { x = -70, y = 0, z = 0 }
-image = [640, 360]
+at = { x = -656, y = 0, z = 1204 }
+look_at = { x = -105, y = 0, z = 250 }
+image = [640, 480]
 fps = 30
-fov_deg = 69
-known = "estimated"
+fov_deg = 73
+known = "design"
 
 [machine]
 id = ""                                 # which MÖBIUS ran it
