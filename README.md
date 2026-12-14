@@ -16,7 +16,7 @@ We are designing the first unit and have not built it yet.
 
 | Part | State |
 |---|---|
-| Catalog | Fourteen plates, eight inserts and eight objects are in CAD. You can download and print them. |
+| Catalog | Fourteen plates, nine inserts and eight objects are in CAD. You can download and print them. |
 | Simulation | Two tasks run in MuJoCo with one arm. |
 | Experiment file and scoring | They work, and nobody has recorded a run yet. |
 | API | It is a draft. The controller's software doesn't exist yet. |
@@ -87,7 +87,7 @@ on their own.
 | What | Licence |
 |---|---|
 | Code | Apache 2.0, in [LICENSE-CODE](LICENSE-CODE) |
-| CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN). An entry that builds on someone else's design can carry its own licence, and its card shows it. |
+| CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN). An entry that builds on someone else's design can carry its own licence, and its card shows it. The SwapBot dock is CC BY-NC-SA 4.0, like SwapBot itself. |
 
 [AUTHORS](AUTHORS) lists the MÖBIUS Authors, and [CITATION.cff](CITATION.cff) says how to cite the project. We develop MÖBIUS at the University of
 Washington's Paul G. Allen School of Computer Science & Engineering.

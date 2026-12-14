@@ -1505,6 +1505,33 @@ const CATALOG = {
    ]
   },
   {
+   "name": "SwapBot dock",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A parked SwapBot tool lies in its cradle with the magnet ring facing up. The robot comes down onto the ring and lifts the tool out.",
+   "objects": [],
+   "tools": [],
+   "hardware": [
+    "SwapBot's own tool holder and ring, from their project"
+   ],
+   "print": "PETG, flat, no supports",
+   "license": "CC-BY-NC-SA-4.0",
+   "based_on": {
+    "name": "SwapBot In The Wild",
+    "link": "https://personalrobotics.github.io/SwapBot-Wild/"
+   },
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "swapbot-dock",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  },
+  {
    "name": "Tool holder",
    "standard": 1,
    "by": "The MÖBIUS Authors",

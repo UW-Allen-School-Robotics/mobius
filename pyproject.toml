@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "MuJoCo models of the MÖBIUS benchmark's objects and task plates"
 readme = "docs/sim-assets.md"
 requires-python = ">=3.11"
-license = "Apache-2.0 AND CC-BY-4.0"
+license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-NC-SA-4.0"
 license-files = ["LICENSE-CODE", "LICENSE-DESIGN", "AUTHORS"]
 authors = [{ name = "The MÖBIUS Authors" }]
 dependencies = []

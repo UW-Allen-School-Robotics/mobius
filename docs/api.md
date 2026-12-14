@@ -189,6 +189,7 @@ The stream is a WebSocket at `/events`. Each event has a number, so `/events?aft
 | `belts` | The loop changes speed or stops | The new speed in mm/s, and who asked |
 | `asked` | The robot asks about a part | The object, and the facts that it got |
 | `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the part if known, and what to do |
+| `question`, `answered` | MÖBIUS asks a person before it goes on, and someone answers | [The question, the answers it takes](parts-api.md#you-can-answer-from-your-phone), and who answered |
 | `state` | The run starts, pauses, stops or ends | The new state, and who asked |
 
 ```json

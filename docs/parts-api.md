@@ -84,7 +84,7 @@ print(c.expected, c.seen, c.missing, c.strays)
 | Code | What it saw | What it usually means | What the run does |
 |---|---|---|---|
 | `part_unread` | A part is one and a half laps late, and the count is right | Its tags face away, or one has failed | Goes on. After 3 laps it pauses. |
-| `part_missing` | A part is one and a half laps late, and the count is one short | It fell off, it is stuck, or the robot still holds it | Pauses after this trial |
+| `part_missing` | A part is one and a half laps late, and the count is one short | It fell off, it is stuck, or the robot still holds it | Pauses after this trial, and asks you |
 | `part_stray` | Something is on the belt that doesn't belong to this run | See the next table | Pauses after this trial |
 | `part_suspect` | One of a part's tags hasn't read for 50 laps, or the part fails far more often than its twins | It may be chipped or worn | Goes on |
 | `part_found` | A lost part is back | Someone put it back, or it came loose | Nothing |
@@ -116,8 +116,7 @@ Every message names the part, says where it was last seen, and tells you what to
   "kind": "warning", "data": { "code": "part_missing", "part": "round-peg-07", "object": "round-peg",
   "last_seen": "corner_3", "laps": 1.6, "picture": "/runs/2027-02-03-001/pictures/2210.jpg",
   "say": "Round peg 07 hasn't come back.",
-  "do": "Look on the floor by the robot and in its hand, then under the turntable. Put it on a belt, or mark it lost.",
-  "then": ["found", "lost"] } }
+  "do": "Look on the floor by the robot and in its hand, then under the turntable. Put it back on a belt." } }
 ```
 
 Read these from the event stream, or let MÖBIUS send them to your lab's chat:
@@ -128,15 +127,54 @@ webhook = "https://chat.example.org/hooks/robot-lab"
 on = ["fault", "parts", "ended"]
 ```
 
-**The run waits for a person by default.** For a night run, the experiment file can say `when_missing = "go_on"`:
+### You can answer from your phone
+
+A missing part doesn't have to end the night. MÖBIUS pauses after the trial, sends you a question with a picture, and goes on when you say so.
+
+```json
+{ "n": 2211, "run": "2027-02-03-001", "trial": 57, "time": "2027-02-03T14:07:44.020Z",
+  "kind": "question", "data": { "id": "q-31", "about": "part_missing", "part": "round-peg-07",
+  "say": "Round peg 07 is missing. One other round peg is still on the belts. Go on without it?",
+  "answers": ["go_on", "wait", "end"], "picture": "/runs/2027-02-03-001/pictures/2211.jpg" } }
+```
+
+| Answer | What happens |
+|---|---|
+| `go_on` | MÖBIUS marks the part as `lost` and goes on with the copies that are left |
+| `wait` | The run stays paused until someone comes to the machine |
+| `end` | The run ends, and its trials so far stay in the log |
+
+You can answer in your lab's chat, on the touchscreen or in code:
+
+```python
+for q in cell.questions():
+    print(q.say)
+    q.answer("go_on", by="your name")
+```
+
+**MÖBIUS checks the machine again before it goes on.** Your OK works only when all of these are true:
+
+- The belts are clear, and no fault is open.
+- Nobody has touched the machine since the pause. Once someone taps the touchscreen, only the touchscreen can start the run again.
+- The question is still the newest one, so an old message can't start anything.
+
+**Some things still need a person in the room.** Nobody can clear a jam, a stray part or the red button from a phone.
+
+**The log keeps every answer,** with who gave it and when. Trials with a part missing are marked `short`. They don't count on the scoreboard, because the test says how many parts
+ride the belts.
+
+The experiment file sets what happens when nobody answers:
 
 ```toml
 [census]
-when_missing = "go_on"     # or "wait", the default
+when_missing = "ask"       # or "go_on", which doesn't ask, or "wait", for a person at the machine
+if_no_answer = "wait"      # or "go_on" or "end"
+after_min = 30             # how long MÖBIUS waits for an answer
 ```
 
-The run then goes on while at least one copy of that object is left. The log marks those trials as `short`. They don't count on the scoreboard, because the
-test says how many parts ride the belts. A stray always makes the run wait.
+A run can only go on while at least one copy of the missing object is left.
+
+**MÖBIUS calls out, and nothing calls in.** It opens the connection to your chat itself, so your lab doesn't have to open its network. Only the people on the lab's list can answer.
 
 ## Disenroll a part
 
@@ -176,6 +214,7 @@ Every copy needs its own number, so its print file differs in that one place. A 
 | `cell.parts.restore(id)` | `POST /parts/{id}/restore` | Puts it back |
 | `cell.parts.lost(id)` | `POST /parts/{id}/lost` | Says that nobody can find it. The run can then go on with another copy. |
 | `cell.census()` | `GET /census` | Compares the parts expected with the parts seen |
+| `cell.questions()`, `q.answer(...)` | `GET /questions`, `POST /questions/{id}` | Lists what MÖBIUS is asking, and answers it |
 
 **Only the experiment key can use these.** The robot can't enroll or disenroll a part, and it never learns a part's number or its tags. With `may_use = ["task", "events"]`, it learns
 only the object, such as `round-peg`.
@@ -186,4 +225,6 @@ only the object, such as `round-peg`.
 
 1. **How late is missing?** The draft says one and a half laps. A test with real tags should set it, because it depends on how often a reader misses a part.
 2. **Parts that touch.** The beam counts two touching parts as one. The test has to show whether both tags still read.
-3. **Finished pieces.** In the assembly task, two parts ride as one. The census then has to expect both tags and one count.
+3. **What happens when nobody answers.** The draft keeps the run paused after 30 minutes.
+4. **Which chat comes first.** The message and the answer need a small connector for each chat service.
+5. **Finished pieces.** In the assembly task, two parts ride as one. The census then has to expect both tags and one count.
