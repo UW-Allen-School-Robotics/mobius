@@ -206,5 +206,119 @@
     "say": "Let go, and the drawer shuts itself"
    }
   ]
+ },
+ "trapped-maze": {
+  "seconds": 20.42,
+  "captions": [
+   {
+    "at": 0.0,
+    "say": "A hole of the same shape lets the grooved peg in"
+   },
+   {
+    "at": 1.7,
+    "say": "The groove sits level with the top of the maze"
+   },
+   {
+    "at": 2.6,
+    "say": "Now the peg can slide. It can't lift out or fall over"
+   },
+   {
+    "at": 4.7,
+    "say": "At the last hole, it falls through"
+   },
+   {
+    "at": 6.6,
+    "say": "The round peg drops into the maze"
+   },
+   {
+    "at": 7.95,
+    "say": "It slides past the dead ends"
+   },
+   {
+    "at": 11.4,
+    "say": "The robot lets go, and the deck turns with the peg inside"
+   },
+   {
+    "at": 13.45,
+    "say": "Then the robot carries on"
+   },
+   {
+    "at": 14.52,
+    "say": "The robot lets go, and the deck turns with the peg inside"
+   },
+   {
+    "at": 16.57,
+    "say": "Then the robot carries on"
+   },
+   {
+    "at": 18.37,
+    "say": "The last hole is over the chute, and the peg falls through"
+   }
+  ]
+ },
+ "trapped-maze-shapes": {
+  "seconds": 24.58,
+  "captions": [
+   {
+    "at": 0.0,
+    "say": "The round peg goes into the round hole"
+   },
+   {
+    "at": 1.35,
+    "say": "It goes straight over the crossing on its way"
+   },
+   {
+    "at": 2.08,
+    "say": "The robot lets go, and the deck turns with the peg inside"
+   },
+   {
+    "at": 4.13,
+    "say": "It goes straight over the crossing on its way"
+   },
+   {
+    "at": 5.93,
+    "say": "Only the round peg fits this hole, and it falls through"
+   },
+   {
+    "at": 7.08,
+    "say": "The deck turns the hexagon hole to the robot"
+   },
+   {
+    "at": 8.13,
+    "say": "The hexagon peg goes into the hexagon hole"
+   },
+   {
+    "at": 9.53,
+    "say": "The robot lets go, and the deck turns with the peg inside"
+   },
+   {
+    "at": 11.58,
+    "say": "It goes straight over the crossing on its way"
+   },
+   {
+    "at": 14.4,
+    "say": "Only the hexagon peg fits this hole, and it falls through"
+   },
+   {
+    "at": 15.55,
+    "say": "The deck turns the rectangle hole to the robot"
+   },
+   {
+    "at": 16.6,
+    "say": "The rectangle peg goes into the rectangle hole"
+   },
+   {
+    "at": 18.0,
+    "say": "The robot lets go, and the deck turns with the peg inside"
+   },
+   {
+    "at": 20.05,
+    "say": "It goes straight over the crossing on its way"
+   },
+   {
+    "at": 22.53,
+    "say": "Only the rectangle peg fits this hole, and it falls through"
+   }
+  ]
  }
 }

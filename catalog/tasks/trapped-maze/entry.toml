@@ -1,0 +1,16 @@
+name = "Slide a trapped peg"
+order = 13
+summary = "The peg has a groove, and the maze holds it by the groove. The robot slides it to the hole where it falls through, and the turntable turns on the way."
+skill = "Moving along a path"
+arms = 1
+levers = { path = "trapped", cover = "open", release = "none" }
+steps = [
+  { do = "Pick the peg", seen_by = "camera" },
+  { do = "Lower it through its hole into the maze", seen_by = "camera" },
+  { do = "Slide it to the last hole", seen_by = "camera" },
+  { do = "Let it fall through", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "catalog/plates/trapped-maze-deck/check.json"

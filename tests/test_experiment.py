@@ -63,6 +63,14 @@ def test_the_reader_can_sit_on_the_turntable():
     assert pin(**ask)[0] is None
 
 
+def test_a_deck_covers_the_whole_turntable():
+    pegs = dict(objects={"grooved-round-peg": 2}, turning="robot", may_use=["task", "table"])
+    test, bad = pin(quadrants=["trapped-maze-deck"], **pegs)
+    assert not bad and test["quadrants"][0]["task"] == "trapped-maze"
+    assert "trapped" in x.plan(tomllib.loads(OURS.read_text()), test)
+    assert any("only plate" in b for b in pin(quadrants=["trapped-maze-deck", "blank", "blank", "blank"], **pegs)[1])
+
+
 def test_our_own_setup_is_valid():
     bad, missing, pinned = x.check(OURS.parent)
     assert not bad and pinned["test_code"] == x.code(pin()[0])

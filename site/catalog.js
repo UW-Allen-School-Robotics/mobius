@@ -75,6 +75,10 @@ const CATALOG = {
     {
      "id": "maze",
      "name": "Steer it through a maze"
+    },
+    {
+     "id": "trapped",
+     "name": "Slide it along a maze that holds it"
     }
    ]
   },
@@ -878,6 +882,186 @@ const CATALOG = {
     }
    ],
    "clip_version": "987bd441"
+  },
+  {
+   "name": "Slide a trapped peg",
+   "order": 13,
+   "summary": "The peg has a groove, and the maze holds it by the groove. The robot slides it to the hole where it falls through, and the turntable turns on the way.",
+   "skill": "Moving along a path",
+   "arms": 1,
+   "levers": {
+    "path": "trapped",
+    "cover": "open",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the peg",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Lower it through its hole into the maze",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Slide it to the last hole",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Let it fall through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "catalog/plates/trapped-maze-deck/check.json"
+   },
+   "id": "trapped-maze",
+   "clip": [
+    {
+     "at": 0.0,
+     "say": "A hole of the same shape lets the grooved peg in."
+    },
+    {
+     "at": 1.7,
+     "say": "The groove sits level with the top of the maze."
+    },
+    {
+     "at": 2.6,
+     "say": "Now the peg can slide. It can't lift out or fall over."
+    },
+    {
+     "at": 4.7,
+     "say": "At the last hole, it falls through."
+    },
+    {
+     "at": 6.6,
+     "say": "The round peg drops into the maze."
+    },
+    {
+     "at": 7.95,
+     "say": "It slides past the dead ends."
+    },
+    {
+     "at": 11.4,
+     "say": "The robot lets go, and the deck turns with the peg inside."
+    },
+    {
+     "at": 13.45,
+     "say": "Then the robot carries on."
+    },
+    {
+     "at": 14.52,
+     "say": "The robot lets go, and the deck turns with the peg inside."
+    },
+    {
+     "at": 16.57,
+     "say": "Then the robot carries on."
+    },
+    {
+     "at": 18.37,
+     "say": "The last hole is over the chute, and the peg falls through."
+    }
+   ],
+   "clip_version": "c8f74151"
+  },
+  {
+   "name": "Sort trapped pegs",
+   "order": 14,
+   "summary": "Three shapes share one maze, and their paths cross. Each peg goes in and comes out only through a hole of its own shape.",
+   "skill": "Moving along a path",
+   "arms": 1,
+   "levers": {
+    "path": "trapped",
+    "cover": "open",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the peg",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Lower it through its hole into the maze",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Slide it to the last hole",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Let it fall through",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "catalog/plates/trapped-maze-shapes-deck/check.json"
+   },
+   "id": "trapped-maze-shapes",
+   "clip": [
+    {
+     "at": 0.0,
+     "say": "The round peg goes into the round hole."
+    },
+    {
+     "at": 1.35,
+     "say": "It goes straight over the crossing on its way."
+    },
+    {
+     "at": 2.08,
+     "say": "The robot lets go, and the deck turns with the peg inside."
+    },
+    {
+     "at": 4.13,
+     "say": "It goes straight over the crossing on its way."
+    },
+    {
+     "at": 5.93,
+     "say": "Only the round peg fits this hole, and it falls through."
+    },
+    {
+     "at": 7.08,
+     "say": "The deck turns the hexagon hole to the robot."
+    },
+    {
+     "at": 8.13,
+     "say": "The hexagon peg goes into the hexagon hole."
+    },
+    {
+     "at": 9.53,
+     "say": "The robot lets go, and the deck turns with the peg inside."
+    },
+    {
+     "at": 11.58,
+     "say": "It goes straight over the crossing on its way."
+    },
+    {
+     "at": 14.4,
+     "say": "Only the hexagon peg fits this hole, and it falls through."
+    },
+    {
+     "at": 15.55,
+     "say": "The deck turns the rectangle hole to the robot."
+    },
+    {
+     "at": 16.6,
+     "say": "The rectangle peg goes into the rectangle hole."
+    },
+    {
+     "at": 18.0,
+     "say": "The robot lets go, and the deck turns with the peg inside."
+    },
+    {
+     "at": 20.05,
+     "say": "It goes straight over the crossing on its way."
+    },
+    {
+     "at": 22.53,
+     "say": "Only the rectangle peg fits this hole, and it falls through."
+    }
+   ],
+   "clip_version": "e186bc1e"
   }
  ],
  "plates": [
@@ -1251,6 +1435,74 @@ const CATALOG = {
    ]
   },
   {
+   "name": "Trapped maze, one shape",
+   "kind": "deck",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "The round peg has an 18-step way through, with 7 places to go wrong and 2 quarter turns of the table.",
+   "replaces": "raised middle",
+   "tasks": [
+    "trapped-maze"
+   ],
+   "objects": [
+    "grooved-round-peg"
+   ],
+   "hardware": [
+    "47 M3 × 16 cap screws, from below",
+    "It uses the raised middle's own four M4 screws"
+   ],
+   "print": "PETG, the floor in four pieces and the top in 9, top pieces face down",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "print_pieces.zip"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "trapped-maze-deck",
+   "files": [
+    "plate.step",
+    "plate.svg",
+    "print_pieces.zip"
+   ]
+  },
+  {
+   "name": "Trapped maze, three shapes",
+   "kind": "deck",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "Each shape has its own way in, its own way out and its own path. The paths cross twice.",
+   "replaces": "raised middle",
+   "tasks": [
+    "trapped-maze-shapes"
+   ],
+   "objects": [
+    "grooved-round-peg",
+    "grooved-hexagon-peg",
+    "grooved-rectangle-peg"
+   ],
+   "hardware": [
+    "44 M3 × 16 cap screws, from below",
+    "It uses the raised middle's own four M4 screws"
+   ],
+   "print": "PETG, the floor in four pieces and the top in 9, top pieces face down",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "print_pieces.zip"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "trapped-maze-shapes-deck",
+   "files": [
+    "plate.step",
+    "plate.svg",
+    "print_pieces.zip"
+   ]
+  },
+  {
    "name": "Bench quadrant",
    "kind": "quadrant",
    "standard": 1,
@@ -1594,6 +1846,87 @@ const CATALOG = {
   }
  ],
  "objects": [
+  {
+   "name": "Grooved hexagon peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It is the plain hexagon peg, 29.4 mm across its flats, with a groove 6.4 mm high round its middle. The maze holds it by the groove.",
+   "print": "PETG, standing up, with support in the groove",
+   "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "grooved-hexagon-peg",
+   "size": [
+    60.0,
+    33.9,
+    29.4
+   ],
+   "grams": 52,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Grooved rectangle peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It is the plain rectangle peg, 32.4 × 20.9 mm, with a groove 6.4 mm high round its middle. The maze holds it by the groove.",
+   "print": "PETG, standing up, with support in the groove",
+   "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "grooved-rectangle-peg",
+   "size": [
+    60.0,
+    32.4,
+    20.9
+   ],
+   "grams": 47,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Grooved round peg",
+   "by": "The MÖBIUS Authors",
+   "summary": "It is the plain round peg, 32.4 mm across, with a groove 6.4 mm high round its middle. The maze holds it by the groove.",
+   "print": "PETG, standing up, with support in the groove",
+   "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "grooved-round-peg",
+   "size": [
+    60.0,
+    32.4,
+    32.4
+   ],
+   "grams": 57,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
   {
    "name": "Headless screw",
    "by": "The MÖBIUS Authors",

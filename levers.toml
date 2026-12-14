@@ -20,7 +20,7 @@ id = "path"
 group = "task"
 name = "Path"
 question = "How does the part go through?"
-settings = [{ id = "drop", name = "Drop it in" }, { id = "screw", name = "Screw it in" }, { id = "maze", name = "Steer it through a maze" }]
+settings = [{ id = "drop", name = "Drop it in" }, { id = "screw", name = "Screw it in" }, { id = "maze", name = "Steer it through a maze" }, { id = "trapped", name = "Slide it along a maze that holds it" }]
 
 [[lever]]
 id = "cover"

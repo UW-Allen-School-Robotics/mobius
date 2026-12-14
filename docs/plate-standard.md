@@ -21,4 +21,17 @@ and Z points up. A quadrant sits in front of the robot, over the blank.
 
 **A deck** has the same holes and the same space on all four sides.
 
+**A deck can replace the raised middle.** Then it fills the middle of the turntable and bolts to the hub itself. Its entry says `replaces = "raised middle"`, and the
+check looks at the hub instead of the blank's fixings:
+
+| What | Size |
+|---|---|
+| Camera mast | A hole 44 mm across in the middle |
+| Hub plate | Nothing below Z = 4, out to 126.5 mm from the middle |
+| Pins | Eight holes for 6 mm pins that stand 3.5 mm over the hub plate, at (±100, ±40) and (±40, ±100) |
+| Screws | Four M4 threaded inserts from below, at (±45, 0) and (0, ±45) |
+| Space above | From the hub plate up to 100 mm above the underside |
+
+The camera head comes off once to fit such a deck.
+
 **When the standard changes,** it gets a new number. A plate keeps the number it was designed to, and the catalog shows it.

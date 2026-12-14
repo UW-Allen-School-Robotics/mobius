@@ -1,0 +1,16 @@
+name = "Trapped maze, three shapes"
+kind = "deck"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "Each shape has its own way in, its own way out and its own path. The paths cross twice."
+replaces = "raised middle"
+tasks = ["trapped-maze-shapes"]
+objects = ["grooved-round-peg", "grooved-hexagon-peg", "grooved-rectangle-peg"]
+hardware = ["44 M3 × 16 cap screws, from below", "It uses the raised middle's own four M4 screws"]
+print = "PETG, the floor in four pieces and the top in 9, top pieces face down"
+license = "CC-BY-4.0"
+extra_files = ["print_pieces.zip"]
+
+[status]
+level = "cad"
+proof = "check.json"
