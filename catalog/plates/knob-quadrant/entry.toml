@@ -1,0 +1,16 @@
+name = "Knob quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A quarter turn of the knob slides a shutter out from under the part. A spring shuts it again when the robot lets go. It needs no motor."
+tasks = ["knob-release", "knob-hold"]
+objects = ["round-peg"]
+hardware = ["One Lee Spring LEM045B 13 M", "Four M3 × 10 and three M3 × 16 screws"]
+way_in = "The part drops into the ring from above and waits on the shutter."
+print = "PETG"
+license = "CC-BY-4.0"
+extra_files = ["lid.step", "lid_print.stl", "shutter.step", "shutter_print.stl", "crank.step", "crank_print.stl", "knob.step", "knob_print.stl"]
+
+[status]
+level = "cad"
+proof = "check.json"

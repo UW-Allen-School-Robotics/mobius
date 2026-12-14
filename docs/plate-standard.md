@@ -12,7 +12,7 @@ and Z points up. A quadrant sits in front of the robot, over the blank.
 | Holes | A part drops at X = −154, and at Y = +48, 0 or −48. The chute's opening under the holes is 44 mm wide. |
 | Longest part | 60 mm |
 | Roof | A fixed roof may cover a hole if the space under it is open to 70 mm above the underside, so the longest part can stand there. The entry's `way_in` says how a part gets in. |
-| Space above | From 120 mm out to the edge, up to 100 mm above the underside |
+| Space above | From 120 mm out to the edge, up to 100 mm above the underside. A loose tool may stand up to 115 mm above it. |
 | Space below | Down to 14 mm below the underside, around the holes at Y = 0 and −48. Nothing may hang down anywhere else. |
 | Flat ring | The underside stays whole from 188 mm out to the edge. |
 | Fixings | Everything within 120 mm of the centre stays as it is in the blank. |

@@ -329,7 +329,7 @@ const CATALOG = {
   {
    "name": "Turn a driver",
    "order": 4,
-   "summary": "The robot takes a driver from its holster and finishes a short screw.",
+   "summary": "The robot drops a short screw into a ring, turns it through with a driver and puts the driver back.",
    "skill": "Tool use",
    "arms": 1,
    "levers": {
@@ -338,8 +338,27 @@ const CATALOG = {
     "release": "none",
     "tool": "driver"
    },
+   "steps": [
+    {
+     "do": "Drop the screw into the ring",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Take the driver",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn the screw all the way through",
+     "seen_by": "gate"
+    },
+    {
+     "do": "Put the driver back",
+     "seen_by": "camera"
+    }
+   ],
    "status": {
-    "level": "sketch"
+    "level": "cad",
+    "proof": "site/img/driver-cad.webp"
    },
    "match": {
     "benchmark": "ContactBench",
@@ -460,7 +479,7 @@ const CATALOG = {
   {
    "name": "Turn a knob to release",
    "order": 8,
-   "summary": "The part rests on a trap door until the robot turns a powered knob.",
+   "summary": "The part waits on a shutter until the robot turns a knob.",
    "skill": "Steps in order",
    "arms": 1,
    "levers": {
@@ -468,8 +487,19 @@ const CATALOG = {
     "cover": "open",
     "release": "turn"
    },
+   "steps": [
+    {
+     "do": "Put the part in the ring",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn the knob until the part falls",
+     "seen_by": "gate and tag"
+    }
+   ],
    "status": {
-    "level": "sketch"
+    "level": "cad",
+    "proof": "site/img/knob-cad.webp"
    },
    "match": {
     "benchmark": "BusyBox",
@@ -483,7 +513,7 @@ const CATALOG = {
   {
    "name": "Hold a knob open",
    "order": 9,
-   "summary": "One arm holds the knob while the other puts the part in.",
+   "summary": "One arm holds the knob open while the other puts the part in. The shutter shuts by itself.",
    "skill": "Two arms at once",
    "arms": 2,
    "levers": {
@@ -491,8 +521,23 @@ const CATALOG = {
     "cover": "open",
     "release": "hold"
    },
+   "steps": [
+    {
+     "do": "Pick the part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Hold the knob open",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the part through",
+     "seen_by": "gate and tag"
+    }
+   ],
    "status": {
-    "level": "sketch"
+    "level": "cad",
+    "proof": "site/img/knob-cad.webp"
    },
    "match": {
     "benchmark": "DuoBench",
@@ -698,6 +743,34 @@ const CATALOG = {
    ]
   },
   {
+   "name": "Driver quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A short screw drops into a raised ring, where fingers can't hold it. The robot takes the driver from its socket, turns the screw through and puts the driver back.",
+   "tasks": [
+    "driver"
+   ],
+   "objects": [
+    "short-screw"
+   ],
+   "hardware": [
+    "One ContactBench screwdriver with a 5 mm square tip, made from ContactBench's own files"
+   ],
+   "print": "PETG, rings up, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "driver-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
    "name": "Sprung-lid quadrant",
    "kind": "quadrant",
    "standard": 1,
@@ -806,6 +879,55 @@ const CATALOG = {
     "plate_print.stl",
     "plate.svg",
     "pin.step"
+   ]
+  },
+  {
+   "name": "Knob quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A quarter turn of the knob slides a shutter out from under the part. A spring shuts it again when the robot lets go. It needs no motor.",
+   "tasks": [
+    "knob-release",
+    "knob-hold"
+   ],
+   "objects": [
+    "round-peg"
+   ],
+   "hardware": [
+    "One Lee Spring LEM045B 13 M",
+    "Four M3 × 10 and three M3 × 16 screws"
+   ],
+   "way_in": "The part drops into the ring from above and waits on the shutter.",
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "lid.step",
+    "lid_print.stl",
+    "shutter.step",
+    "shutter_print.stl",
+    "crank.step",
+    "crank_print.stl",
+    "knob.step",
+    "knob_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "knob-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "lid.step",
+    "lid_print.stl",
+    "shutter.step",
+    "shutter_print.stl",
+    "crank.step",
+    "crank_print.stl",
+    "knob.step",
+    "knob_print.stl"
    ]
   },
   {
@@ -1007,6 +1129,29 @@ const CATALOG = {
     32.4
    ],
    "grams": 63,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
+   ]
+  },
+  {
+   "name": "Short screw",
+   "by": "The MÖBIUS Authors",
+   "summary": "This screw is too short for fingers once it sits in its ring. It has a 5.5 mm square socket in both ends, so it works either way up.",
+   "print": "PETG, standing up",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "short-screw",
+   "size": [
+    30.0,
+    30.0,
+    30.0
+   ],
+   "grams": 18,
    "files": [
     "object.step",
     "object_print.stl",

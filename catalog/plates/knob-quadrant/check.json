@@ -1,0 +1,44 @@
+{
+ "standard": 1,
+ "sha256": "db94596a53cff266e6b7a27914655d0ef437ead9dac1a7c8a29b59bc8c1378e5",
+ "shape": {
+  "plate.step": "4852f06a406e",
+  "lid.step": "11300071dec4",
+  "shutter.step": "09d40e096bab",
+  "crank.step": "1bfdc1c7cfe2",
+  "knob.step": "8c679105911b"
+ },
+ "ok": true,
+ "rules": [
+  {
+   "rule": "One or more valid solids",
+   "ok": true,
+   "say": "The file holds 1 solid."
+  },
+  {
+   "rule": "The fixings match the blank",
+   "ok": true,
+   "say": "The pins, the thumbscrew and the hooked edge fit."
+  },
+  {
+   "rule": "It stays inside its space",
+   "ok": true,
+   "say": "It stays inside its space."
+  },
+  {
+   "rule": "The outer ring is flat underneath",
+   "ok": true,
+   "say": "The rests have a flat ring to support."
+  },
+  {
+   "rule": "A part can drop into the chute",
+   "ok": true,
+   "say": "1 of 3 hole positions are open under the roof. The part drops into the ring from above and waits on the shutter."
+  },
+  {
+   "rule": "It fits a 256 mm print bed",
+   "ok": true,
+   "say": "It measures 194 × 194 × 22 mm."
+  }
+ ]
+}

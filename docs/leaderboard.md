@@ -67,7 +67,7 @@ range is above 70%.
 | The table turns and locks | The wedge's switch |
 | The finished piece goes through the checker | The light beam, and the tags of all its parts |
 | A part leaves the belt, or sits in the kit or the bench | The overhead camera |
-| A tool leaves its holster | The overhead camera, or a switch in the holster |
+| A tool leaves its socket and comes back | The overhead camera |
 
 The camera steps need software that finds parts in the picture. Nobody has written it yet.
 

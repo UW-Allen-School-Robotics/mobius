@@ -17,7 +17,7 @@ id = "left"
 model = "I2RT YAM"
 gripper = "I2RT linear_4310"
 side = "front"
-base = { x = -554, y = 150, z = 250, yaw = 0 }
+base = { x = -490, y = 150, z = 250, yaw = 0 }
 known = "design"
 
 [[robot.arm]]
@@ -25,7 +25,7 @@ id = "right"
 model = "I2RT YAM"
 gripper = "I2RT linear_4310"
 side = "front"
-base = { x = -554, y = -150, z = 250, yaw = 0 }
+base = { x = -490, y = -150, z = 250, yaw = 0 }
 known = "design"
 
 [[robot.camera]]
@@ -44,8 +44,8 @@ mount = "I2RT's D405 bracket"
 id = "top"
 model = "Intel RealSense D435"
 on = "scene"
-at = { x = -654, y = 0, z = 900 }
-look_at = { x = -134, y = 0, z = 0 }
+at = { x = -590, y = 0, z = 900 }
+look_at = { x = -70, y = 0, z = 0 }
 image = [640, 360]
 fps = 30
 fov_deg = 69

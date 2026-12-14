@@ -127,7 +127,8 @@
           <tr><td>Task order</td><td>One task throughout, a fixed order, a random order, or the robot's choice</td></tr>
           <tr><td>Belt speed</td><td>Stopped during each pick, or any speed in mm/s</td></tr>
           <tr><td>Trials</td><td>The number of trials, and the time limit for each one</td></tr>
-          <tr><td>Robot's inputs</td><td>The task alone, or also the overhead camera, the sensor events and the turntable</td></tr>
+          <tr><td>Robot's inputs</td><td>The task alone, or also the overhead camera and the sensor events</td></tr>
+          <tr><td>Robot's controls</td><td>None, or the turntable, the belts or both</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -145,14 +146,14 @@ trials    = 400
 [[robot.arm]]
 id    = "left"
 model = "I2RT YAM"
-base  = { x = -554, y = 150, z = 250, yaw = 0 }
+base  = { x = -490, y = 150, z = 250, yaw = 0 }
 
 [[robot.camera]]
 id      = "top"
 model   = "Intel RealSense D435"
 on      = "scene"
-at      = { x = -654, y = 0, z = 900 }
-look_at = { x = -134, y = 0, z = 0 }</code></pre>
+at      = { x = -590, y = 0, z = 900 }
+look_at = { x = -70, y = 0, z = 0 }</code></pre>
         <p class="muted">Every position is in millimetres. The origin is the centre of the four belts, on top of the board.</p>
         <div class="get" id="setup-files"></div>
       </div>
@@ -183,9 +184,9 @@ look_at = { x = -134, y = 0, z = 0 }</code></pre>
     <h3 class="subhead">Objects</h3>
     <p class="muted">Your robot handles these parts. Several plates share the same ones, so you print them once.</p>
     <div class="cards small" id="object-cards"></div>
-    <h3 class="subhead">Plates we would like to see</h3>
+    <div id="wanted-part"><h3 class="subhead">Plates we would like to see</h3>
     <p class="muted">We have sketched these tasks, and nobody has designed their plates yet.</p>
-    <div class="wanted" id="wanted"></div>
+    <div class="wanted" id="wanted"></div></div>
   </section>
 
   <section class="panel" id="design" aria-labelledby="des-h">
@@ -219,7 +220,7 @@ look_at = { x = -134, y = 0, z = 0 }</code></pre>
         <tr><td>Hole positions</td><td>154 mm from the centre, at +48, 0 and −48 mm across</td></tr>
         <tr><td>Chute opening</td><td>44 mm wide under the holes</td></tr>
         <tr><td>Longest part</td><td>60 mm</td></tr>
-        <tr><td>Space above</td><td>100 mm high, from 120 mm out to the edge</td></tr>
+        <tr><td>Space above</td><td>100 mm high, from 120 mm out to the edge, and 115 mm for a loose tool</td></tr>
         <tr><td>Space below</td><td>14 mm at the 0 and −48 mm holes, and none anywhere else</td></tr>
         <tr><td>Flat ring</td><td>A flat underside from 188 mm out to the edge</td></tr>
         <tr><td>Fixings</td><td>Two 6 mm pins and one M5 thumbscrew, already in the blanks</td></tr>
@@ -236,6 +237,12 @@ look_at = { x = -134, y = 0, z = 0 }</code></pre>
     <div class="kit" id="kit"></div>
     <p class="fine">You also need M4 screws, threaded inserts and wood screws. The printed parts and the assembly steps will
       join this page after the first build.</p>
+    <h3 class="subhead">Guides</h3>
+    <div class="guides">
+      <a class="file" href="wiring.html"><b>Make the cables</b><small>All 41 cables, drawn wire by wire. Nobody has made one yet.</small></a>
+      <a class="file" href="screen.html"><b>Try the touchscreen</b><small>A working design with made-up data</small></a>
+      <a class="file" href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/api.md" rel="noopener"><b>Read the API</b><small>A draft. The controller's software doesn't exist yet.</small></a>
+    </div>
   </section>
 
   <footer class="foot muted">

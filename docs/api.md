@@ -183,6 +183,7 @@ The stream is a WebSocket at `/events`. Each event has a number, so `/events?aft
 | `trial_ended` | MÖBIUS scores the trial | Outcome, duration, hole, object, and the successes and trials so far |
 | `signal` | The machine becomes ready, starts moving or stops on a fault | `ready`, `moving` or `fault` |
 | `table` | The table unlocks, turns or locks | The quadrant in front |
+| `belts` | The loop changes speed or stops | The new speed in mm/s, and who asked |
 | `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the object if known, and what to do |
 | `state` | The run starts, pauses, stops or ends | The new state, and who asked |
 
@@ -278,10 +279,37 @@ signals, whatever the setting.
 | `task` | The task, the object and the instruction. This is the default. |
 | `camera` | The overhead camera as well. It is off unless the experiment asks for it. |
 | `events` | Gates and tags as they happen, so the robot knows which part is coming |
-| `table` | Calls that turn the table |
+| `table` | Calls that [turn the table](turntable-api.md) |
+| `belts` | Calls that change the belts' speed or stop them |
 
 The log keeps the setting beside the score, and two runs compare fairly only when it matches. Your experiment key always sees everything, so you can
 watch the camera during any run.
+
+## Let the robot control the belts
+
+MÖBIUS normally runs the belts by itself. An experiment can hand them to the robot with `may_use = ["task", "belts"]`.
+
+```python
+belts = cell.belts
+belts.speed(25)            # slow the loop to 25 mm/s while a part comes close
+belts.stop()               # stop it for the pick
+pick(trial.object)
+belts.speed(50)            # run again
+```
+
+| Call | Request | What it does |
+|---|---|---|
+| `belts.state()` | `GET /belts` | Gives the speed of the loop now, and the speed it is heading for |
+| `belts.speed(mm_s)` | `POST /belts` | Sets the speed of the whole loop |
+| `belts.stop()` | `POST /belts` | Stops the loop. It is the same as a speed of 0. |
+
+- **All four belts change together.** If one belt stopped alone, the parts behind it would pile up at its corner.
+- **The experiment file sets the top speed.** The loop starts at `rest_mm_s`, and the robot can ask for anything from 0 up to that.
+- **The slower robot wins.** With a robot on each side, the loop runs at the lower of the two speeds.
+- **MÖBIUS can still stop the belts.** A fault, a pause or the red button comes first, and the answer is then 409 with the reason.
+- **The log keeps every change.** A `belts` event holds the new speed and who asked for it.
+
+A policy that stops the belts for every pick has an easier task, so `may_use` is part of the test's code.
 
 ## When something goes wrong
 

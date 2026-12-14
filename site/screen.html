@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The touchscreen: MÖBIUS</title>
+<meta name="description" content="A working design for the MÖBIUS touchscreen, with made-up data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="index.html#build">Build it</a><a href="wiring.html">Cables</a></span>
+</nav>
+<main id="top">
+  <section class="panel" id="about">
+    <header class="sechead"><h1>The touchscreen</h1>
+      <p class="muted">Tap through it. This is a design with made-up data, and it doesn't control a MÖBIUS yet.</p></header>
+    <div class="bezel"><div class="fit" id="fit"><div class="ui" id="ui" data-signal="ready"></div></div></div>
+    <p class="sr" id="say" role="status"></p>
+    <div class="demo">
+      <span class="muted">Make something happen</span>
+      <button class="chip" data-demo="jam">Jam a belt</button><button class="chip" data-demo="hole">Leave a part in a hole</button><button class="chip" data-demo="red">Press the red button</button><button class="chip" data-demo="warn">Miss two tags</button><button class="chip" data-demo="end">Finish the run</button>
+    </div>
+  </section>
+  <section class="panel">
+    <header class="sechead"><h2>How it works</h2></header>
+    <div class="tablewrap"><table class="spec"><thead><tr><th>Screen</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>Choose</td><td>It lists your experiment files. Each one shows its test code.</td></tr>
+      <tr><td>Check</td><td>It shows what the file asks for beside what MÖBIUS finds. Start appears only when they match.</td></tr>
+      <tr><td>Run</td><td>It shows the current task, the score so far and the last trials. Pause waits for the trial to end.</td></tr>
+      <tr><td>Fault</td><td>It says what happened, shows where, and lists what to do. Resume works once the sensors see that the problem is gone.</td></tr>
+      <tr><td>Results</td><td>It shows the success rate with its 95% confidence interval, and the rate for each object.</td></tr>
+      <tr><td>Tools</td><td>It shows every sensor live, and moves one thing at a time. You hold a button to move something.</td></tr>
+    </tbody></table></div>
+    <p class="muted">The bar at the top always has the same colour as the light on the camera post. Each state also has its own shape and word, so you don't need to
+      tell the colours apart. Every button is at least 10 mm high on the real 7-inch screen.</p>
+  </section>
+  <footer class="foot muted"><span><a href="index.html">Back to MÖBIUS</a></span><span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span></footer>
+</main>
+<script src="screen.js"></script>
+</body>
+</html>
