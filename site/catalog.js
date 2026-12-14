@@ -2543,8 +2543,8 @@ const CATALOG = {
     },
     {
      "qty": 4,
-     "name": "Roller sensor",
-     "detail": "M5Stack Unit OP180. It reads a printed slotted disc on each belt's roller.",
+     "name": "Belt sensor",
+     "detail": "M5Stack Unit OP180. It counts the slots of a small wheel under each belt.",
      "link": "https://docs.m5stack.com/en/unit/Unit_OP180"
     }
    ]
@@ -2737,7 +2737,7 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "M5Stack Unit PbHub v1.1",
-     "detail": "It connects the roller sensors and the status light.",
+     "detail": "It connects the belt sensors and the status light.",
      "link": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1"
     },
     {

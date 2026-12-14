@@ -5,7 +5,7 @@ name = "Belts"
 parts = [
   { qty = 4, name = "Desktop belt conveyor", detail = "4 in wide belt with variable speed", link = "https://www.amazon.com/Moonshan-Step-Less-Adjustment-Packaging-Production/dp/B0D945H8TG" },
   { qty = 4, name = "Motor controller", detail = "ServoCity 1x5A, 6 to 24 V", link = "https://www.servocity.com/1x5a-motor-controller-6-24v-input-9a-burst/" },
-  { qty = 4, name = "Roller sensor", detail = "M5Stack Unit OP180. It reads a printed slotted disc on each belt's roller.", link = "https://docs.m5stack.com/en/unit/Unit_OP180" },
+  { qty = 4, name = "Belt sensor", detail = "M5Stack Unit OP180. It counts the slots of a small wheel under each belt.", link = "https://docs.m5stack.com/en/unit/Unit_OP180" },
 ]
 
 [[group]]
@@ -59,7 +59,7 @@ parts = [
   { qty = 1, name = "M5Stack StamPLC", detail = "The controller. It runs the belts, the turntable and the sensors.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381" },
   { qty = 1, name = "M5Stack Unit 8Servos2-I2C", detail = "It drives the belts' controllers and the two servos.", link = "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C" },
   { qty = 1, name = "M5Stack Unit PaHub v2.1", detail = "One port for each tag reader", link = "https://docs.m5stack.com/en/unit/Unit_PaHub_v2.1" },
-  { qty = 1, name = "M5Stack Unit PbHub v1.1", detail = "It connects the roller sensors and the status light.", link = "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" },
+  { qty = 1, name = "M5Stack Unit PbHub v1.1", detail = "It connects the belt sensors and the status light.", link = "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" },
   { qty = 11, name = "Grove cable", detail = "M5Stack. Two of 0.2 m, three of 0.5 m, two of 1 m and four of 2 m.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064" },
   { qty = 1, name = "Status light", detail = "M5Stack Unit NeoHEX. It shows ready, moving and fault.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" },
   { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
