@@ -25,8 +25,8 @@
         <h1>Real Robots.<br>Real Parts.<br>No Resets.</h1>
         <p class="lede">Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is a
           benchmark that resets itself. Four conveyors return each part to your robot, so trials run unattended.</p>
-        <p class="lede">A motorized turntable presents four task plates, so one unattended experiment can climb a ladder of difficulty. Swap a plate to
-          reproduce a task from another benchmark, or design your own.</p>
+        <p class="lede">A motorized turntable presents four task plates. Each time it turns to a harder one, the experiment climbs a difficulty ladder,
+          with nobody there. Swap a plate to reproduce a task from another benchmark, or design your own.</p>
         <div class="claims">
           <span>Automated scoring and video</span>
           <span>Tasks from established benchmarks</span>
@@ -272,7 +272,12 @@ look_at = { x = -70, y = 0, z = 0 }</code></pre>
       <h2 id="build-h">Build it</h2>
       <p class="muted">These are the main parts for one MÖBIUS with a robot on one side. The list leaves out your robot and its stand.</p>
     </header>
-    <img class="shot wide" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
+    <div class="cad" id="cad" data-src="https://mycs440.autodesk360.com/shares/public/SH0b002QT4f665d759cf9a652e9e8c5c6091?mode=embed">
+      <img class="shot wide" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
+      <button class="chip big" type="button">Open the live 3D model</button>
+    </div>
+    <p class="fine">The model is our newest saved version in Autodesk Fusion. It loads from Autodesk's site, which sets its own cookies.
+      <a href="https://a360.co/4BykogU" rel="noopener">Open it in its own tab</a></p>
     <div class="kit" id="kit"></div>
     <p class="fine">You also need M4 screws, threaded inserts and wood screws. The printed parts and the assembly steps will
       join this page after the first build.</p>

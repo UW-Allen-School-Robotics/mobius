@@ -175,3 +175,4 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 18px; } .split.wide-left { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } @media (max-width: 860px) { .split.wide-left { grid-template-columns: minmax(0, 1fr); } }
 .herofilm { position: relative; } .herofilm video { aspect-ratio: 4 / 3; object-fit: cover; object-position: 52% 50%; border-radius: 16px; } .herofilm .pause-all { position: absolute; right: 10px; bottom: 10px; opacity: 0.85; }
 .shot.whole { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; }
+.cad { position: relative; } .cad > button { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); } .cad iframe { display: block; width: 100%; height: min(70vh, 620px); border: 1px solid var(--line); border-radius: 12px; background: #eee; }
