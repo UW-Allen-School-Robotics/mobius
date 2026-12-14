@@ -176,3 +176,11 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .herofilm { position: relative; } .herofilm video { aspect-ratio: 4 / 3; object-fit: cover; object-position: 52% 50%; border-radius: 16px; } .herofilm .pause-all { position: absolute; right: 10px; bottom: 10px; opacity: 0.85; }
 .shot.whole { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; }
 .cad { position: relative; } .cad > button { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); } .cad iframe { display: block; width: 100%; height: min(70vh, 620px); border: 1px solid var(--line); border-radius: 12px; background: #eee; }
+
+/* the card of tasks that nobody has tested yet */
+.novel h3 { font-size: 22px; } .novel h4 { font-family: var(--display); font-size: 17px; margin: 8px 0 0; } .novel > p { max-width: 86ch; }
+.novel .film video { aspect-ratio: 4 / 3; background: #fff; }
+.concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.concepts figure { margin: 0; display: grid; gap: 8px; align-content: start; }
+.concepts img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.concepts figcaption { display: grid; gap: 2px; font-size: 14px; } .concepts b { font-family: var(--display); font-size: 15.5px; } .concepts span { color: var(--muted); }
