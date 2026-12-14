@@ -49,7 +49,7 @@ def test_a_passive_plate_has_no_trials():
 
 
 @pytest.mark.parametrize("extra, fine", [('[notify]\nwebhook = "https://chat.example.org/a"\non = ["fault", "parts"]', True), ('[census]\nwhen_missing = "go_on"', True), ('[notify]\nwebhook = "http://chat.example.org/a"\non = ["fault"]', False),
-                                          ('[notify]\nwebhook = "https://chat.example.org/a"\non = ["jam"]', False), ('[census]\nwhen_missing = "maybe"', False)])
+                                          ('[notify]\nwebhook = "https://chat.example.org/a"\non = ["jam"]', False), ('[census]\nwhen_missing = "maybe"', False), ('[census]\nwhen_missing = "ask"\nif_no_answer = "end"\nafter_min = 45', True), ('[census]\nafter_min = 0', False), ('[census]\nwhen_missing = "wait"\nafter_min = 10', False)])
 def test_messages_and_missing_parts(extra, fine, tmp_path):
     (tmp_path / "experiment.toml").write_text(OURS.read_text() + "\n" + extra + "\n")
     bad, _, pinned = x.check(tmp_path)

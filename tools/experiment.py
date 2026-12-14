@@ -24,7 +24,7 @@ BLANK = "blank"
 TEST = {"name": str, "summary": str, "quadrants": list, "objects": dict, "turning": str, "belt": dict, "time_limit_s": (int, float), "trials": int, "may_use": list, "tabletop": bool, "inserts": list, "tools": list, "facts": dict}
 NEEDS = ("quadrants", "objects", "turning", "belt", "time_limit_s", "trials", "may_use", "tabletop")
 TOP = {"schema", "name", "by", "runs_on", "use_test", "test", "robot", "machine", "seed", "notify", "census"}
-NOTIFY, WHEN_MISSING = ("fault", "parts", "ended"), ("wait", "go_on")
+NOTIFY, WHEN_MISSING, NO_ANSWER = ("fault", "parts", "ended"), ("ask", "go_on", "wait"), ("wait", "go_on", "end")
 ARM = {"id", "model", "gripper", "side", "base", "known"}
 CAMERA = {"id", "model", "on", "at", "look_at", "mount", "image", "fps", "fov_deg", "known"}
 
@@ -195,8 +195,13 @@ def check(folder):
     n, c = e.get("notify", {}), e.get("census", {})
     if n and (set(n) != {"webhook", "on"} or not str(n["webhook"]).startswith("https://") or not n["on"] or set(n["on"]) - set(NOTIFY)):
         bad.append(f"notify needs a webhook that starts with https://, and on, which lists {', '.join(NOTIFY)}")
-    if c and (set(c) != {"when_missing"} or c["when_missing"] not in WHEN_MISSING):
-        bad.append(f"census takes when_missing, which is one of {', '.join(WHEN_MISSING)}")
+    if set(c) - {"when_missing", "if_no_answer", "after_min"} or c.get("when_missing", "ask") not in WHEN_MISSING or c.get("if_no_answer", "wait") not in NO_ANSWER:
+        bad.append(f"census takes when_missing, one of {', '.join(WHEN_MISSING)}, if_no_answer, one of {', '.join(NO_ANSWER)}, and after_min")
+    after = c.get("after_min", 30)
+    if isinstance(after, bool) or not isinstance(after, (int, float)) or after <= 0:
+        bad.append("after_min is a number of minutes above zero")
+    if c.get("when_missing", "ask") != "ask" and {"if_no_answer", "after_min"} & set(c):
+        bad.append("if_no_answer and after_min only matter when when_missing is ask")
     if ("use_test" in e) == ("test" in e):
         bad.append("name a test from the catalog with use_test, or write your own under [test]")
         return bad, missing, None

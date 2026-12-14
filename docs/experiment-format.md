@@ -106,7 +106,9 @@ webhook = "https://chat.example.org/hooks/robot-lab"
 on = ["fault", "parts", "ended"]
 
 [census]
-when_missing = "wait"      # or "go_on", for a night run
+when_missing = "ask"       # or "go_on" or "wait"
+if_no_answer = "wait"      # or "go_on" or "end"
+after_min = 30
 ```
 
 ## The lock
