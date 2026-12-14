@@ -1,0 +1,9 @@
+name = "Short screw"
+by = "The MÖBIUS Authors"
+summary = "This screw is too short for fingers once it sits in its ring. It has a 5.5 mm square socket in both ends, so it works either way up."
+print = "PETG, standing up"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

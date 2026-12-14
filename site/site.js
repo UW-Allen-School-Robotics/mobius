@@ -28,6 +28,8 @@ $("#object-cards").innerHTML = CATALOG.objects.map((o) => `<article class="card 
 const made = new Set(CATALOG.plates.flatMap((p) => p.tasks));
 $("#wanted").innerHTML = CATALOG.tasks.filter((t) => !made.has(t.id) && t.status.level === "sketch").map((t) => `<div class="want"><b>${esc(t.name)}</b><span>${esc(t.summary)}</span></div>`).join("");
 
+$("#wanted-part").hidden = !$("#wanted").children.length;
+
 // ---- the experiment file --------------------------------------------------------------------------
 const setup = CATALOG.setups[0], testOf = (code) => CATALOG.boards.find((b) => b.code === code);
 $("#setup-map").src = `files/setups/${setup.id}.svg`;

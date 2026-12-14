@@ -163,3 +163,4 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .code { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-family: "IBM Plex Mono", monospace; font-size: 13px; line-height: 1.55; }
 .nowrap { white-space: nowrap; }
 .facts { margin: 0; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 3px 10px; font-size: 13.5px; } .facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }

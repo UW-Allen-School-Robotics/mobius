@@ -1,0 +1,14 @@
+name = "Driver quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A short screw drops into a raised ring, where fingers can't hold it. The robot takes the driver from its socket, turns the screw through and puts the driver back."
+tasks = ["driver"]
+objects = ["short-screw"]
+hardware = ["One ContactBench screwdriver with a 5 mm square tip, made from ContactBench's own files"]
+print = "PETG, rings up, with supports under the step near the middle"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

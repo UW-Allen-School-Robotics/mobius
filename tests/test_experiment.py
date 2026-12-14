@@ -26,7 +26,7 @@ def test_the_name_does_not_change_the_code():
     assert x.code(pin()[0]) == x.code(pin(name="Another name", summary="Other words")[0])
 
 
-@pytest.mark.parametrize("change", [dict(trials=200), dict(time_limit_s=30), dict(turning="in order"), dict(belt=dict(pick_mm_s=25, rest_mm_s=50)), dict(may_use=["task", "camera"]), dict(tabletop=True),
+@pytest.mark.parametrize("change", [dict(trials=200), dict(time_limit_s=30), dict(turning="in order"), dict(belt=dict(pick_mm_s=25, rest_mm_s=50)), dict(may_use=["task", "camera"]), dict(may_use=["task", "belts"]), dict(tabletop=True),
                                     dict(objects={"round-peg": 3, "hexagon-peg": 2, "rectangle-peg": 2}), dict(quadrants=["fmb-quadrant", "shapes-quadrant", "blank", "blank"])])
 def test_every_condition_changes_the_code(change):
     test, bad = pin(**change)
@@ -46,7 +46,7 @@ def test_our_own_setup_is_valid():
     assert any("estimate" in m for m in missing)
 
 
-@pytest.mark.parametrize("old, new, says", [('on = "left"', 'on = "middle"', "on one of the arms"), ("x = -554, y = 150", "x = -100, y = 150", "inside the belts"), ('known = "estimated"', 'known = "maybe"', "known is one of"), ('id = "right"', 'id = "left"', "used twice")])
+@pytest.mark.parametrize("old, new, says", [('on = "left"', 'on = "middle"', "on one of the arms"), ("x = -490, y = 150", "x = -100, y = 150", "inside the belts"), ('known = "estimated"', 'known = "maybe"', "known is one of"), ('id = "right"', 'id = "left"', "used twice")])
 def test_a_wrong_robot_is_refused(old, new, says, tmp_path):
     text = OURS.read_text()
     assert old in text

@@ -1,12 +1,20 @@
 name = "Turn a driver"
 order = 4
-summary = "The robot takes a driver from its holster and finishes a short screw."
+summary = "The robot drops a short screw into a ring, turns it through with a driver and puts the driver back."
 skill = "Tool use"
 arms = 1
 levers = { path = "screw", cover = "open", release = "none", tool = "driver" }
 
+steps = [
+  { do = "Drop the screw into the ring", seen_by = "camera" },
+  { do = "Take the driver", seen_by = "camera" },
+  { do = "Turn the screw all the way through", seen_by = "gate" },
+  { do = "Put the driver back", seen_by = "camera" },
+]
+
 [status]
-level = "sketch"
+level = "cad"
+proof = "site/img/driver-cad.webp"
 
 [match]
 benchmark = "ContactBench"

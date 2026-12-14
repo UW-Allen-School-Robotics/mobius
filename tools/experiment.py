@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA, STANDARD = "mobius-experiment/1", 1
 TURNING = {"same": "the first quadrant stays in front", "random": "a random quadrant each trial", "in order": "the next quadrant each trial", "robot": "the robot asks for each turn"}
-MAY_USE = ("task", "camera", "events", "table")
+MAY_USE = ("task", "camera", "events", "table", "belts")
 KNOWN = ("design", "estimated", "measured")
 BLANK = "blank"
 TEST = {"name": str, "summary": str, "quadrants": list, "objects": dict, "turning": str, "belt": dict, "time_limit_s": (int, float), "trials": int, "may_use": list, "tabletop": bool, "inserts": list, "tools": list}

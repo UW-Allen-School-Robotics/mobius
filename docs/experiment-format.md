@@ -44,8 +44,8 @@ tabletop = false
 | `quadrants` | Four places. The first faces the robot, and the rest go anticlockwise from above. Use `"blank"` for an empty one. Name the task when a plate has more than one. |
 | `objects` | How many of each object ride the belts |
 | `turning` | `"same"` keeps the first quadrant in front. `"in order"` and `"random"` change it each trial. `"robot"` lets the robot ask for each turn. |
-| `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s |
-| `may_use` | What the robot receives: `"task"`, and `"camera"`, `"events"` or `"table"` if you add them |
+| `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s. If the robot controls the belts, `rest_mm_s` is the top speed. |
+| `may_use` | What the robot receives: `"task"`, and `"camera"`, `"events"`, `"table"` or `"belts"` if you add them |
 | `tabletop` | Whether the optional tabletop is fitted |
 | `inserts` | Inserts in the tabletop, each with its `id` and `slot`. The catalog has none yet. |
 | `tools` | Tools the robot may pick up, each with its `id` and its place. The catalog has none yet. |
@@ -69,15 +69,15 @@ id = "left"
 model = "I2RT YAM"
 gripper = "I2RT linear_4310"
 side = "front"                                   # or "back", for a second robot across the table
-base = { x = -554, y = 150, z = 250, yaw = 0 }   # the middle of the arm's base
+base = { x = -490, y = 150, z = 250, yaw = 0 }   # the middle of the arm's base
 known = "design"                                 # or "estimated", or "measured"
 
 [[robot.camera]]
 id = "top"
 model = "Intel RealSense D435"
 on = "scene"                                     # or the id of the arm that carries it
-at = { x = -654, y = 0, z = 900 }
-look_at = { x = -134, y = 0, z = 0 }
+at = { x = -590, y = 0, z = 900 }
+look_at = { x = -70, y = 0, z = 0 }
 image = [640, 360]
 fps = 30
 fov_deg = 69                                     # across the width of the picture

@@ -1,12 +1,19 @@
 name = "Hold a knob open"
 order = 9
-summary = "One arm holds the knob while the other puts the part in."
+summary = "One arm holds the knob open while the other puts the part in. The shutter shuts by itself."
 skill = "Two arms at once"
 arms = 2
 levers = { path = "drop", cover = "open", release = "hold" }
 
+steps = [
+  { do = "Pick the part", seen_by = "camera" },
+  { do = "Hold the knob open", seen_by = "camera" },
+  { do = "Put the part through", seen_by = "gate and tag" },
+]
+
 [status]
-level = "sketch"
+level = "cad"
+proof = "site/img/knob-cad.webp"
 
 [match]
 benchmark = "DuoBench"
