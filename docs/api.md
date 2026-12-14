@@ -315,7 +315,7 @@ A policy that stops the belts for every pick has an easier task, so `may_use` is
 
 ## Let the robot ask about a part
 
-Two parts can look the same and still belong in different places. An optional NFC reader lets the robot find out, if the experiment allows it with
+Two parts can look the same and still belong in different places. An NFC reader in the optional tabletop lets the robot find out, if the experiment allows it with
 `may_use = ["task", "ask"]`. The robot holds the part against the reader and asks.
 
 ```python
