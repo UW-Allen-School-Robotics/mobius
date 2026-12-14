@@ -5,7 +5,8 @@
 
 Each folder gets <id>.xml and meta.yaml. The picture is the folder's own print STL. The collision shapes come from the STEP file:
 an object is one convex shape, and a plate is cut into upright prisms, because MuJoCo would collide a whole plate as its convex
-hull and fill in its holes. STEP files are in millimetres, and the models are in metres.
+hull and fill in its holes. A maze part is a round core with the walls between its grooves standing on it. STEP files are in
+millimetres, and the models are in metres.
 """
 import hashlib
 import math
@@ -20,8 +21,11 @@ import yaml
 from shapely.geometry import Polygon
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import maze  # noqa: E402
 PETG = 1270.0                                   # kg/m³, solid
 FRICTION = [0.4, 0.005, 0.0001]                 # a placeholder. Nobody has measured PETG on PETG here.
+STEEL = 0.25                                    # the same, for a steel pin on PETG
 SOLREF = [0.004, 1.0]                           # stiffer than MuJoCo's 0.02 s: the clearances are about 1 mm. It needs a timestep of 2 ms or less.
 ARC = 48                                        # how many flat sides stand in for a full circle
 EPS = 1e-4                                      # mm
@@ -38,6 +42,10 @@ SIM = {
     "shapes-quadrant": dict(kind="plates", aliases=["shapes quadrant", "shape sorter"], category=["fixture", "plate"],
                             holes=[dict(name="hexagon", accepts="hexagon-peg", at=[-154.0, 48.0]), dict(name="rectangle", accepts="rectangle-peg", at=[-154.0, 0.0]),
                                    dict(name="round", accepts="round-peg", at=[-154.0, -48.0])]),
+    "maze-stairs-2": dict(kind="objects", shape="maze", level="stairs", seed=2, aliases=["maze part, stairs", "stairs maze"], category=["maze part", "graspable"]),
+    "maze-forks-3": dict(kind="objects", shape="maze", level="forks", seed=3, aliases=["maze part, forks", "forks maze"], category=["maze part", "graspable"]),
+    "maze-quadrant": dict(kind="plates", aliases=["maze quadrant", "maze plate"], category=["fixture", "plate", "maze"], pins=True,
+                          holes=[dict(name=n, accepts=["maze-stairs-2", "maze-forks-3"], at=[-154.0, y]) for n, y in (("left", 48.0), ("middle", 0.0), ("right", -48.0))]),
 }
 
 
@@ -132,9 +140,9 @@ def around(hole, cell):
     return out
 
 
-def prisms(s, holes):
-    """(polygon, z0, z1) for each convex prism of a plate with upright walls."""
-    z = flats(s)
+def prisms(s, holes, cuts=()):
+    """(polygon, z0, z1) for each convex prism of a plate with upright walls. cuts are more heights to cut at, such as the foot of a chamfer."""
+    z = sorted({*flats(s), *cuts})
     layers = [section(s, (a + b) / 2) for a, b in zip(z, z[1:])]
     out = []
     for i in range(len(layers)):
@@ -173,9 +181,10 @@ def nums(*v):
     return " ".join(num(x) for x in v)
 
 
-def mesh(name, poly, z0, z1):
-    pts = list(shapely.remove_repeated_points(poly, 1e-4).exterior.coords)[:-1]
-    return f'    <mesh name="{name}" inertia="shell" vertex="{"  ".join(nums(x / 1000, y / 1000, z / 1000) for z in (z0, z1) for x, y in pts)}"/>'
+def mesh(name, poly, z0, z1, top=None):
+    """A convex piece between two heights. top is its shape at the upper one, if a chamfer makes the two differ."""
+    ends = [(z, list(shapely.remove_repeated_points(p, 1e-4).exterior.coords)[:-1]) for z, p in ((z0, poly), (z1, top or poly))]
+    return f'    <mesh name="{name}" inertia="shell" vertex="{"  ".join(nums(x / 1000, y / 1000, z / 1000) for z, pts in ends for x, y in pts)}"/>'
 
 
 HEAD = '<!-- Written by tools/build_sim.py from {step}. Edit the CAD or the script instead. -->\n'
@@ -233,6 +242,81 @@ def build_object(folder, name, spec):
     print(f"{name}: {1000 * mass:.1f} g, {size[0]:.1f} × {size[1]:.1f} × {size[2]:.1f} mm")
 
 
+def maze_walls(s, tall, core):
+    """The walls between a maze part's grooves: (first angle, last angle, z0, z1, outer radius), in degrees and mm. Every side of a groove points at the axis."""
+    z = sorted({*(v for v in flats(s) if v <= tall + EPS), *(f.BoundingBox().zmax for f in s.Faces() if f.geomType() == "CONE" and f.BoundingBox().zmin < EPS)})
+    done, open_ = [], {}
+    for a, b in zip(z, z[1:]):
+        cut = section(s, (a + b) / 2)
+        outer = shapely.minimum_bounding_radius(cut)
+        mid = (core + outer) / 2
+        turn = np.arange(0, 360, 0.05)
+        solid = shapely.contains_xy(cut, mid * np.cos(np.radians(turn)), mid * np.sin(np.radians(turn)))
+        edges = np.flatnonzero(solid != np.roll(solid, 1))
+        runs = [(0.0, 360.0)] if not len(edges) and solid[0] else []
+        for i, k in enumerate(edges):
+            if solid[k]:
+                end = turn[edges[(i + 1) % len(edges)]]
+                runs.append((float(turn[k]), float(end if end > turn[k] else end + 360)))
+        now = {}
+        for a0, a1 in runs:                                                      # a wall that goes on from the layer below stays one piece, so the pin meets fewer seams
+            same = next((k for k, w in open_.items() if abs(k[0] - a0) < 0.3 and abs(k[1] - a1) < 0.3 and abs(w[1] - outer) < 0.05), None)
+            now[same or (a0, a1)] = open_.pop(same) if same else (a, outer)
+        done += [(*k, z0, a, r) for k, (z0, r) in open_.items()]
+        open_ = now
+    return done + [(*k, z0, z[-1], r) for k, (z0, r) in open_.items()]
+
+
+def sector(a0, a1, inner, outer):
+    """A convex slice of a ring. Its inner side runs inside the core."""
+    n = max(1, math.ceil((a1 - a0) / 7.5))
+    at = lambda r, a: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
+    return Polygon([at(outer, a0 + (a1 - a0) * i / n) for i in range(n + 1)] + [at(inner, a1), at(inner, a0)])
+
+
+def build_maze(folder, name, spec):
+    """A maze part: a round core, a round handle on top, and the walls that stand between the grooves."""
+    step = folder / "object.step"
+    s, P = load(step), maze.PART
+    m = maze.make(spec["level"], spec["seed"])
+    b = s.BoundingBox()
+    assert max(abs(b.center.x), abs(b.center.y), abs(b.zmin)) < EPS and abs(b.zlen - P["whole"]) < EPS and abs(b.xlen - P["across"]) < EPS, "the STEP isn't a part from tools/maze_part.py"
+    half, tall, core, neck = b.zlen / 2, P["tall"], P["across"] / 2 - P["depth"] - 0.03, P["neck"] / 2
+    walls = maze_walls(s, tall, core)
+    foot, full = shapely.minimum_bounding_radius(section(s, 0.001)), P["across"] / 2          # the chamfer at the bottom leads the part into its hole
+    blocks = []
+    for a0, a1, z0, z1, r in walls:
+        n = math.ceil((a1 - a0) / 46)
+        for i in range(n):
+            at = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n, core - 1.5
+            blocks.append((sector(*at, foot if z0 < EPS else full), z0 - half, z1 - half, *([sector(*at, full)] if z0 < EPS else [])))
+    ring_area = [(a1 - a0) / 360 * math.pi * (r * r - core * core) * (z1 - z0) for a0, a1, z0, z1, r in walls]
+    made = sum(ring_area) + math.pi * (core * core * tall + neck * neck * (b.zlen - tall))
+    assert abs(made / s.Volume() - 1) < 0.01, f"the pieces hold {made:.0f} mm³ and the CAD holds {s.Volume():.0f} mm³"
+    e, c = entry(folder), s.Center()
+    mass = s.Volume() * 1e-9 * PETG
+    cls = f'class="{name}/collision"'
+    xml = (f'<mujoco model="{name}">\n' + HEAD.format(step=step.name) + '  <compiler angle="radian"/>\n' + DEFAULTS.format(c=name, rgba="0.91 0.35 0.05 1", f=nums(*FRICTION), s=nums(*SOLREF))
+           + '  <asset>\n    <mesh name="visual" file="object_print.stl" scale="0.001 0.001 0.001"/>\n' + "\n".join(mesh(f"w{i}", *q) for i, q in enumerate(blocks)) + "\n  </asset>\n  <worldbody>\n"
+           f'    <body name="{name}" pos="0 0 {num(half / 1000)}">\n      <freejoint name="{name}"/>\n'
+           f'      <inertial pos="{nums(c.x / 1000, c.y / 1000, (c.z - half) / 1000)}" mass="{num(mass)}" diaginertia="{nums(*(v * PETG * 1e-15 for v in inertia_diag(s)))}"/>\n'
+           f'      <geom name="visual" class="{name}/visual" mesh="visual" pos="0 0 {num(-half / 1000)}"/>\n'
+           f'      <geom name="core" {cls} type="cylinder" size="{nums(core / 1000, tall / 2000)}" pos="0 0 {num((tall / 2 - half) / 1000)}"/>\n'
+           f'      <geom name="handle" {cls} type="cylinder" size="{nums(neck / 1000, (b.zlen - tall) / 2000)}" pos="0 0 {num(((b.zlen + tall) / 2 - half) / 1000)}"/>\n'
+           + "".join(f'      <geom {cls} type="mesh" mesh="w{i}"/>\n' for i in range(len(blocks)))
+           + f'      <site name="bottom" pos="0 0 {num(-half / 1000)}" size="0.002" group="4"/>\n      <site name="top" pos="0 0 {num(half / 1000)}" size="0.002" group="4"/>\n    </body>\n  </worldbody>\n</mujoco>\n')
+    up, n = tall / m["rows"], m["numbers"]
+    meta = dict(name=name, description=e["summary"], category=spec["category"], mass=round(mass, 5), dimensions=[round(v / 1000, 5) for v in (b.xlen, b.ylen, b.zlen)], material="PETG",
+                geometric_properties=dict(type="maze part", height=round(b.zlen / 1000, 5), radius=round(b.xlen / 2000, 5), handle_radius=round(neck / 1000, 5), handle_height=round((b.zlen - tall) / 1000, 5)),
+                mujoco=dict(xml_path=f"{name}.xml", friction=FRICTION, max_timestep=0.002), perception=dict(aliases=spec["aliases"]),
+                frames=dict(asset="The origin is the part's middle, +Z runs up to the handle, column 0 of the maze faces +X, and the units are metres."),
+                mobius=dict(maze=dict(level=spec["level"], seed=spec["seed"], **{k: n[k] for k in ("moves", "turns", "lifts", "dead_ends")},
+                                      groove=round((P["pin"] + P["play"]) / 1000, 5), way_in_deg=m["route"][0][1] * 360 // m["cols"],
+                                      route=[[round((r + 0.5) * up / 1000, 5), c * 360 // m["cols"]] for r, c in m["route"]])), provenance=source(folder, step))
+    write(folder, name, xml, meta)
+    print(f"{name}: {1000 * mass:.1f} g, {len(blocks)} wall pieces, and {100 * (made / s.Volume() - 1):+.2f}% of the CAD's volume")
+
+
 def corners(stl):
     """The corners of a binary STL's triangles."""
     d = np.frombuffer(stl.read_bytes()[84:], dtype=np.dtype([("f", "<12f4"), ("n", "<u2")]))["f"]
@@ -258,31 +342,86 @@ def picture_pose(s, stl):
     return best[1], best[2]
 
 
+def slope(parts, s, holes, z):
+    """Cuts the block round each hole into wedges that run as far up as they stay the same, with the true chamfer above them, from its foot at z.
+    A step would catch a part that the chamfer leads in."""
+    levels, top, out = [v for v in flats(s) if v < z] + [z], s.BoundingBox().zmax, []
+    cells = [shapely.box(x - 23, y - 23, x + 23, y + 23) for x, y in (h["at"] for h in holes)]
+    rest = shapely.union_all(cells)
+    for p, a, b in parts:
+        out += [(q, a, b) for q in (pieces(p.difference(rest)) if p.intersects(rest) else [p]) if width(q) > THIN]
+    cuts, ends = [section(s, (a + b) / 2) for a, b in zip(levels, levels[1:])], (section(s, z - 0.001), section(s, top - 0.001))
+    for h, cell in zip(holes, cells):
+        gaps = [next(g for p in polygons(cut) for g in map(Polygon, p.interiors) if g.contains(shapely.Point(*h["at"]))) for cut in ends]
+        for wedge in around(gaps[0], cell):
+            start, now = levels[0], wedge.intersection(cuts[0])
+            for v, cut in zip(levels[1:], [*cuts[1:], None]):
+                new = None if cut is None else wedge.intersection(cut)
+                if new is None or new.symmetric_difference(now).area > 0.02:
+                    out += [(q, start, v) for q in ([now] if now.geom_type == "Polygon" and now.area > 1e-3 and convex(now) else pieces(now)) if width(q) > THIN]
+                    start, now = v, new
+        low, high = (around(g, cut.union(g).intersection(cell)) for g, cut in zip(gaps, ends))
+        assert len(low) == len(high), "the chamfer's two ends have different sides"
+        out += [(p, z, top, q) for p, q in zip(low, high)]
+    return out
+
+
+def find_pins(s, step, holes):
+    """The steel pin in each hole's side, which lies in a level bore along X, and the plate with its bores filled."""
+    length, pins = load(step).BoundingBox().zlen, []
+    for h in holes:
+        x, y = h["at"]
+        bore = next(f for f in s.Faces() if f.geomType() == "CYLINDER" and abs(f._geomAdaptor().Cylinder().Axis().Direction().X()) > 0.999 and abs(f.Center().y - y) < 1)
+        b, axis = bore.BoundingBox(), bore._geomAdaptor().Cylinder()
+        r, z = axis.Radius(), axis.Axis().Location().Z()
+        hole = next(f._geomAdaptor().Cylinder().Radius() for f in s.Faces() if f.geomType() == "CYLINDER" and abs(f._geomAdaptor().Cylinder().Axis().Direction().Z()) > 0.999
+                    and math.hypot(f._geomAdaptor().Cylinder().Axis().Location().X() - x, f._geomAdaptor().Cylinder().Axis().Location().Y() - y) < 0.01)
+        plug = cq.Solid.makeCylinder(r, x - b.xmin, cq.Vector(b.xmin, y, z), cq.Vector(1, 0, 0)).cut(cq.Solid.makeCylinder(hole, 100, cq.Vector(x, y, -50)))
+        pins.append(dict(hole=h["name"], x0=b.xmin, x1=b.xmin + length, y=y, z=z, r=r, stands=b.xmin + length - (x - hole), plug=plug))
+    whole = s
+    for p in pins:
+        whole = whole.fuse(p["plug"])
+    whole = whole.clean()
+    return pins, whole.Solids()[0]
+
+
 def build_plate(folder, name, spec):
     step = folder / "plate.step"
     s = load(step)
-    parts = prisms(s, spec["holes"])
-    made, cad = sum(p.area * (b - a) for p, a, b in parts), s.Volume()
+    pins, whole = find_pins(s, folder / "pin.step", spec["holes"]) if spec.get("pins") else ([], s)
+    lip = [f.BoundingBox().zmin for f in s.Faces() if f.geomType() == "CONE"] if pins else []          # a part starts at the chamfer, so the maze plate keeps it
+    parts = prisms(whole, spec["holes"], lip)
+    if lip:
+        parts = slope(parts, whole, spec["holes"], max(lip))
+    made, cad = sum((p.area + (q[0] if q else p).area) / 2 * (b - a) for p, a, b, *q in parts), whole.Volume()
     assert all(p.convex_hull.area - p.area < 1e-3 * p.area + 1e-3 for p, *_ in parts), "a piece is not convex"
     pos, quat = picture_pose(s, folder / "plate_print.stl")
     b = s.BoundingBox()
-    mass = cad * 1e-9 * PETG
+    mass = s.Volume() * 1e-9 * PETG
     top = b.zmax
     holes, sites = [], ""
     for h in spec["holes"]:
         x, y = h["at"]
         gap = next(g for p in polygons(section(s, top - 1)) for g in map(Polygon, p.interiors) if g.contains(shapely.Point(x, y)))
-        low = min(a for p, a, _ in parts if p.distance(gap) < 0.01)               # a sleeve under the plate makes its hole deeper
+        low = min(a for p, a, *_ in parts if p.distance(gap) < 0.01)               # a sleeve under the plate makes its hole deeper
         gx0, gy0, gx1, gy1 = gap.bounds
-        peg = load(ROOT / "catalog" / "objects" / h["accepts"] / "object.step").BoundingBox()
+        one = h["accepts"] if isinstance(h["accepts"], str) else h["accepts"][0]                     # every maze part has the same barrel
+        peg = load(ROOT / "catalog" / "objects" / one / "object.step").BoundingBox()
         room = [(gx1 - gx0 - peg.xlen) / 2, (gy1 - gy0 - peg.ylen) / 2]
         holes.append(dict(name=h["name"], accepts=h["accepts"], top=[x / 1000, y / 1000, top / 1000], depth=round((top - low) / 1000, 5), opening=[round((gx1 - gx0) / 1000, 4), round((gy1 - gy0) / 1000, 4)], clearance=round(min(room) / 1000, 4)))
+        for p in pins:
+            if p["hole"] == h["name"]:
+                holes[-1]["pin"] = dict(height=round(p["z"] / 1000, 5), stands=round(p["stands"] / 1000, 5), radius=round(p["r"] / 1000, 5), toward_deg=180)
         sites += f'      <site name="hole_{h["name"]}" pos="{nums(x / 1000, y / 1000, top / 1000)}" size="0.002" group="4"/>\n'
     xml = (f'<mujoco model="{name}">\n' + HEAD.format(step=step.name) + '  <compiler angle="radian"/>\n' + DEFAULTS.format(c=name, rgba="0.40 0.72 0.78 1", f=nums(*FRICTION), s=nums(*SOLREF))
            + '  <asset>\n    <mesh name="visual" file="plate_print.stl" scale="0.001 0.001 0.001"/>\n' + "\n".join(mesh(f"c{i}", *q) for i, q in enumerate(parts))
            + f'\n  </asset>\n  <worldbody>\n    <body name="{name}">\n      <inertial pos="{nums(*(v / 1000 for v in s.Center().toTuple()))}" mass="{num(mass)}" diaginertia="{nums(*(v * PETG * 1e-15 for v in inertia_diag(s)))}"/>\n'
            f'      <geom name="visual" class="{name}/visual" mesh="visual" pos="{nums(*(v / 1000 for v in pos))}" quat="{nums(*quat)}"/>\n'
-           + "".join(f'      <geom class="{name}/collision" type="mesh" mesh="c{i}"/>\n' for i in range(len(parts))) + sites + "    </body>\n  </worldbody>\n</mujoco>\n")
+           + "".join(f'      <geom class="{name}/collision" type="mesh" mesh="c{i}"/>\n' for i in range(len(parts)))
+           + "".join(f'      <geom name="pin_{p["hole"]}" class="{name}/collision" type="cylinder" size="{nums(p["r"] / 1000, (p["x1"] - p["x0"]) / 2000)}" pos="{nums((p["x0"] + p["x1"]) / 2000, p["y"] / 1000, p["z"] / 1000)}" '
+                     f'quat="0.70710678 0 0.70710678 0" friction="{nums(STEEL, *FRICTION[1:])}"/>\n' for p in pins)
+           + "".join(f'      <geom name="pin_{p["hole"]}_picture" class="{name}/visual" type="cylinder" size="{nums(p["r"] / 1000, (p["x1"] - p["x0"]) / 2000)}" pos="{nums((p["x0"] + p["x1"]) / 2000, p["y"] / 1000, p["z"] / 1000)}" '
+                     f'quat="0.70710678 0 0.70710678 0" rgba="0.75 0.76 0.78 1"/>\n' for p in pins) + sites + "    </body>\n  </worldbody>\n</mujoco>\n")
     e = entry(folder)
     meta = dict(name=name, description=e["summary"], category=spec["category"], mass=round(mass, 5), dimensions=[round(v / 1000, 5) for v in (b.xlen, b.ylen, b.zlen)], material="PETG",
                 mujoco=dict(xml_path=f"{name}.xml", friction=FRICTION, max_timestep=0.002), perception=dict(aliases=spec["aliases"]),
@@ -301,7 +440,7 @@ def main():
     for name in sys.argv[1:] or SIM:
         spec = SIM[name]
         folder = ROOT / "catalog" / spec["kind"] / name
-        (build_object if spec["kind"] == "objects" else build_plate)(folder, name, spec)
+        (build_plate if spec["kind"] == "plates" else build_maze if spec["shape"] == "maze" else build_object)(folder, name, spec)
 
 
 if __name__ == "__main__":

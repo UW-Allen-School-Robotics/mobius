@@ -13,7 +13,7 @@ from asset_manager import AssetManager
 from mobius_assets import CATALOG_DIR
 
 from .robots import Robot
-from .scoring import SETTLE_S, Judge
+from .scoring import SETTLE_S, Judge, takes
 
 UNDERSIDE = 0.284                                   # the plate's underside above the board
 BELT = dict(x=-0.254, y_in=0.2835, y_out=-0.1615, z_in=0.090, z_out=0.150, width=0.102)       # belt A: its rollers and its top
@@ -24,7 +24,7 @@ FPS, SUBSTEPS = 30, 20                              # 1.67 ms of physics at a ti
 
 
 class InsertionEnv(gym.Env):
-    """Put one peg through its own hole.
+    """Put one peg through its own hole, or steer one maze part past the pin in a hole.
 
     Action: the target angle of each joint in radians, then the gripper from 0 (open) to 1 (closed).
     Observation: `agent_pos` has the same numbers, measured. `pixels` has one picture for each camera that the trial allows.
@@ -36,7 +36,7 @@ class InsertionEnv(gym.Env):
         self.robot, self.plate, self.render_mode = robot, plate, render_mode
         self.assets = AssetManager(CATALOG_DIR)
         self.holes = self.assets.get(plate)["mobius"]["holes"]
-        self.objects = [h["accepts"] for h in self.holes]
+        self.objects = list(dict.fromkeys(o for h in self.holes for o in ([h["accepts"]] if isinstance(h["accepts"], str) else h["accepts"])))
         if object is not None and object not in self.objects:
             raise ValueError(f"{plate} has no hole for {object!r}. It accepts {', '.join(self.objects)}.")
         self.fixed_object, self.object = object, None
@@ -110,17 +110,20 @@ class InsertionEnv(gym.Env):
     # --- one trial ---------------------------------------------------------------------------------------------------------------
 
     def reset(self, *, seed=None, options=None):
-        """The same seed gives the same object and starting place. options may hold `object`."""
+        """The same seed gives the same object, hole and starting place. options may hold `object`, and `hole` if more than one takes it."""
         super().reset(seed=seed)
         pick = self.np_random.integers(len(self.objects))
         place = self.np_random.uniform([-START["x"], START["y"][0], -math.pi], [START["x"], START["y"][1], math.pi])
         self._use((options or {}).get("object") or self.fixed_object or self.objects[pick])
         meta = self.assets.get(self.object)
         size = meta["dimensions"]
-        target = next(h for h in self.holes if h["accepts"] == self.object)
-        self.judge = Judge([h | {"top": list(h["top"])} for h in self.holes], UNDERSIDE, self.object, (size[2], math.hypot(size[0], size[1]) / 2))
+        fit = [h for h in self.holes if takes(h, self.object) and (options or {}).get("hole") in (None, h["name"])]
+        if not fit:
+            raise ValueError(f"{self.plate} has no hole named {options['hole']!r} for {self.object}.")
+        target = self.hole = fit[self.np_random.integers(len(fit))] if len(fit) > 1 else fit[0]
+        self.judge = Judge([h | {"top": list(h["top"])} for h in self.holes], UNDERSIDE, self.object, (size[2], math.hypot(size[0], size[1]) / 2), target["name"])
         noun = self.object.replace("-", " ")
-        self.task_description = f"Put the {noun} through its hole."
+        self.task_description = f"Steer the maze part through the {target['name']} hole." if "pin" in target else f"Put the {noun} through its hole."
         self.trial = dict(task=self.task, quadrant=self.plate, object=self.object, hole=self.judge.target.removeprefix("hole_"), time_limit_s=self.time_limit_s, instruction=self.task_description)
         self.target = np.array(target["top"]) + [0, 0, UNDERSIDE]
         x, y, yaw = BELT["x"] + place[0], *place[1:]

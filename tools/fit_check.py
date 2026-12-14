@@ -111,7 +111,7 @@ def check(assets, plate, a):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("plates", nargs="*", help="plates to check. The default is every plate that has a model.")
+    a.add_argument("plates", nargs="*", help="plates to check. The default is every plate that takes pegs.")
     a.add_argument("--timestep", type=float, default=0.0005)
     a.add_argument("--step-deg", type=float, default=2.5, help="the angle between tries in the sweep")
     a.add_argument("--tries", type=int, default=40, help="drops of each peg at its own hole, with a small random error")
@@ -121,7 +121,7 @@ def main():
     assets = AssetManager(CATALOG_DIR)
     out = dict(mujoco=mujoco.__version__, machine=platform.machine(), timestep=a.timestep, seed=a.seed, plates={})
     print(f"MuJoCo {mujoco.__version__} on {platform.machine()}, {1000 * a.timestep:g} ms steps")
-    for plate in a.plates or assets.by_category("plate"):
+    for plate in a.plates or [p for p in assets.by_category("plate") if "maze" not in assets.get(p)["category"]]:
         began = time.time()
         r = out["plates"][plate] = check(assets, plate, a)
         print(f"\n{plate}, {time.time() - began:.0f} s\n  Each peg at its own hole, up to 1 mm and 2° off:")

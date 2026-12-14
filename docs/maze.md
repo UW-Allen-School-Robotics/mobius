@@ -24,4 +24,5 @@ uv run --python 3.12 --group cad python tools/maze_part.py --level forks --seed 
 - **A new seed gives a new maze with the same numbers.** Use it to test a robot on mazes that it has never seen.
 - **Start with stairs and forks.** Stairs tests whether a robot can follow a path by touch. Forks tests whether it can look for one.
 
-The path of the pin has been checked in CAD, with the part upright. Nobody has printed a part yet.
+The path of the pin has been checked in CAD, with the part upright. In [simulation](sim-env.md#the-maze), a script that knows the way steers both catalog
+parts through. Nobody has printed a part yet.

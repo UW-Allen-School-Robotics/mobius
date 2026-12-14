@@ -1,0 +1,93 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: maze-quadrant
+description: A short pin stands in each hole, and the maze is cut into the part. One plate takes mazes of any complexity.
+category:
+- fixture
+- plate
+- maze
+mass: 0.24516
+dimensions:
+- 0.133
+- 0.27506
+- 0.01
+material: PETG
+mujoco:
+  xml_path: maze-quadrant.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - maze quadrant
+  - maze plate
+frames:
+  asset: 'The plate standard''s frame, in metres: the origin is the turntable''s centre on the plate''s underside, the robot
+    is at -X and up is +Z.'
+mobius:
+  standard: 1
+  tasks:
+  - maze
+  holes:
+  - name: left
+    accepts:
+    - maze-stairs-2
+    - maze-forks-3
+    top:
+    - -0.154
+    - 0.048
+    - 0.01
+    depth: 0.01
+    opening:
+    - 0.0336
+    - 0.0336
+    clearance: 0.0006
+    pin:
+      height: 0.0065
+      stands: 0.0026
+      radius: 0.0015
+      toward_deg: 180
+  - name: middle
+    accepts:
+    - maze-stairs-2
+    - maze-forks-3
+    top:
+    - -0.154
+    - 0.0
+    - 0.01
+    depth: 0.01
+    opening:
+    - 0.0336
+    - 0.0336
+    clearance: 0.0006
+    pin:
+      height: 0.0065
+      stands: 0.0026
+      radius: 0.0015
+      toward_deg: 180
+  - name: right
+    accepts:
+    - maze-stairs-2
+    - maze-forks-3
+    top:
+    - -0.154
+    - -0.048
+    - 0.01
+    depth: 0.01
+    opening:
+    - 0.0336
+    - 0.0336
+    clearance: 0.0006
+    pin:
+      height: 0.0065
+      stands: 0.0026
+      radius: 0.0015
+      toward_deg: 180
+provenance:
+  geometry: plate.step, by The MÖBIUS Authors
+  step_sha256: cdc63b48a2f046634b3627fe7537508a9d6eaacdd5de6ce8bead886ebc80eecf
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

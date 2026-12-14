@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from mobius_sim import SimCell, yam
-from mobius_sim.scripted import ScriptedInsert
+from mobius_sim.scripted import script
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
     a.add_argument("--frames", type=Path, help="a folder for one picture a second")
     a = a.parse_args()
     cell = SimCell(yam(), trials=a.trials, seed=a.seed, log=a.log, object=a.object, plate=a.plate, cameras=False)
-    policy = ScriptedInsert(cell.env)
+    policy = script(cell.env)
     while trial := cell.next_trial():
         began, n = time.time(), 0
         policy.reset(trial.task, trial.object)

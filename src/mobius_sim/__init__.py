@@ -15,3 +15,4 @@ __all__ = ["InsertionEnv", "Judge", "OUTCOMES", "Robot", "SimCell", "yam"]
 
 gym.register("mobius/fmb-insertion-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="fmb-quadrant"))
 gym.register("mobius/drop-through-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="shapes-quadrant"))
+gym.register("mobius/maze-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="maze-quadrant"))

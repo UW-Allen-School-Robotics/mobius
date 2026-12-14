@@ -3,13 +3,14 @@
 Run a policy on a MÖBIUS task without the hardware. The simulation gives out trials, reports events and scores outcomes with the same names as the
 [API](api.md), so one policy loop can run on both.
 
-**This is a first version.** It has one arm, one peg at a time and two tasks. The arm stands on a 250 mm riser, as in
+**This is a first version.** It has one arm, one part at a time and three tasks. The arm stands on a 250 mm riser, as in
 [our setup](../experiments/two-yam-arms/experiment.toml).
 
 | Environment | Plate | Task |
 |---|---|---|
 | `mobius/fmb-insertion-v0` | `fmb-quadrant` | Put a peg through a hole 50 mm deep |
 | `mobius/drop-through-v0` | `shapes-quadrant` | Put a peg through a hole 10 or 24 mm deep |
+| `mobius/maze-v0` | `maze-quadrant` | Steer a part past the pin in a hole, through the maze cut into the part |
 
 ## Install
 
@@ -19,7 +20,7 @@ You need Python 3.11 or later.
 pip install "mobius_assets[sim] @ git+https://github.com/UW-Allen-School-Robotics/mobius"
 ```
 
-This installs the pegs, the plates, the arm and both environments.
+This installs the pegs, the plates, the arm and all three environments.
 
 ## Run one trial
 
@@ -47,10 +48,10 @@ observation, reward, terminated, truncated, info = env.step(env.action_space.sam
 
 ```python
 from mobius_sim import SimCell, yam
-from mobius_sim.scripted import ScriptedInsert       # or your own policy
+from mobius_sim.scripted import script               # or your own policy
 
 cell = SimCell(yam(), trials=20, seed=7, log="events.jsonl")
-policy = ScriptedInsert(cell.env)
+policy = script(cell.env)
 while trial := cell.next_trial():
     policy.reset(trial.task, trial.object)
     while trial.running:
@@ -58,12 +59,23 @@ while trial := cell.next_trial():
 print(cell.score())
 ```
 
+## The maze
+
+Every hole in the maze plate has a pin and takes any maze part, so each trial names one hole. `trial.hole` is `left`, `middle` or `right`, and the
+instruction says it too. Pass `options=dict(object="maze-forks-3", hole="left")` to `reset()` to choose.
+
+A maze trial has three steps: pick the part, find the way in, and bring the part through. The simulation counts the second step when the middle of the
+part's underside is below the pin.
+
+`ScriptedMaze` knows the way through, because it reads the route from the part's `meta.yaml`. A policy that you test shouldn't. Sometimes the wrist can't
+turn far enough for the whole maze. Then the script turns the part on the belt first and takes hold again.
+
 ## How a trial ends
 
 | Outcome | What happened in the simulation |
 |---|---|
 | `success` | The whole peg passed the beam under its own hole |
-| `wrong_hole` | It passed the beam under another hole |
+| `wrong_hole` | It passed the beam under a hole that the trial didn't name |
 | `missed` | It left the belt and passed no hole, or the robot called `done()` too early |
 | `timeout` | Time ran out |
 | `stuck` | Time ran out, or the robot called `done()`, with the peg left in a hole |
@@ -78,7 +90,7 @@ because it can tell whether the robot still holds the peg. A held peg ends as `t
 - **Only the front quadrant is there.** The other three, the fence, the chute and the camera post are missing.
 - **Nobody has compared it with a real MÖBIUS.** Friction, mass and the arm's gains are estimates, so a score here doesn't predict a score on hardware.
 - **No learned policy has run on it yet.** `mobius_sim.scripted` is a scripted policy that reads the peg's true place. It shows that the task can be
-  done, and its score isn't a baseline. It succeeded in 24 of 24 trials, 12 on each plate.
+  done, and its score isn't a baseline. It succeeded in 36 of 36 trials, 12 on each plate.
 
 ## Record demonstrations
 

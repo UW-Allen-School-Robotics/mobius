@@ -599,8 +599,16 @@ const CATALOG = {
     }
    ],
    "status": {
-    "level": "cad",
+    "level": "simulated",
     "proof": "site/img/maze-cad.webp"
+   },
+   "simulated": {
+    "environment": "mobius/maze-v0",
+    "policy": "A script that is told where the part is and the way through its maze",
+    "trials": 12,
+    "successes": 12,
+    "arm_height_mm": 250,
+    "date": "2026-12-14"
    },
    "id": "maze",
    "clip": [
@@ -1330,7 +1338,7 @@ const CATALOG = {
     "pin.step"
    ],
    "status": {
-    "level": "cad",
+    "level": "simulated",
     "proof": "check.json"
    },
    "id": "maze-quadrant",

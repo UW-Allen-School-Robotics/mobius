@@ -31,6 +31,20 @@ jobs:
         with:
           path: site
 
+  # The models match their CAD, the scripted arm finishes every task, and pip can install all of it.
+  simulation:
+    runs-on: ubuntu-latest
+    env:
+      MUJOCO_GL: egl                       # draws the cameras' pictures without a screen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri
+      - run: pip install ".[sim]" pytest
+      - run: python -m pytest -q tests/test_sim_assets.py tests/test_sim_env.py
+
   publish:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

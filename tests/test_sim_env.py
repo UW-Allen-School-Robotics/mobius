@@ -10,7 +10,7 @@ import pytest
 
 import mobius_sim
 from mobius_sim import InsertionEnv, SimCell, yam
-from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery
+from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery, script
 
 
 def make(**k):
@@ -150,6 +150,40 @@ def test_a_recovery_starts_off_target_and_ends_in_the_hole(peg):
     assert np.hypot(*started[:2]) > 0.003 and env.judge.outcome == "success"
 
 
+@pytest.mark.parametrize("part", ["maze-stairs-2", "maze-forks-3"])
+def test_the_script_steers_a_part_through_its_maze(part):
+    env = make(plate="maze-quadrant")
+    _, info = env.reset(seed=3, options=dict(object=part, hole="left"))
+    assert info["trial"]["hole"] == "left" and info["trial"]["instruction"] == "Steer the maze part through the left hole."
+    policy = script(env)
+    policy.reset()
+    while env.judge.outcome is None:
+        env.step(policy.act())
+    end = env.judge.events[-1]["data"]
+    assert (end["outcome"], end["hole"], end["steps_done"], end["steps"]) == ("success", "hole_left", 3, 3)
+
+
+def test_the_maze_holds_a_part_that_is_only_dropped():
+    """At the way in it falls as far as the first corner, and anywhere else it stays on top of the pin."""
+    env = make(plate="maze-quadrant", object="maze-stairs-2", time_limit_s=2)
+    maze = env.assets.get("maze-stairs-2")["mobius"]["maze"]
+    for off, entered in ((0, True), (90, False)):
+        env.reset(seed=0, options=dict(hole="middle"))
+        yaw = np.radians(180 - maze["way_in_deg"] - off)
+        put(env, env.target + [0, 0, 0.032], (np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)))
+        assert wait(env, 3)[3]["outcome"] == "stuck" and env.judge.entered == entered
+
+
+def test_a_maze_trial_names_one_hole():
+    env = make(plate="maze-quadrant")
+    assert {env.reset(seed=s)[1]["trial"]["hole"] for s in range(12)} == {"left", "middle", "right"}
+    env.reset(seed=0, options=dict(hole="left"))
+    put(env, hole(env, "hole_right") + [0, 0, -0.08])
+    assert wait(env)[3]["outcome"] == "wrong_hole"
+    with pytest.raises(ValueError):
+        env.reset(options=dict(hole="top"))
+
+
 def test_the_robot_gets_only_what_the_experiment_allows():
     assert list(InsertionEnv(yam()).cameras) == ["wrist"]
     assert list(InsertionEnv(yam(), may_use=("task", "camera")).cameras) == ["wrist", "overhead"]
@@ -178,7 +212,7 @@ def test_the_trial_loop_from_the_api(tmp_path):
     assert [json.loads(x)["data"]["outcome"] for x in log.read_text().splitlines() if '"trial_ended"' in x] == ["success", "gave_up", "missed"]
 
 
-@pytest.mark.parametrize("name", ["mobius/fmb-insertion-v0", "mobius/drop-through-v0"])
+@pytest.mark.parametrize("name", ["mobius/fmb-insertion-v0", "mobius/drop-through-v0", "mobius/maze-v0"])
 def test_gymnasium_accepts_the_environment(name):
     from gymnasium.utils.env_checker import check_env
     env = gym.make(name, robot=mobius_sim.yam(), image_size=(96, 128))
