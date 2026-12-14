@@ -2793,9 +2793,19 @@ const CATALOG = {
    "name": "Printed and cut",
    "parts": [
     {
+     "qty": 8,
+     "name": "Conveyor stand",
+     "detail": "PETG. Each conveyor takes one low stand and one high stand."
+    },
+    {
      "qty": 4,
-     "name": "Corner block and scoop",
+     "name": "Corner foot and scoop",
      "detail": "PETG, for a 256 mm print bed"
+    },
+    {
+     "qty": 4,
+     "name": "Belt sensor bracket and wheel",
+     "detail": "PETG"
     },
     {
      "qty": 1,
