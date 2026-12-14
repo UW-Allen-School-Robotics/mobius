@@ -47,15 +47,20 @@ def main():
         check(f"levers.toml, {x['id']}", x.get("needs", {}))
     tasks = []
     clips = json.loads((ROOT / "site" / "clips" / "captions.json").read_text())
+
+    def add_clip(x, where):
+        """A clip is optional, and it needs its film, its still and its captions. A task has one, and a plate that shares its task can have its own."""
+        if x["id"] not in clips:
+            return
+        x["clip"] = [dict(at=c["at"], say=c["say"].rstrip(".") + ".") for c in clips[x["id"]]["captions"]]
+        film = [ROOT / "site" / "clips" / f"{x['id']}{end}" for end in (".mp4", ".webp")]
+        bad.extend(f"{where}: {f.relative_to(ROOT)} does not exist" for f in film if not f.exists())
+        if film[0].exists():                             # a new film gets a new address, so no browser keeps showing the old one
+            x["clip_version"] = hashlib.sha256(film[0].read_bytes()).hexdigest()[:8]
     for p in sorted((ROOT / "catalog" / "tasks").glob("*/entry.toml")):
         t = load(p) | {"id": p.parent.name}
         where = f"tasks/{t['id']}"
-        if t["id"] in clips:                             # a clip is optional, and it needs its film, its still and its captions
-            t["clip"] = [dict(at=c["at"], say=c["say"].rstrip(".") + ".") for c in clips[t["id"]]["captions"]]
-            film = [ROOT / "site" / "clips" / f"{t['id']}{x}" for x in (".mp4", ".webp")]
-            bad += [f"{where}: {f.relative_to(ROOT)} does not exist" for f in film if not f.exists()]
-            if film[0].exists():                         # a new film gets a new address, so no browser keeps showing the old one
-                t["clip_version"] = hashlib.sha256(film[0].read_bytes()).hexdigest()[:8]
+        add_clip(t, where)
         for key in ("name", "order", "summary", "skill", "arms", "levers", "status"):
             if key not in t:
                 bad.append(f"{where}: {key} is missing")
@@ -141,6 +146,7 @@ def main():
         bad += [f"{where}: {f} does not exist" for f in e.get("extra_files", []) if not (d / f).exists()]
         files = [f for f in ("plate.step", "plate_print.stl", "plate.svg", *e.get("extra_files", [])) if (d / f).exists()]
         plates.append(e | dict(id=d.name, files=files))
+        add_clip(plates[-1], where)
     tools = []
     for p in sorted((ROOT / "catalog" / "tools").glob("*/entry.toml")):
         d, e = p.parent, load(p)
