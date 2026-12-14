@@ -166,7 +166,8 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .clip { display: grid; gap: 8px; } .clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 10px; background: #fdfdfd; }
 .clip .caption { font-weight: 600; min-height: 1.5em; } .clip .chips button { font-size: 13px; }
 .card .line img { width: 104px; padding: 4px; border-radius: 8px; display: block; }
-.withclip { min-width: 300px; } .withclip a { float: left; width: 92px; margin: 2px 12px 4px 0; } .withclip a img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; } .withclip a:hover img { border-color: var(--fg); } .withclip span { display: block; overflow: hidden; }
+.withclip { min-width: 340px; } .withclip a { float: left; width: 144px; margin: 2px 14px 4px 0; } .withclip a video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; } .withclip a:hover video { border-color: var(--fg); } .withclip span { display: block; overflow: hidden; }
+@media (max-width: 760px) { .withclip a { float: none; display: block; width: 200px; margin: 2px 0 8px; } .withclip span { width: 200px; } }
 .pair { display: flex; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; } .card.object .pair img { flex: 1 1 0; min-width: 0; width: 50%; height: 130px; aspect-ratio: auto; border: 0; border-radius: 0; padding: 8px 2px; background: none; }
 .catbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .chip.big { font-size: 16px; padding: 9px 18px; } .chip.big span { opacity: 0.65; margin-left: 4px; }
 .shelf { display: grid; gap: 14px; } .shelf[hidden] { display: none; } #wanted-part { display: grid; gap: 10px; } #wanted-part[hidden] { display: none; }
