@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MÖBIUS: a manipulation benchmark that resets itself</title>
-<meta name="description" content="MÖBIUS is a real-world manipulation benchmark that resets itself, so you can evaluate a policy on hardware unattended.">
+<meta name="description" content="MÖBIUS is an open, real-world manipulation benchmark that resets, scores and changes its own tasks, so you can evaluate a policy on hardware overnight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -23,15 +23,15 @@
     <div class="herotop">
       <div class="herotext">
         <h1>Real Robots.<br>Real Parts.<br>No Manual Resets.</h1>
-        <p class="lede">Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is a
-          benchmark that resets itself. Four conveyors return each part to your robot, so trials run unattended.</p>
-        <p class="lede">A motorized turntable presents four task plates. Each time it turns to a harder one, the experiment climbs a difficulty ladder,
-          with nobody there. Swap a plate to reproduce a task from another benchmark, or design your own.</p>
-        <div class="claims">
-          <span>Automated scoring and video</span>
-          <span>Tasks from established benchmarks</span>
-          <span>Support for your own robot and policy</span>
-          <span>Open hardware design</span>
+        <p class="lede">Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is an open
+          benchmark that resets the scene, scores the trial and brings the next task by itself, for hundreds of trials in a row.</p>
+        <div class="points">
+          <a href="#how"><b>Runs overnight</b><span>Four conveyors return every part to your robot.</span></a>
+          <a href="#how"><b>Scores every trial</b><span>A light beam, an NFC tag and a camera check the result.</span></a>
+          <a href="#tasks"><b>Climbs a difficulty ladder</b><span>The turntable brings a harder task in the middle of a run.</span></a>
+          <a href="#experiment"><b>Compares across labs</b><span>Each test has a code, so two labs can run exactly the same one.</span></a>
+          <a href="#how"><b>Works with your robot</b><span>Bring an arm, a mobile robot or a humanoid, and your own policy.</span></a>
+          <a href="#design"><b>Grows with your tasks</b><span>The hardware is open. Print a plate, or design your own.</span></a>
         </div>
       </div>
       <figure class="film herofilm"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/run.webp" data-src="films/run.mp4" aria-label="An animation of MÖBIUS at work. The belts carry pegs round while two arms put a peg through a block. The table turns, one arm holds a sprung lid open and the other puts its peg in."></video>
