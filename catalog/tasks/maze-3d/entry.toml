@@ -1,0 +1,15 @@
+name = "Steer through a 3D maze"
+order = 17
+summary = "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through."
+skill = "Moving along a path"
+arms = 1
+levers = { path = "trapped", cover = "open", release = "none" }
+steps = [
+  { do = "Lower the ball into the maze", seen_by = "camera" },
+  { do = "Lead it up the ramp and over the bridge", seen_by = "camera" },
+  { do = "Let it fall through the way out", seen_by = "gate and tag" },
+]
+
+[status]
+level = "sketch"
+proof = "site/img/sketch-maze-3d.webp"

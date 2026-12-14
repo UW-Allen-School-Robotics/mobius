@@ -1,0 +1,22 @@
+name = "Put a part away in a drawer"
+order = 16
+summary = "The robot pulls a drawer out by its handle, lays the part in and pushes it shut. Shutting it drops the part into the chute."
+skill = "Steps in order"
+arms = 1
+levers = { path = "drop", drawer = "first", release = "none" }
+steps = [
+  { do = "Pull the drawer out by its handle", seen_by = "camera" },
+  { do = "Lay the part in", seen_by = "camera" },
+  { do = "Push the drawer shut", seen_by = "gate and tag" },
+]
+
+[status]
+level = "sketch"
+proof = "site/img/sketch-box-drawer.webp"
+
+[match]
+benchmark = "RLBench"
+task = "Put an item in a drawer"
+kind = "skill"
+differs = "Their task is in simulation, and the item stays in the drawer."
+link = "https://github.com/stepjam/RLBench"
