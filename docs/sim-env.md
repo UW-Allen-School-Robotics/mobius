@@ -38,7 +38,7 @@ observation, reward, terminated, truncated, info = env.step(env.action_space.sam
 |---|---|
 | Action | Each joint's target angle in radians, then the gripper from 0 (open) to 1 (closed), 30 times a second |
 | `agent_pos` | The same numbers, measured |
-| `pixels` | The wrist camera. `may_use=("task", "camera")` adds the overhead camera. |
+| `pixels` | The robot's own two cameras, `wrist` and `top`. `may_use=("task", "camera")` adds MÖBIUS's `overhead` camera. |
 | Reward | 1 when the trial ends in a success, and 0 otherwise |
 | `info["outcome"]` | How the trial ended, in the API's words |
 | Start | The same seed gives the same peg in the same place. Leave out `object` to get a peg at random. |
@@ -104,8 +104,7 @@ uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/r
 
 - **Add recoveries.** `--recoveries` starts with the held peg in a wrong place: 4 to 20 mm to a side, turned, leaning, or pressed on the plate. It
   records only the correction, so a policy never learns the mistake. Record them into their own folder.
-- **Train with both cameras.** The wrist camera can't see the peg when a trial starts, and the script goes straight to it. The overhead camera needs
-  `may_use=("task", "camera")`, so say so beside the score.
+- **Train with both of the robot's cameras.** The wrist camera can't see the peg when a trial starts, and the top camera can.
 - **Evaluate with seeds under a million.** The demonstrations use seeds from a million up, and the recoveries from two million up.
 
 ## Robots
@@ -114,9 +113,14 @@ uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/r
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/main/i2rt_yam) under the MIT licence, and it installs with this package. It
 stands where [our setup](../experiments/two-yam-arms/experiment.toml) puts the left arm.
 
+A second D405 is the robot's top camera. It sits where I2RT's
+[station model](https://github.com/i2rt-robotics/i2rt/tree/main/i2rt/robot_models/station/yam_station_linear_4310_d405) and the ABC simulator put it: midway
+between the two arms, 166 mm behind their bases, 954 mm above them and tilted 60° down. It belongs to the robot, so a policy may always use it. MÖBIUS's own
+overhead camera is for the experiments that allow it.
+
 The gains are the model's own, so the arm gives way by 1 to 2 mm under a load. The holes have 1.5 mm of clearance, so a policy has to correct for it.
 
-To use another arm, describe it with `mobius_sim.Robot`: its MuJoCo file, its joints, its gripper and where it stands.
+To use another arm, describe it with `mobius_sim.Robot`: its MuJoCo file, its joints, its gripper, its cameras and where it stands.
 
 ## Work on the simulation
 

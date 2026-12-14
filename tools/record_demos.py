@@ -4,7 +4,7 @@
     uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py <new folder> --recoveries --count rectangle-peg=70
     uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py <folder> --check
 
-Each frame holds what the robot saw and then did: both cameras, `observation.state` and `action`. Only successful trials are kept.
+Each frame holds what the robot saw and then did: its wrist camera and its top camera, `observation.state` and `action`. Only successful trials are kept.
 The starts come from their own seeds, so no demonstration repeats a trial that you evaluate on with a seed under a million.
 mobius.json, beside the data, lists every episode's peg and seed, and --check replays the recorded actions from them.
 
@@ -26,11 +26,11 @@ from mobius_sim.env import FPS
 from mobius_sim.scripted import ScriptedRecovery, script
 
 FIRST_SEED, FIRST_RECOVERY_SEED = 1_000_000, 2_000_000
-CAMERAS = ("wrist", "overhead")
+CAMERAS = ("wrist", "top")
 
 
 def environment(plate, **k):
-    return InsertionEnv(yam(), plate=plate, may_use=("task", "camera"), **k)
+    return InsertionEnv(yam(), plate=plate, **k)
 
 
 def dataset_name(task, recoveries):
