@@ -1,0 +1,88 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: maze-forks-3
+description: This maze takes 9 moves, with 4 turns and 1 lift. It has 5 dead ends. Run tools/maze_part.py --level forks --seed
+  3 to make it again.
+category:
+- maze part
+- graspable
+mass: 0.05214
+dimensions:
+- 0.0324
+- 0.0324
+- 0.06
+material: PETG
+geometric_properties:
+  type: maze part
+  height: 0.06
+  radius: 0.0162
+  handle_radius: 0.013
+  handle_height: 0.018
+mujoco:
+  xml_path: maze-forks-3.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - maze part, forks
+  - forks maze
+frames:
+  asset: The origin is the part's middle, +Z runs up to the handle, column 0 of the maze faces +X, and the units are metres.
+mobius:
+  maze:
+    level: forks
+    seed: 3
+    moves: 9
+    turns: 4
+    lifts: 1
+    dead_ends: 5
+    groove: 0.0042
+    way_in_deg: 180
+    route:
+    - - 0.0042
+      - 180
+    - - 0.0126
+      - 180
+    - - 0.021
+      - 180
+    - - 0.021
+      - 210
+    - - 0.0126
+      - 210
+    - - 0.0042
+      - 210
+    - - 0.0042
+      - 240
+    - - 0.0042
+      - 270
+    - - 0.0042
+      - 300
+    - - 0.0042
+      - 330
+    - - 0.0126
+      - 330
+    - - 0.021
+      - 330
+    - - 0.021
+      - 300
+    - - 0.021
+      - 270
+    - - 0.021
+      - 240
+    - - 0.0294
+      - 240
+    - - 0.0378
+      - 240
+    - - 0.0378
+      - 210
+    - - 0.0378
+      - 180
+provenance:
+  geometry: object.step, by The MÖBIUS Authors
+  step_sha256: b31d9d8b0e9ddea0a45f7499c8ff7ce94167d41efacc6377523ffe69ce9dd132
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction

@@ -11,5 +11,5 @@ license = "CC-BY-4.0"
 extra_files = ["pin.step"]
 
 [status]
-level = "cad"
+level = "simulated"
 proof = "check.json"

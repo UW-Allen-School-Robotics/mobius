@@ -19,6 +19,8 @@ import fit_check  # noqa: E402
 ASSETS = AssetManager(CATALOG_DIR)
 NAMES = ASSETS.list()
 PEGS = ASSETS.by_category("peg")
+MAZES = ASSETS.by_category("maze part")
+PEG_PLATES = [p for p in ASSETS.by_category("plate") if "maze" not in ASSETS.get(p)["category"]]
 
 
 def model(name):
@@ -43,7 +45,7 @@ def cloud(m, group):
 
 
 def test_the_catalog_has_these_models():
-    assert NAMES == ["fmb-quadrant", "hexagon-peg", "rectangle-peg", "round-peg", "shapes-quadrant"]
+    assert NAMES == ["fmb-quadrant", "hexagon-peg", "maze-forks-3", "maze-quadrant", "maze-stairs-2", "rectangle-peg", "round-peg", "shapes-quadrant"]
     assert ASSETS.resolve_alias("FMB hexagon") == "hexagon-peg"
 
 
@@ -86,7 +88,7 @@ def test_a_plates_picture_is_the_right_way_up(plate, side):
 PASSES = {("round-peg", "round"), ("hexagon-peg", "hexagon"), ("rectangle-peg", "rectangle"), ("hexagon-peg", "round")}
 
 
-@pytest.mark.parametrize("plate", ASSETS.by_category("plate"))
+@pytest.mark.parametrize("plate", PEG_PLATES)
 @pytest.mark.parametrize("peg", PEGS)
 @pytest.mark.parametrize("guided", [False, True])
 def test_which_holes_a_peg_falls_through(plate, peg, guided):
@@ -97,3 +99,51 @@ def test_which_holes_a_peg_falls_through(plate, peg, guided):
         at = fit_check.start(ASSETS, peg, h)
         fell = any(fit_check.drop(ASSETS, m, d, peg, h, guided, at, yaw) for yaw in np.radians(range(0, 180, 15)))
         assert fell == ((peg, h["name"]) in PASSES), h["name"]
+
+
+@pytest.mark.parametrize("name", MAZES)
+def test_a_maze_parts_grooves_match_its_picture(name):
+    """Rays toward the axis, from all round the part, stop at the same depth on the picture and on the collision shapes."""
+    m = model(name)
+    d = mujoco.MjData(m)
+    mujoco.mj_forward(m, d)
+    middle, off = d.xpos[1], []
+    for z in np.arange(-0.0290, 0.0110, 0.0021):
+        for a in np.radians(np.arange(1, 360, 6)):
+            out = np.array([np.cos(a), np.sin(a), 0])
+            far = []
+            for group in (2, 3):
+                show = np.zeros(6, np.uint8)
+                show[group] = 1
+                far.append(mujoco.mj_ray(m, d, middle + [0, 0, z] + 0.05 * out, -out, show, 1, -1, np.zeros(1, np.int32)))
+            off.append(abs(far[0] - far[1]))
+    assert np.mean(np.array(off) < 2e-4) > 0.97                  # a ray along the side of a groove may fall either way
+
+
+def in_the_maze(name):
+    """A maze part over the plate, and a function that says whether anything touches it when the pin is at a height and an angle on the part."""
+    plate, maze = ASSETS.get("maze-quadrant")["mobius"]["holes"][0], ASSETS.get(name)["mobius"]["maze"]
+    s = mujoco.MjSpec()
+    s.worldbody.add_frame().attach_body(mujoco.MjSpec.from_file(ASSETS.get_path("maze-quadrant", "mujoco")).body("maze-quadrant"), "plate/", "")
+    s.worldbody.add_frame().attach_body(mujoco.MjSpec.from_file(ASSETS.get_path(name, "mujoco")).body(name), "part/", "")
+    m = s.compile()
+    d = mujoco.MjData(m)
+
+    def touches(z, deg):
+        yaw = np.radians(plate["pin"]["toward_deg"] - deg)
+        d.qpos[:] = [*plate["top"][:2], plate["pin"]["height"] - z + ASSETS.get(name)["geometric_properties"]["height"] / 2, np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+        mujoco.mj_forward(m, d)
+        return any(c.dist < -1e-4 for c in d.contact[:d.ncon])
+    return maze, touches
+
+
+@pytest.mark.parametrize("name", MAZES)
+def test_the_pin_fits_all_the_way_through_a_maze_and_the_walls_stop_it(name):
+    maze, touches = in_the_maze(name)
+    way = [(-0.004, maze["way_in_deg"]), *map(tuple, maze["route"]), (0.0446, maze["route"][-1][1])]
+    for (z0, a0), (z1, a1) in zip(way, way[1:]):
+        turn = (a1 - a0 + 180) % 360 - 180
+        assert not any(touches(z0 + (z1 - z0) * s, a0 + turn * s) for s in np.linspace(0, 1, 9))
+    z, a = way[0]
+    assert all(touches(0.001, a + off) for off in range(30, 360, 30))       # only one way in
+    assert any(touches(z, a) for z in np.arange(0, 0.042, 0.002))           # and no straight way through

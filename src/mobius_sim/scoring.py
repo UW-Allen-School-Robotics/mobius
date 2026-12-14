@@ -12,22 +12,29 @@ GATES = ("hole_right", "hole_middle", "hole_left")      # in order of Y. The rob
 BEAM = 0.010                                            # the beams' distance under the plate's lowest point
 NEAR = 0.026                                            # a part belongs to a hole when its middle is this close to the hole's axis
 BOARD = 0.050                                           # a part this low has left the belt and passed no hole
+ENTERED = 0.001                                         # a part has found its way in when it is this far past the underside of the maze's pin
 SETTLE_S = 2.0                                          # docs/api.md: how long a closing trial waits for a part that is still falling
+
+
+def takes(hole, part):
+    """Whether a part belongs in this hole. A maze plate's holes take more than one part."""
+    return part == hole["accepts"] or part in hole["accepts"] and not isinstance(hole["accepts"], str)
 
 
 class Judge:
     """Watches one part during one trial."""
 
-    def __init__(self, holes, height, part, size):
+    def __init__(self, holes, height, part, size, hole=None):
         """holes come from the plate's meta.yaml, height is the plate's underside above the board, and size is the part's
-        (length, radius round its axis), in metres."""
+        (length, radius round its axis), in metres. hole names the hole to use, if more than one takes the part."""
         order = sorted(holes, key=lambda h: h["top"][1])
         self.gates = {g: h for g, h in zip(GATES, order)}
         self.part, self.size, self.height = part, size, height
-        self.target = next(g for g, h in self.gates.items() if h["accepts"] == part)
+        self.target = next(g for g, h in self.gates.items() if takes(h, part) and hole in (None, h["name"]))
+        self.maze = "pin" in self.gates[self.target]       # a part in a maze has one more step: it has to find the way in
         self.beam = height + min(h["top"][2] - h["depth"] for h in holes) - BEAM
         self.blocked, self.outcome, self.events = {}, None, []
-        self.picked, self.closed = False, None             # whether the robot has lifted the part, and when the trial began to close
+        self.picked, self.entered, self.closed = False, False, None      # whether the robot has lifted the part and brought it into the maze, and when the trial began to close
 
     def reach(self, pos, axis):
         """The part's lowest and highest points."""
@@ -48,6 +55,9 @@ class Judge:
             return self.outcome
         low, high = self.reach(np.asarray(pos), axis)
         g = self.over(pos)
+        bottom = pos[2] - self.size[0] / 2 * abs(float(axis[2]))       # the middle of its underside, so a part that only tips on the pin doesn't count
+        if self.maze and g == self.target and bottom < self.height + self.gates[g]["pin"]["height"] - self.gates[g]["pin"]["radius"] - ENTERED:
+            self.entered = True
         if g and low < self.beam and g not in self.blocked:
             self.blocked[g] = t
         for g, since in self.blocked.items():
@@ -72,8 +82,9 @@ class Judge:
         return self.end(t, "timeout" if why == "timeout" else "missed")
 
     def end(self, t, outcome, gate=None):
-        """The steps are the task's own, in its entry.toml: pick the part, then put it through its hole."""
+        """The steps are the task's own, in its entry.toml: pick the part, find the way into the maze if there is one, and bring it through its hole."""
         self.outcome = outcome
-        done = 2 if outcome == "success" else int(self.picked)
-        self.events.append(dict(time=round(t, 4), kind="trial_ended", data=dict(outcome=outcome, duration_s=round(t if self.closed is None else self.closed, 2), hole=gate, object=self.part, steps_done=done, steps=2)))
+        steps = 3 if self.maze else 2
+        done = steps if outcome == "success" else int(self.picked) + int(self.picked and self.entered)
+        self.events.append(dict(time=round(t, 4), kind="trial_ended", data=dict(outcome=outcome, duration_s=round(t if self.closed is None else self.closed, 2), hole=gate, object=self.part, steps_done=done, steps=steps)))
         return outcome

@@ -2,6 +2,7 @@
 
 It reads the peg's true place from the simulation, which a real policy can't. Don't compare its score with a policy's.
 """
+import itertools
 import math
 
 import mujoco
@@ -38,6 +39,8 @@ def rot_z(a):
 
 
 class ScriptedInsert:
+    grip = GRIP
+
     def __init__(self, env):
         self.env = env
 
@@ -85,9 +88,8 @@ class ScriptedInsert:
         self.scratch = mujoco.MjData(e.m)
         pos, r = self.part()
         self.half, down = e.judge.size[0] / 2, -r[:, 2]
-        tip = pos + (self.half - GRIP) * r[:, 2]
-        folds, best = FOLDS[e.object], None
-        turns = [k * math.pi / 2 for k in range(2)] if e.object == "rectangle-peg" else [2 * math.pi * k / folds for k in range(0, folds // 2, max(1, folds // 12))]
+        tip = pos + (self.half - self.grip) * r[:, 2]
+        best, turns = None, self.faces()
         now = e.d.qpos[e.qadr].copy()
         rise = e.target[2] + CLEAR - (pos[2] - self.half)
         for a in turns:                                                                      # which of the peg's faces the fingers close on
@@ -119,9 +121,19 @@ class ScriptedInsert:
         _, q0, q1, aside, lift, self.near_hole = best
         # (joints, gripper, seconds). The gripper is 0 open and 1 closed.
         self.plan = [(q0, 0, 2.0), (q1, 0, 1.2), (q1, 1, 0.6), (aside, 1, 0.8), (lift, 1, 1.2), (lift, 1, 0.3)]
+        self.begin(now)
+
+    def begin(self, now):
         self.inserting = False
-        self.i, self.t, self.start = 0, 0.0, (e.d.qpos[e.qadr].copy(), 0.0)
-        self.asked, self.sag = self.start[0], np.zeros(len(e.qadr))
+        self.i, self.t, self.start = 0, 0.0, (now, 0.0)
+        self.asked, self.sag = now, np.zeros(len(now))
+
+    def faces(self):
+        """The turns of the tool, within half a turn, that set the fingers on the peg."""
+        if self.env.object == "rectangle-peg":
+            return [0, math.pi / 2]
+        folds = FOLDS[self.env.object]
+        return [2 * math.pi * k / folds for k in range(0, folds // 2, max(1, folds // 12))]
 
     def insertions(self, held, q_near, shift=(0, 0, 0), lean=np.eye(3)):
         """The cheapest way to stand the peg over its hole and lower it, given the peg's place in the tool. shift and lean put it off target."""
@@ -290,3 +302,165 @@ class ScriptedRecovery(ScriptedInsert):
             raise RuntimeError(f"The {e.robot.name} can't correct this mistake without touching something.")
         self.plan += [*([(back, 1, 0.5)] if rise > 0.001 else []), (above, 1, 1.0), (path[0], 1, 0.5), (path[0], 1, 0.3), *[(x, 1, 0.2) for x in path[1:]], (path[-1], 1, 0.2), (path[-1], 0, 0.5), (over, 0, 1.0)]
         self.inserting = self.correcting = True
+
+
+AROUND = 0.0162                                     # a maze part's radius, which turns an angle on it into a distance
+
+
+class ScriptedMaze(ScriptedInsert):
+    """Steers a maze part past the pin. It reads the maze's route from the part's meta.yaml, so it knows the way that a real policy has to find."""
+
+    grip = 0.010                                    # high on the handle, so the fingers stay above the plate until the pin is out
+    LOWER, TURN = 0.015, math.radians(40)           # how fast the part moves along the maze, in m and rad a second
+
+    def reset(self, task=None, object=None):
+        maze = self.env.assets.get(object or self.env.object)["mobius"]["maze"]
+        way = [(z, math.radians(a)) for z, a in maze["route"]]                               # where the pin is: its height on the part, and its angle round it
+        for i in range(1, len(way)):                                                         # each turn the short way round
+            z, a = way[i]
+            way[i] = z, way[i - 1][1] + (a - way[i - 1][1] + math.pi) % (2 * math.pi) - math.pi
+        turns = [i for i in range(1, len(way) - 1) if (way[i][0] == way[i - 1][0]) != (way[i + 1][0] == way[i][0]) or (way[i + 1][0] - way[i][0]) * (way[i][0] - way[i - 1][0]) < 0]
+        way = [way[0], *(way[i] for i in turns), way[-1]]                                    # only the corners
+        self.way, self.leg, self.again = [(-0.008, way[0][1]), *way, (0.042, way[-1][1])], 0, 0             # from above the plate until the pin leaves the top
+        self.turning = False
+        try:
+            super().reset(task, object)
+        except RuntimeError:
+            self.turn_on_the_belt()                                                          # the wrist can't turn far enough from here
+        self.lifted = self.plan[-1][0]
+
+    def turn_on_the_belt(self):
+        """Lift the part a little, turn it the way it has to enter the maze, and put it down, so that the next grasp starts with the wrist's whole travel."""
+        e = self.env
+        pos, r = self.part()
+        now, down, tip = e.d.qpos[e.qadr].copy(), -r[:, 2], pos + (self.half - self.grip) * r[:, 2]
+        turn = math.radians(e.hole["pin"]["toward_deg"]) - self.way[0][1] - math.atan2(r[1, 0], r[0, 0])
+        turn = (turn + math.pi) % (2 * math.pi) - math.pi
+        n, best = max(2, math.ceil(abs(turn) / math.radians(10))), None
+        along = np.array([0, 1, 0]) - r[1, 2] * r[:, 2]                                      # up the belt, away from the plate
+        for a, side, shift in itertools.product(self.faces(), (1, -1), (0, 0.04, 0.07)):
+            x = side * (r @ rot_z(a)[:, 0])
+            q1, c = self.solve(tip, np.column_stack([x, np.cross(down, x), down]), READY)
+            if c > GOOD or best and shift > best[0]:
+                continue
+            frame, held = self.tool(q1)[:3, :3], inverse(self.tool(q1)) @ pose(pos, r)
+            for slant in AWAY[:4]:
+                over, _ = self.solve(tip - ABOVE * down + [*slant, 0], frame, q1)
+                if self.clear(now, over, q1, room=ROOM):
+                    break
+            else:
+                continue
+            q, path = q1, []
+            for k in range(n + 1):                                                           # the tool points down, so it turns the other way about its own axis
+                new, c = self.solve(tip + shift * k / n * along - 0.008 * down, frame @ rot_z(-turn * k / n), q, tries=1)
+                if c > GOOD or np.abs(new - q).max() > 0.5:
+                    break
+                q = new
+                path.append(q)
+            else:
+                last, c = self.solve(tip + shift * along, frame @ rot_z(-turn), q)
+                away, _ = self.solve(tip + shift * along - ABOVE * down, frame @ rot_z(-turn), last)
+                if c < GOOD and self.clear(q1, *path, held=held, room=ROOM) and self.clear(last, away, room=ROOM):
+                    far = np.abs(q1 - now).sum()
+                    if best is None or (shift, far) < best[:2]:
+                        best = shift, far, over, q1, path, last, away
+        if best is None:
+            raise RuntimeError(f"The {e.robot.name} can't turn this part on the belt.")
+        *_, over, q1, path, last, away = best
+        self.plan = [(over, 0, 2.0), (q1, 0, 1.2), (q1, 1, 0.6), (path[0], 1, 0.5), *[(q, 1, abs(turn) / n / self.TURN) for q in path[1:]], (last, 1, 0.6), (last, 1, 0.3), (last, 0, 0.5), (away, 0, 0.8), (away, 0, 0.2)]
+        self.begin(now)
+        self.turning = True
+
+    def faces(self):
+        return [math.pi * k / 12 for k in range(12)]                                          # the handle is round
+
+    def place(self, z, a, held, up=0.0):
+        """The tool's place when the pin is at this height and angle on the part."""
+        e, pin = self.env, self.env.hole["pin"]
+        middle = [e.target[0], e.target[1], e.target[2] - e.hole["top"][2] + pin["height"] - z + self.half + up]
+        return pose(np.array(middle), rot_z(math.radians(pin["toward_deg"]) - a)) @ inverse(held)
+
+    def steer(self, held, q, leg=None, start=None):
+        """The joints along one leg of the maze, or all of it, as (joints, seconds). None if the arm can't do it."""
+        out = []
+        for k in range(len(self.way) - 1) if leg is None else [leg]:
+            (z0, a0), (z1, a1) = start or self.way[k], self.way[k + 1]
+            n = max(1, math.ceil(abs(z1 - z0) / 0.003), math.ceil(abs(a1 - a0) / math.radians(6)))
+            for i in range(n + 1):
+                at = self.place(z0 + (z1 - z0) * i / n, a0 + (a1 - a0) * i / n, held)
+                new, c = self.solve(at[:3, 3], at[:3, :3], q, tries=1 if out else 3)
+                if c > GOOD or out and np.abs(new - q).max() > 0.4:
+                    return None
+                q = new
+                out.append((q, max(abs(z1 - z0) / self.LOWER, abs(a1 - a0) / self.TURN) / n if i else 0.5 if start else 0.2))         # the first stop puts the pin back in the groove's middle
+        return out
+
+    def insertions(self, held, q_near):
+        path = self.steer(held, q_near)
+        if path is None:
+            return None
+        lo, hi = self.env.m.jnt_range[self.env.joint_ids[-1]]
+        room = min(min(q[-1] - lo, hi - q[-1]) for q, _ in path)                             # a wrist that ends near its stop leaves no room for a part that slips
+        if room < 0.15:
+            return None
+        return np.abs(path[0][0] - q_near).sum() + 50 * max(0, 0.5 - room), path[0][0], self.place(*self.way[0], held)
+
+    def pin_at(self):
+        """Where the pin is on the part now: its height and its angle."""
+        e, pin = self.env, self.env.hole["pin"]
+        pos, r = self.part()
+        z = e.target[2] - e.hole["top"][2] + pin["height"] - (pos[2] - self.half)
+        return z, math.radians(pin["toward_deg"]) - math.atan2(r[1, 0], r[0, 0])
+
+    def catch_up(self):
+        """The leg that the pin is really on, and where, if the part got stuck before the end of the last one."""
+        z, a = self.pin_at()
+        want = self.way[self.leg]
+        a = want[1] + (a - want[1] + math.pi) % (2 * math.pi) - math.pi
+        if abs(z - want[0]) < 0.0015 and abs(a - want[1]) < math.radians(4):
+            return self.leg, None
+        best = None
+        for k in range(self.leg):
+            (z0, a0), (z1, a1) = self.way[k:k + 2]
+            p, q = np.array([z0, AROUND * a0]), np.array([z1, AROUND * a1])
+            s = float(np.clip(np.dot([z - z0, AROUND * (a - a0)], q - p) / np.dot(q - p, q - p), 0, 1))
+            off = np.linalg.norm(p + s * (q - p) - [z, AROUND * a])
+            if best is None or off < best[0] - 5e-4:
+                best = off, k, (z0 + s * (z1 - z0), a0 + s * (a1 - a0))
+        return best[1], self.way[0] if best[1] == 0 else best[2]                             # a part that missed the way in rises and tries again
+
+    def insert(self):
+        """Plan the next leg from how the fingers hold the part now, because it can slip a little at each corner."""
+        e = self.env
+        if self.turning:                                                                     # the part stands the right way round now, so pick it for good
+            self.turning = False
+            ScriptedInsert.reset(self)
+            self.lifted, self.i = self.plan[-1][0], -1
+            return
+        q_now = e.d.qpos[e.qadr].copy()
+        held = inverse(self.tool(q_now)) @ pose(*self.part())
+        start = None
+        if self.leg:
+            self.leg, start = self.catch_up()
+            self.again += start is not None
+        path = self.steer(held, self.near_hole if not self.leg else self.plan[-1][0], self.leg, start)
+        if path is None or self.again > 12:
+            raise RuntimeError(f"The {e.robot.name} can't follow the maze with the part held this way.")
+        if self.plan[-1][0] is self.lifted:
+            first = self.place(*self.way[0], held, 0.030)
+            over, _ = self.solve(first[:3, 3], first[:3, :3], path[0][0])
+            if not self.clear(q_now, over, path[0][0], held=held):
+                raise RuntimeError(f"The {e.robot.name} can't carry the part to its hole without touching something.")
+            self.plan += [(over, 1, 1.8), (path[0][0], 1, 0.8), (path[0][0], 1, 0.4)]
+        self.plan += [(q, 1, t) for q, t in path] + [(path[-1][0], 1, 0.15)]                  # the arm catches up at each corner
+        self.leg += 1
+        if self.leg == len(self.way) - 1:
+            last = self.place(*self.way[-1], held, 0.040)
+            away, _ = self.solve(last[:3, 3], last[:3, :3], path[-1][0])
+            self.plan += [(path[-1][0], 0, 0.5), (away, 0, 1.0)]
+            self.inserting = True
+
+
+def script(env):
+    """The script for this environment's task."""
+    return (ScriptedMaze if env.plate == "maze-quadrant" else ScriptedInsert)(env)

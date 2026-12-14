@@ -27,6 +27,8 @@ assets.get("fmb-quadrant")["mobius"]["holes"]    # where each hole is, and which
 |---|---|
 | `round-peg`, `hexagon-peg`, `rectangle-peg` | Three pegs with the sections of FMB's small set, 60 mm long |
 | `fmb-quadrant` | The plate with their three holes, 50 mm deep, with 1.5 mm of clearance on each side |
+| `maze-quadrant` | The plate with a 3 mm steel pin in each of its three holes |
+| `maze-stairs-2`, `maze-forks-3` | Two parts with a maze cut into them. Their `meta.yaml` has the level, the seed and the route. |
 | `shapes-quadrant` | The easier plate. The hexagon hole is 10 mm deep, and sleeves make the rectangle and round holes 24 mm deep. |
 
 ## Before you use them
@@ -38,7 +40,7 @@ assets.get("fmb-quadrant")["mobius"]["holes"]    # where each hole is, and which
 
 ## The fit check
 
-`tools/fit_check.py` drops each peg at each hole at 72 angles. Both plates gave the same table, and `docs/sim-fit-check.json` has every result.
+`tools/fit_check.py` drops each peg at each hole of the two peg plates at 72 angles. Both plates gave the same table, and `docs/sim-fit-check.json` has every result.
 Every peg starts upright, so the check doesn't cover a tilted peg.
 
 | | Round hole | Hexagon hole | Rectangle hole |
@@ -60,4 +62,4 @@ Every peg starts upright, so the check doesn't cover a tilted peg.
 
 [sim-env.md](sim-env.md) explains how to run a policy on these models.
 
-The script handles straight pegs and plates with upright walls. Threads and moving parts need more work.
+The script handles straight pegs, maze parts from `tools/maze_part.py`, and plates with upright walls. Threads and moving parts need more work.

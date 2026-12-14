@@ -23,7 +23,7 @@ import numpy as np
 
 from mobius_sim import InsertionEnv, yam
 from mobius_sim.env import FPS
-from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery
+from mobius_sim.scripted import ScriptedRecovery, script
 
 FIRST_SEED, FIRST_RECOVERY_SEED = 1_000_000, 2_000_000
 CAMERAS = ("wrist", "overhead")
@@ -48,7 +48,9 @@ def turns(objects, a):
 def record(a):
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     env = environment(a.plate)
-    policy = (ScriptedRecovery if a.recoveries else ScriptedInsert)(env)
+    if a.recoveries and "pin" in env.holes[0]:
+        raise SystemExit("The recoveries are for pegs. The maze has none yet.")
+    policy = (ScriptedRecovery if a.recoveries else script)(env)
     pegs, before = turns(env.objects, a), {}
     names = [*env.robot.joints, "gripper"]
     numbers = dict(dtype="float32", shape=(len(names),), names=names)

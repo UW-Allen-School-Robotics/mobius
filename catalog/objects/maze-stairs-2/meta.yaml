@@ -1,0 +1,68 @@
+# Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
+name: maze-stairs-2
+description: This maze takes 7 moves, with 3 turns and no dead ends. Run tools/maze_part.py --level stairs --seed 2 to make
+  it again.
+category:
+- maze part
+- graspable
+mass: 0.0548
+dimensions:
+- 0.0324
+- 0.0324
+- 0.06
+material: PETG
+geometric_properties:
+  type: maze part
+  height: 0.06
+  radius: 0.0162
+  handle_radius: 0.013
+  handle_height: 0.018
+mujoco:
+  xml_path: maze-stairs-2.xml
+  friction:
+  - 0.4
+  - 0.005
+  - 0.0001
+  max_timestep: 0.002
+perception:
+  aliases:
+  - maze part, stairs
+  - stairs maze
+frames:
+  asset: The origin is the part's middle, +Z runs up to the handle, column 0 of the maze faces +X, and the units are metres.
+mobius:
+  maze:
+    level: stairs
+    seed: 2
+    moves: 7
+    turns: 3
+    lifts: 0
+    dead_ends: 0
+    groove: 0.0042
+    way_in_deg: 330
+    route:
+    - - 0.0042
+      - 330
+    - - 0.0042
+      - 0
+    - - 0.0126
+      - 0
+    - - 0.0126
+      - 330
+    - - 0.021
+      - 330
+    - - 0.0294
+      - 330
+    - - 0.0294
+      - 0
+    - - 0.0294
+      - 30
+    - - 0.0378
+      - 30
+provenance:
+  geometry: object.step, by The MÖBIUS Authors
+  step_sha256: 1c9e303f5bc5fdea5067b0567427ec2622851a007898fa652a8a8b744072aa14
+  license: CC-BY-4.0
+  unmeasured:
+  - mass
+  - friction
