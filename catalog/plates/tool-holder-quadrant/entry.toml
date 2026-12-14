@@ -1,0 +1,15 @@
+name = "Tool holder quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "Two sockets hold drivers upright, 60 mm apart. The robot fetches one, uses it and puts it back."
+passive = "The robot takes a tool from it and puts it back."
+tasks = []
+objects = []
+hardware = ["Two ContactBench screwdrivers with a 5 mm square tip, made from ContactBench's own files"]
+print = "PETG, underside down, with supports under the step near the middle"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

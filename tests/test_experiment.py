@@ -40,12 +40,7 @@ def test_the_checker_refuses(change, says):
     assert test is None and any(says in b for b in bad), bad
 
 
-def test_a_passive_plate_has_no_trials(tmp_path, monkeypatch):
-    shutil.copytree(ROOT / "catalog", tmp_path / "catalog")
-    d = tmp_path / "catalog" / "plates" / "kit-quadrant"
-    d.mkdir()
-    (d / "entry.toml").write_text('tasks = []\nobjects = ["round-peg"]\npassive = "It holds the pegs."\n')
-    monkeypatch.setattr(x, "ROOT", tmp_path)
+def test_a_passive_plate_has_no_trials():
     test, bad = pin(quadrants=["fmb-quadrant", "kit-quadrant", "blank", "blank"])
     assert not bad and "task" not in test["quadrants"][1] and x.code(test) != x.code(pin()[0])
     assert any("a plate with a task" in b for b in pin(quadrants=["kit-quadrant", "blank", "blank", "blank"])[1])
