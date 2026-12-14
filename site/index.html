@@ -109,9 +109,18 @@
       <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> The peg that one drops rides round to the other.</figcaption></figure>
       <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp" data-src="films/mobile.mp4" aria-label="An animation of one mobile robot. It drops a peg, drives to the far side, meets the same peg there and does another task."></video><figcaption><b>One robot that drives round.</b> It meets the same peg on the far side and does another task.</figcaption></figure>
     </div>
-    <h3 class="subhead">Add a table that rolls and lifts</h3>
-    <p class="muted">The optional tabletop brings the arms and five inserts up level with the turntable. It stands on a standing-desk base with wheels, so it can move between labs and set its own height.
-      MÖBIUS also works without it. The table is a sketch for now.</p>
+    <h3 class="subhead">Make it a tabletop experiment</h3>
+    <p class="muted">Add the optional tabletop, and MÖBIUS becomes a classic tabletop workspace that still resets itself. Your robot gets a surface to work on, so a
+      mistake doesn't have to end the trial.</p>
+    <div class="tablewrap"><table class="spec">
+      <thead><tr><th></th><th>MÖBIUS alone</th><th>With the tabletop</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A dropped part</th><td>It slides back to a belt, and the robot waits for it.</td><td>It can land on the table, where the robot can pick it up and try again.</td></tr>
+        <tr><th scope="row">A bad grip</th><td>The robot fixes it in the air or with its other hand.</td><td>The robot can set the part down and take a better hold.</td></tr>
+        <tr><th scope="row">Longer tasks</th><td>The parts come one at a time from the belts.</td><td>The robot can lay parts out, sort them and put them together.</td></tr>
+        <tr><th scope="row">Extra functions</th><td>They take up a place on the turntable.</td><td>Inserts add them beside it: a parts kit, a tool holder, a screw bench, a tag reader and a motor that can act as a valve or a door handle.</td></tr>
+      </tbody>
+    </table></div>
     <img class="shot whole" src="img/table.webp" width="1600" height="900" loading="lazy" alt="MÖBIUS inside a wooden table on four lifting legs with wheels. Two arms work through an opening in the clear top. Five green inserts hold parts, a tool, a screw block, a tag reader and a motor with a lever.">
   </section>
 
@@ -210,9 +219,9 @@ look_at = { x = -70, y = 0, z = 0 }</code></pre>
       <div class="wanted" id="wanted"></div></div>
     </div>
     <div class="shelf" data-shelf="inserts" hidden>
-      <p class="muted">An insert drops into a cut-out in the optional tabletop. No task needs one, because every task also works without the tabletop. The tabletop is
-        still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
-      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/table.webp" data-src="films/table.mp4" aria-label="An animation of the optional table. It rolls in on its wheels, its legs lift it, and five inserts drop into the cut-outs in its top."></video><figcaption><b>The optional tabletop.</b> It rolls in, goes up, and takes five inserts. The table is a sketch.</figcaption></figure>
+      <p class="muted">Each insert adds a function to the optional tabletop, such as a parts kit, a screw bench or a reader that the robot can ask. It drops into a
+        cut-out. Every task also works without the tabletop. The tabletop is still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/table.webp" data-src="films/table.mp4" aria-label="An animation of the optional table. It rolls in on its wheels, its legs lift it, and five inserts drop into the cut-outs in its top."></video><figcaption><b>The optional tabletop.</b> It puts a work surface around MÖBIUS, and each insert adds a function. The table is a sketch on a standing-desk base.</figcaption></figure>
       <div class="cards" id="insert-cards"></div>
     </div>
     <div class="shelf" data-shelf="objects" hidden>
