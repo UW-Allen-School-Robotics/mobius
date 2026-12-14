@@ -16,7 +16,7 @@ We are designing the first unit and have not built it yet.
 
 | Part | State |
 |---|---|
-| Catalog | Fourteen plates, nine inserts and eight objects are in CAD. You can download and print them. |
+| Catalog | Fifteen plates, nine inserts and eight objects are in CAD. You can download and print them. |
 | Simulation | Two tasks run in MuJoCo with one arm. |
 | Experiment file and scoring | They work, and nobody has recorded a run yet. |
 | API | It is a draft. The controller's software doesn't exist yet. |

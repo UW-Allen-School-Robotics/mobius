@@ -882,6 +882,45 @@ const CATALOG = {
  ],
  "plates": [
   {
+   "name": "Reader quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "The robot holds a part against the upright reader and learns what the experiment lets it know. A round peg can then go through the plain hole beside it.",
+   "tasks": [
+    "drop-through"
+   ],
+   "objects": [
+    "round-peg"
+   ],
+   "hardware": [
+    "One M5Stack Unit NFC with its Grove cable",
+    "Two M3 × 8 screws and four M3 × 8 flat-head screws"
+   ],
+   "print": "PETG, post up, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "cap.step",
+    "cap_print.stl",
+    "lid.step",
+    "lid_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "reader-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "cap.step",
+    "cap_print.stl",
+    "lid.step",
+    "lid_print.stl"
+   ]
+  },
+  {
    "name": "Shapes quadrant",
    "kind": "quadrant",
    "standard": 1,

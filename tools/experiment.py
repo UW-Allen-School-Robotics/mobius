@@ -128,8 +128,10 @@ def pin_test(t, where, bad):
             bad.append(f"{where}: {part} needs at least one fact")
         if part.rpartition("-")[0] not in t["objects"]:
             bad.append(f"{where}: {part} should be an object's name and a number, such as round-peg-07")
-    if "ask" in t["may_use"] and "reader-insert" not in [x.get("id") for x in t.get("inserts", [])]:
-        bad.append(f"{where}: the robot needs the reader-insert to ask about a part")
+    if "ask" in t["may_use"] and not {"reader-insert", "reader-quadrant"} & {*(x.get("id") for x in t.get("inserts", [])), *(q["plate"] for q in quadrants)}:
+        bad.append(f"{where}: the robot needs the reader-quadrant or the reader-insert to ask about a part")
+    if "reader-insert" in [x.get("id") for x in t.get("inserts", [])] and "reader-quadrant" in [q["plate"] for q in quadrants]:
+        bad.append(f"{where}: MÖBIUS has one socket for the robot's reader, so take the reader-quadrant or the reader-insert")
     for kind in ("inserts", "tools"):
         bad += [f"{where}: no {kind[:-1]} is called {x.get('id')!r}" for x in t.get(kind, []) if not (ROOT / "catalog" / kind / str(x.get("id")) / "entry.toml").exists()]
     if bad:
