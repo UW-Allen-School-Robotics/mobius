@@ -2555,19 +2555,19 @@ const CATALOG = {
      "qty": 2,
      "name": "goBILDA U-channel, 384 mm",
      "detail": "1120 Series, 15 hole",
-     "link": "https://www.gobilda.com/1120-series-u-channel-15-hole-384mm-length/"
+     "link": "https://www.servocity.com/1120-series-u-channel-15-hole-384mm-length/"
     },
     {
      "qty": 4,
      "name": "goBILDA U-channel, 288 mm",
      "detail": "1120 Series, 11 hole",
-     "link": "https://www.gobilda.com/1120-series-u-channel-11-hole-288mm-length/"
+     "link": "https://www.servocity.com/1120-series-u-channel-11-hole-288mm-length/"
     },
     {
      "qty": 8,
      "name": "goBILDA quad block",
      "detail": "1201 Series, 43-2",
-     "link": "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/"
+     "link": "https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/"
     }
    ]
   },
@@ -2595,13 +2595,13 @@ const CATALOG = {
      "qty": 4,
      "name": "goBILDA U-channel, 264 mm",
      "detail": "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.",
-     "link": "https://www.robotshop.com/products/servocity-1120-series-u-channel-10-hole-264mm-length"
+     "link": "https://www.servocity.com/1120-series-u-channel-10-hole-264mm-length/"
     },
     {
      "qty": 8,
      "name": "goBILDA quad block",
      "detail": "1201 Series, 43-2, for the uprights",
-     "link": "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/"
+     "link": "https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/"
     },
     {
      "qty": 8,
@@ -2633,13 +2633,13 @@ const CATALOG = {
      "qty": 1,
      "name": "goBILDA 5-turn servo",
      "detail": "2000-0025-0502. It turns the deck.",
-     "link": "https://www.gobilda.com/2000-series-5-turn-dual-mode-servo-25-2-torque/"
+     "link": "https://www.servocity.com/2000-series-5-turn-dual-mode-servo-25-2-torque/"
     },
     {
      "qty": 1,
      "name": "goBILDA compact ServoBlock",
      "detail": "It holds the servo.",
-     "link": "https://www.gobilda.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/"
+     "link": "https://www.servocity.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/"
     },
     {
      "qty": 4,
@@ -2691,7 +2691,7 @@ const CATALOG = {
      "qty": 2,
      "name": "M5Stack Unit NFC",
      "detail": "It reads each object's tag.",
-     "link": "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916"
+     "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558"
     },
     {
      "qty": 50,

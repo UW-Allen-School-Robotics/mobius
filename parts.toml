@@ -11,9 +11,9 @@ parts = [
 [[group]]
 name = "Frame"
 parts = [
-  { qty = 2, name = "goBILDA U-channel, 384 mm", detail = "1120 Series, 15 hole", link = "https://www.gobilda.com/1120-series-u-channel-15-hole-384mm-length/" },
-  { qty = 4, name = "goBILDA U-channel, 288 mm", detail = "1120 Series, 11 hole", link = "https://www.gobilda.com/1120-series-u-channel-11-hole-288mm-length/" },
-  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2", link = "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/" },
+  { qty = 2, name = "goBILDA U-channel, 384 mm", detail = "1120 Series, 15 hole", link = "https://www.servocity.com/1120-series-u-channel-15-hole-384mm-length/" },
+  { qty = 4, name = "goBILDA U-channel, 288 mm", detail = "1120 Series, 11 hole", link = "https://www.servocity.com/1120-series-u-channel-11-hole-288mm-length/" },
+  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2", link = "https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/" },
 ]
 
 [[group]]
@@ -22,8 +22,8 @@ parts = [
   { qty = 1, name = "Plywood sheet", detail = "18 mm, 4 × 8 ft. It makes the notched shelf, the wall between the legs and the optional tabletop." },
   { qty = 4, name = "Steel loop leg", detail = "28 in high and 24 in wide, such as VEVOR's", link = "https://vevor.com/metal-table-leg-c_10545/vevor-28-inch-adjustable-furniture-legs-square-reinforced-steel-office-table-legs-set-of-2-for-diy-max-load-1000-lbs-heavy-duty-desk-legs-quick-instalation-rich-accessories-legs-black-p_010863491290" },
   { qty = 4, name = "Step-down caster", detail = "A foot on each lever lifts the table to roll.", link = "https://rockler.com/rockler-workbench-caster-kit-4-pack" },
-  { qty = 4, name = "goBILDA U-channel, 264 mm", detail = "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.", link = "https://www.robotshop.com/products/servocity-1120-series-u-channel-10-hole-264mm-length" },
-  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2, for the uprights", link = "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/" },
+  { qty = 4, name = "goBILDA U-channel, 264 mm", detail = "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.", link = "https://www.servocity.com/1120-series-u-channel-10-hole-264mm-length/" },
+  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2, for the uprights", link = "https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/" },
   { qty = 8, name = "Upright end plate", detail = "6 mm aluminium, laser cut" },
   { qty = 16, name = "M10 nutsert", detail = "For a 14 mm hole" },
   { qty = 6, name = "M8 × 140 bolt", detail = "They clamp the wall between the legs." },
@@ -33,8 +33,8 @@ parts = [
 name = "Turntable"
 parts = [
   { qty = 1, name = "goBILDA gear-driven turret", detail = "2.75:1, 105 mm bore", link = "https://www.servocity.com/gear-driven-turret-2-75-1-ratio-105mm-id/" },
-  { qty = 1, name = "goBILDA 5-turn servo", detail = "2000-0025-0502. It turns the deck.", link = "https://www.gobilda.com/2000-series-5-turn-dual-mode-servo-25-2-torque/" },
-  { qty = 1, name = "goBILDA compact ServoBlock", detail = "It holds the servo.", link = "https://www.gobilda.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/" },
+  { qty = 1, name = "goBILDA 5-turn servo", detail = "2000-0025-0502. It turns the deck.", link = "https://www.servocity.com/2000-series-5-turn-dual-mode-servo-25-2-torque/" },
+  { qty = 1, name = "goBILDA compact ServoBlock", detail = "It holds the servo.", link = "https://www.servocity.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/" },
   { qty = 4, name = "goRAIL post, 216 mm", detail = "1109-0024-0216", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
   { qty = 1, name = "FEETECH FS90 servo", detail = "It unlocks the deck.", link = "https://www.pololu.com/product/2818" },
   { qty = 4, name = "M5 × 10 thumbscrew", detail = "One for each quadrant" },
@@ -47,7 +47,7 @@ parts = [
   { qty = 1, name = "goRAIL camera post, 912 mm", detail = "It stands still while the deck turns.", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
   { qty = 1, name = "Camera extension kit", detail = "Arducam, for a long cable to the camera", link = "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/" },
   { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
-  { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916" },
+  { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
   { qty = 10, name = "Glass capsule NFC tag, 2 × 12 mm", detail = "NTAG216. The tapped block takes one, and the short screw takes two." },
   { qty = 1, name = "Lever switch", detail = "Pololu 1402. It shows that the deck is locked.", link = "https://www.pololu.com/product/1402" },
