@@ -3,6 +3,7 @@ by = "The MÖBIUS Authors"
 summary = "This maze takes 9 moves, with 4 turns and 1 lift. It has 5 dead ends. Run tools/maze_part.py --level forks --seed 3 to make it again."
 print = "PETG, standing up with the handle on top"
 license = "CC-BY-4.0"
+tags = { flat = 2, capsule = 0 }            # NFC tags inside it. docs/api.md says how MÖBIUS reads them.
 show_side = 225                     # the picture shows this side, in degrees round from +X
 
 [status]

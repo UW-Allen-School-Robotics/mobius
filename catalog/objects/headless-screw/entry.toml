@@ -3,6 +3,7 @@ by = "The MÖBIUS Authors"
 summary = "This is a 24 mm shaft with a short 30 mm thread in the middle. It works either way up."
 print = "PETG, standing up, with a brim"
 license = "CC-BY-4.0"
+tags = { flat = 2, capsule = 0 }            # NFC tags inside it. docs/api.md says how MÖBIUS reads them.
 
 [status]
 level = "cad"

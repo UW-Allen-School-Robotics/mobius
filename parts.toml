@@ -36,7 +36,8 @@ parts = [
   { qty = 1, name = "Camera extension kit", detail = "Arducam, for a long cable to the camera", link = "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/" },
   { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://shop.m5stack.com/products/nfc-universal-unit-st25r3916" },
-  { qty = 50, name = "NFC tag, 12 × 19 mm", detail = "NTAG213, two for each object", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
+  { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
+  { qty = 10, name = "Glass capsule NFC tag, 2 × 12 mm", detail = "NTAG216. The tapped block takes one, and the short screw takes two." },
   { qty = 1, name = "Lever switch", detail = "Pololu 1402. It shows that the deck is locked.", link = "https://www.pololu.com/product/1402" },
 ]
 

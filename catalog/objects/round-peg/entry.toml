@@ -3,6 +3,7 @@ by = "The MÖBIUS Authors"
 summary = "It is 32.4 mm across, like FMB's small round peg."
 print = "PETG, standing up"
 license = "CC-BY-4.0"
+tags = { flat = 2, capsule = 0 }            # NFC tags inside it. docs/api.md says how MÖBIUS reads them.
 
 [status]
 level = "cad"
