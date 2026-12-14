@@ -1022,10 +1022,12 @@ wheels = [
 name = "mobius-assets"
 version = "0.1.0"
 source = { editable = "." }
+dependencies = [
+    { name = "asset-manager" },
+]
 
 [package.optional-dependencies]
 sim = [
-    { name = "asset-manager" },
     { name = "gymnasium" },
     { name = "mujoco" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1038,7 +1040,6 @@ cad = [
     { name = "shapely" },
 ]
 dev = [
-    { name = "asset-manager" },
     { name = "gymnasium" },
     { name = "mujoco" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1049,7 +1050,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "asset-manager", marker = "extra == 'sim'", git = "https://github.com/personalrobotics/asset_manager?rev=v0.2.0" },
+    { name = "asset-manager", git = "https://github.com/personalrobotics/asset_manager?rev=v0.2.0" },
     { name = "gymnasium", marker = "extra == 'sim'", specifier = ">=1.0" },
     { name = "mujoco", marker = "extra == 'sim'", specifier = ">=4.0.1" },
     { name = "numpy", marker = "extra == 'sim'", specifier = ">=1.26" },
@@ -1062,7 +1063,6 @@ cad = [
     { name = "shapely", specifier = ">=2.1" },
 ]
 dev = [
-    { name = "asset-manager", git = "https://github.com/personalrobotics/asset_manager?rev=v0.2.0" },
     { name = "gymnasium", specifier = ">=1.0" },
     { name = "mujoco", specifier = ">=4.0.1" },
     { name = "numpy", specifier = ">=1.26" },

@@ -1,21 +1,23 @@
 [project]
 name = "mobius_assets"
 version = "0.1.0"
-description = "MuJoCo models of the MÖBIUS benchmark's objects and task plates"
+description = "MuJoCo models of the MÖBIUS benchmark's objects and task plates, and its tasks in simulation"
 readme = "docs/sim-assets.md"
 requires-python = ">=3.11"
-license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-NC-SA-4.0"
-license-files = ["LICENSE-CODE", "LICENSE-DESIGN", "AUTHORS"]
+# MIT is the YAM's, from MuJoCo Menagerie
+license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-NC-SA-4.0 AND MIT"
+license-files = ["LICENSE-CODE", "LICENSE-DESIGN", "AUTHORS", "src/mobius_sim/menagerie/*/LICENSE"]
 authors = [{ name = "The MÖBIUS Authors" }]
-dependencies = []
+# asset_manager isn't on PyPI. The address is here, not under [tool.uv.sources], so that pip finds it too.
+dependencies = ["asset_manager @ git+https://github.com/personalrobotics/asset_manager@v0.2.0"]
 
 [project.optional-dependencies]
-# mobius_sim, the episode environments. asset_manager comes from GitHub, as the Personal Robotics Lab ships it.
-sim = ["mujoco>=4.0.1", "numpy>=1.26", "gymnasium>=1.0", "asset_manager"]
+# mobius_sim, the episode environments
+sim = ["mujoco>=4.0.1", "numpy>=1.26", "gymnasium>=1.0"]
 
 [dependency-groups]
 # Tests and the fit check. MuJoCo 4.0.1 is the Personal Robotics Lab stack's minimum.
-dev = ["mujoco>=4.0.1", "numpy>=1.26", "pyyaml>=6.0", "pytest>=8", "asset_manager", "gymnasium>=1.0"]
+dev = ["mujoco>=4.0.1", "numpy>=1.26", "pyyaml>=6.0", "pytest>=8", "gymnasium>=1.0"]
 # tools/build_sim.py reads the STEP files.
 cad = ["cadquery>=2.5", "shapely>=2.1"]
 
@@ -23,12 +25,12 @@ cad = ["cadquery>=2.5", "shapely>=2.1"]
 [tool.uv]
 default-groups = []
 
-[tool.uv.sources]
-asset_manager = { git = "https://github.com/personalrobotics/asset_manager", rev = "v0.2.0" }
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mobius_assets", "src/mobius_sim"]

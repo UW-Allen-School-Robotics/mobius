@@ -2,13 +2,12 @@
 
 MÖBIUS isn't tied to one arm. Describe yours with a Robot, and the environment attaches it.
 """
-import os
+import math
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import mujoco
-import numpy as np
 
 
 @dataclass
@@ -22,8 +21,8 @@ class Robot:
     tool: str                                       # a site between the fingertips: X closes, Z points out
     home: list[float]                               # the joints' angles at the start of a trial
     base: tuple[float, float, float]                # where it stands, in the MÖBIUS frame
-    gains: list[tuple[float, float, float]]         # kp, kv and the torque limit of each joint
-    grip: tuple[float, float, float]                # the same for the gripper
+    gains: list[tuple[float, float, float]] | None = None  # kp, kv and the torque limit of each joint. None keeps the model's own actuators.
+    grip: tuple[float, float, float] | None = None  # the same for the gripper
     fingers: list[str] = field(default_factory=list)  # every gripper joint, if the actuated one moves others
     wrist_camera: str | None = None
     edit: Callable | None = None                    # changes the MjSpec before it is attached
@@ -34,10 +33,12 @@ class Robot:
         s.meshdir = str(self.xml.parent / s.meshdir)
         if self.edit:
             self.edit(s)
-        for b in s.bodies:
-            b.gravcomp = 1.0
         for q in s.sites:
             q.group = 4                             # out of the cameras' sight
+        if self.gains is None:                      # the model must drive the joints in this order, and the gripper last
+            return s
+        for b in s.bodies:
+            b.gravcomp = 1.0
         for name, (kp, kv, limit) in [*zip(self.joints, self.gains), (self.gripper, self.grip)]:
             a = s.add_actuator(name=name, target=name, trntype=mujoco.mjtTrn.mjTRN_JOINT, biastype=mujoco.mjtBias.mjBIAS_AFFINE)
             a.gainprm[0], a.biasprm[1], a.biasprm[2] = kp, -kp, -kv
@@ -45,48 +46,22 @@ class Robot:
         return s
 
 
-PAD = 0.032                                         # the length of finger that touches a part
+MENAGERIE = Path(__file__).parent / "menagerie"
 
 
 def _yam(s):
-    """MuJoCo collides a finger's mesh as its convex hull, which fills the space between the fingers. A box at each tip replaces it."""
-    m = s.compile()
-    d = mujoco.MjData(m)
-    mujoco.mj_kinematics(m, d)
-    out = d.xmat[m.body("gripper").id].reshape(3, 3)[:, 2]
-    for side in ("left", "right"):
-        b = m.body(f"pad_{side}").id
-        g = next(i for i in range(m.ngeom) if m.geom_bodyid[i] == b)
-        k = m.geom_dataid[g]
-        v = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
-        v = (v @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g] - d.xpos[b]) @ d.xmat[b].reshape(3, 3)
-        z = d.xmat[b].reshape(3, 3).T @ out
-        i = int(np.argmax(np.abs(z)))
-        along = v[:, i] * np.sign(z[i])
-        tip = v[along > along.max() - PAD]
-        body = s.body(f"pad_{side}")
-        for q in body.geoms:
-            q.contype = q.conaffinity = 0
-        body.add_geom(name=f"pad_{side}", type=mujoco.mjtGeom.mjGEOM_BOX, pos=(tip.min(0) + tip.max(0)) / 2, size=np.maximum(np.ptp(tip, 0) / 2, 0.002),
-                      rgba=[0, 0, 0, 0], mass=0, friction=[1.0, 0.02, 0.001], condim=4, solref=[0.004, 1], group=3)
-    for n in ("carriage_left", "carriage_right"):
-        for q in s.geoms:
-            if q.meshname == n:
-                q.contype = q.conaffinity = 0
-    s.add_exclude(bodyname1="base", bodyname2="link1")
-    for j in s.joints:
-        slide = j.name in ("joint7", "joint8")
-        j.armature, j.damping[0] = (0.01, 2.0) if slide else (0.02, 0.5)
+    for k in list(s.keys):                          # the home pose doesn't count the peg, so it doesn't fit the whole scene
+        s.delete(k)
+    s.body("link_6").add_site(name="fingertips", pos=[0, 0, 0.1444])              # the pads' far end. The model's own grasp_site closes along Y.
+    c = s.camera("wrist_cam")                       # the D405's 58 degrees from top to bottom, for a picture of any width
+    c.fovy = math.degrees(2 * math.atan(c.sensor_size[1] / 2 / c.focal_length[1]))
+    c.sensor_size, c.focal_length, c.resolution = [0, 0], [0, 0], [1, 1]
 
 
-def yam_bench(xml=None, base=(-0.554, 0.150, 0.250)):
-    """Our YAM, with its own printed fingers and wrist camera. Pass the path of its MuJoCo file, or set MOBIUS_YAM_XML. The file isn't public yet.
+def yam(base=(-0.490, 0.150, 0.250)):
+    """The I2RT YAM with its linear_4310 gripper and a D405 wrist camera, from MuJoCo Menagerie. The model comes with this package.
 
-    The gains come from our earlier simulations. Nobody has matched them to the arm. The base stands where the design
-    puts the left arm, on a 250 mm riser, as in experiments/two-yam-arms/experiment.toml."""
-    xml = xml or os.environ.get("MOBIUS_YAM_XML")
-    if not xml:
-        raise FileNotFoundError("Set MOBIUS_YAM_XML to the path of a MuJoCo file of the YAM. Ours isn't public yet. To use another arm, describe it with mobius_sim.Robot.")
-    return Robot(name="yam", xml=Path(xml).expanduser().resolve(), root="base", joints=[f"joint{i}" for i in range(1, 7)], gripper="joint7", open_close=(0.0475, 0.0), tool="grasp_site",
-                 home=[0.0] * 6, base=base, gains=[(180, 12, 27), (260, 16, 27), (200, 12, 27), (60, 3, 7), (40, 2, 7), (30, 1.5, 7)], grip=(2000, 40, 30), fingers=["joint7", "joint8"], wrist_camera="limelight", edit=_yam,
-                 extra=dict(tip_past_tool=0.030, pad=PAD))
+    The gains are the model's own, which its authors matched to I2RT's software. The base stands where the design puts the left arm, as in
+    experiments/two-yam-arms/experiment.toml."""
+    return Robot(name="yam", xml=MENAGERIE / "i2rt_yam" / "yam_linear_4310.xml", root="arm", joints=[f"joint{i}" for i in range(1, 7)], gripper="left_finger", open_close=(0.0475, 0.0),
+                 tool="fingertips", home=[0.0] * 6, base=base, fingers=["left_finger", "right_finger"], wrist_camera="wrist_cam", edit=_yam, extra=dict(tip_past_tool=0.0))

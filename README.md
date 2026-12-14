@@ -87,6 +87,7 @@ on their own.
 | What | Licence |
 |---|---|
 | Code | Apache 2.0, in [LICENSE-CODE](LICENSE-CODE) |
+| The YAM arm's model | MIT, © I2RT Robotics, from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). Its [licence](src/mobius_sim/menagerie/i2rt_yam/LICENSE) is beside it. |
 | CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN). An entry that builds on someone else's design can carry its own licence, and its card shows it. The SwapBot dock is CC BY-NC-SA 4.0, like SwapBot itself. |
 
 [AUTHORS](AUTHORS) lists the MÖBIUS Authors, and [CITATION.cff](CITATION.cff) says how to cite the project. We develop MÖBIUS at the University of

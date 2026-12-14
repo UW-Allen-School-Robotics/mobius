@@ -1,6 +1,5 @@
 """Record scripted demonstrations of an insertion task, as a LeRobot dataset on this computer. It uploads nothing.
 
-    export MOBIUS_YAM_XML=<a MuJoCo file of the YAM>
     uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py <new folder> --each 50
     uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py <new folder> --recoveries --count rectangle-peg=70
     uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py <folder> --check
@@ -22,7 +21,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from mobius_sim import InsertionEnv, yam_bench
+from mobius_sim import InsertionEnv, yam
 from mobius_sim.env import FPS
 from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery
 
@@ -31,7 +30,7 @@ CAMERAS = ("wrist", "overhead")
 
 
 def environment(plate, **k):
-    return InsertionEnv(yam_bench(), plate=plate, may_use=("task", "camera"), **k)
+    return InsertionEnv(yam(), plate=plate, may_use=("task", "camera"), **k)
 
 
 def dataset_name(task, recoveries):
@@ -100,7 +99,7 @@ def check(a):
     """Loads the dataset as a trainer would, and replays the recorded actions in a fresh environment."""
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     about = json.loads((a.folder / "mobius.json").read_text())
-    data = LeRobotDataset(dataset_name(InsertionEnv(yam_bench(), plate=about["plate"], cameras=False).task, about.get("recoveries")), root=a.folder)
+    data = LeRobotDataset(dataset_name(InsertionEnv(yam(), plate=about["plate"], cameras=False).task, about.get("recoveries")), root=a.folder)
     table = data.hf_dataset.with_format("numpy")
     episode, action, state = (np.asarray(table[k][:]) for k in ("episode_index", "action", "observation.state"))
     assert data.num_episodes == len(about["episodes"]) and len(data) == sum(e["frames"] for e in about["episodes"])

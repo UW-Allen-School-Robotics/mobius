@@ -1,6 +1,5 @@
 """Score a trained LeRobot policy in simulation, through the API's trial loop.
 
-    export MOBIUS_YAM_XML=<a MuJoCo file of the YAM>
     python tools/eval_policy.py <checkpoint>/pretrained_model <run folder> --trials 100
 
 The run folder needs an experiment.toml, and an experiment.lock from tools/experiment.py. This writes log.jsonl beside them, and tools/score.py reads it.
@@ -15,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from mobius_sim import SimCell, yam_bench
+from mobius_sim import SimCell, yam
 
 
 class LeRobotPolicy:
@@ -59,7 +58,7 @@ def main():
     if experiment["runs_on"] != "sim":
         raise SystemExit('This experiment doesn\'t say runs_on = "sim".')
     policy = LeRobotPolicy(a.checkpoint, a.device)
-    cell = SimCell(yam_bench(), trials=a.trials or test["trials"], seed=experiment["seed"], log=log, plate=test["quadrants"][0], time_limit_s=test["time_limit_s"], may_use=tuple(test["may_use"]))
+    cell = SimCell(yam(), trials=a.trials or test["trials"], seed=experiment["seed"], log=log, plate=test["quadrants"][0], time_limit_s=test["time_limit_s"], may_use=tuple(test["may_use"]))
     began = time.time()
     while trial := cell.next_trial():
         policy.reset(trial.instruction)

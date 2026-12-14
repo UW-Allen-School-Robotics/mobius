@@ -1,6 +1,6 @@
 """The robot's loop from docs/api.md, run on the simulation. The same policy loop works on both.
 
-    cell = SimCell(yam_bench(), trials=20, seed=7)
+    cell = SimCell(yam(), trials=20, seed=7)
     while trial := cell.next_trial():
         policy.reset(trial.task, trial.object)
         while trial.running:
