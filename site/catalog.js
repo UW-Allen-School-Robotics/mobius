@@ -1102,7 +1102,26 @@ const CATALOG = {
     "cap_print.stl",
     "lid.step",
     "lid_print.stl"
-   ]
+   ],
+   "clip": [
+    {
+     "at": 0,
+     "say": "Hold the part against the reader."
+    },
+    {
+     "at": 1.5,
+     "say": "Turn it until a tag faces the reader."
+    },
+    {
+     "at": 2.4,
+     "say": "The robot learns what the experiment lets it know."
+    },
+    {
+     "at": 3.9,
+     "say": "Then the part goes through the plain hole."
+    }
+   ],
+   "clip_version": "c37e7e09"
   },
   {
    "name": "Shapes quadrant",
