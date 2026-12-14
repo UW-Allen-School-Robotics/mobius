@@ -5,7 +5,7 @@ name = "Belts"
 parts = [
   { qty = 4, name = "Desktop belt conveyor", detail = "4 in wide belt with variable speed", link = "https://www.amazon.com/Moonshan-Step-Less-Adjustment-Packaging-Production/dp/B0D945H8TG" },
   { qty = 4, name = "Motor controller", detail = "ServoCity 1x5A, 6 to 24 V", link = "https://www.servocity.com/1x5a-motor-controller-6-24v-input-9a-burst/" },
-  { qty = 4, name = "Roller encoder", detail = "Same Sky AMT102-V" },
+  { qty = 4, name = "Roller sensor", detail = "M5Stack Unit OP180. It reads a printed slotted disc on each belt's roller.", link = "https://docs.m5stack.com/en/unit/Unit_OP180" },
 ]
 
 [[group]]
@@ -50,21 +50,22 @@ parts = [
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
   { qty = 10, name = "Glass capsule NFC tag, 2 × 12 mm", detail = "NTAG216. The tapped block takes one, and the short screw takes two." },
-  { qty = 1, name = "Lever switch", detail = "Pololu 1402. It shows that the deck is locked.", link = "https://www.pololu.com/product/1402" },
+  { qty = 1, name = "Limit switch", detail = "M5Stack Unit Limit. It shows that the deck is locked.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U145/16679758" },
 ]
 
 [[group]]
 name = "Control"
 parts = [
-  { qty = 1, name = "Pimoroni Servo 2040", detail = "It runs the belts, the turntable and the sensors.", link = "https://www.adafruit.com/product/5437" },
-  { qty = 1, name = "I2C hub", detail = "Adafruit 5626, one port for each tag reader", link = "https://www.adafruit.com/product/5626" },
-  { qty = 1, name = "16-input board", detail = "Adafruit 5346. It reads the chute's light beams.", link = "https://www.adafruit.com/product/5346" },
-  { qty = 1, name = "5 V regulator", detail = "Pololu 2851. It powers the two servos.", link = "https://www.pololu.com/product/2851" },
-  { qty = 1, name = "Status light", detail = "Adafruit 1586. It shows ready, moving and fault.", link = "https://www.adafruit.com/product/1586" },
+  { qty = 1, name = "M5Stack StamPLC", detail = "The controller. It runs the belts, the turntable and the sensors.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381" },
+  { qty = 1, name = "M5Stack Unit 8Servos2-I2C", detail = "It drives the belts' controllers and the two servos.", link = "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C" },
+  { qty = 1, name = "M5Stack Unit PaHub v2.1", detail = "One port for each tag reader", link = "https://docs.m5stack.com/en/unit/Unit_PaHub_v2.1" },
+  { qty = 1, name = "M5Stack Unit PbHub v1.1", detail = "It connects the roller sensors, the limit switch and the status light.", link = "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" },
+  { qty = 12, name = "Grove cable", detail = "M5Stack. Two of 0.2 m, three of 0.5 m, three of 1 m and four of 2 m.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064" },
+  { qty = 1, name = "Status light", detail = "M5Stack Unit NeoHEX. It shows ready, moving and fault.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" },
   { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
   { qty = 1, name = "7-inch touch screen", detail = "Raspberry Pi Touch Display 2", link = "https://www.raspberrypi.com/products/touch-display-2/" },
   { qty = 1, name = "Emergency stop button", detail = "Schneider XB5AS8445, with a 24 V relay", link = "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501" },
-  { qty = 6, name = "Terminal strip", detail = "Phoenix Contact PTFIX 18X2,5", link = "https://www.phoenixcontact.com/us/products/3273308/pdf" },
+  { qty = 5, name = "Terminal strip", detail = "Phoenix Contact PTFIX 18X2,5", link = "https://www.phoenixcontact.com/us/products/3273308/pdf" },
   { qty = 1, name = "Raspberry Pi power supply", detail = "27 W, USB-C", link = "https://www.raspberrypi.com/products/27w-power-supply/" },
   { qty = 1, name = "24 V power supply", detail = "Sealed desktop supply of about 150 W" },
 ]
