@@ -11,12 +11,13 @@ quadrant is in front at a time.
 
 ## The calls
 
-The robot's computer talks to MÖBIUS over the network. Three calls turn the table, and one ends the trial:
+The robot's computer talks to MÖBIUS over the network. Four calls turn the table, and one ends the trial:
 
 | Call | What it does |
 |---|---|
 | `table.state()` | Says which quadrant is in front, whether the deck is locked and what each quadrant is called |
 | `table.turn_to("tools")` | Asks for a quadrant by name. The answer is yes, or no with a reason. |
+| `table.turn_by(1)` | Asks for quarter turns: 1 is anticlockwise from above, -1 is clockwise and 2 is halfway round. Use it for a plate that covers the whole deck. |
 | `table.wait_until_locked()` | Returns when the wedge has locked the deck, so the holes are still |
 | `trial.done()` | Says that the robot believes the task is done. MÖBIUS still decides the outcome. |
 
@@ -31,7 +32,7 @@ table.wait_until_locked()
 pick("driver")
 ```
 
-**A robot that can't call functions can still ask.** The same four calls can sit behind a button that the robot presses, or a spoken word list.
+**A robot that can't call functions can still ask.** The same five calls can sit behind a button that the robot presses, or a spoken word list.
 That keeps the test open to every kind of robot.
 
 ## When MÖBIUS says no
@@ -39,7 +40,7 @@ That keeps the test open to every kind of robot.
 | Reason | What the robot should do |
 |---|---|
 | `hands_not_clear` | Move its hands away from the deck, then ask again. |
-| `part_in_hole` | Push the part through or take it out. A part halfway in would hit the chute. |
+| `part_in_hole` | Push the part through or take it out. A part halfway in would hit the chute. A part that stands inside the plate and reaches nothing below it doesn't count. |
 | `deck_is_moving` | Wait until the deck locks. |
 | `other_robot_busy` | Wait for the robot on the other side. Both sides share one deck. |
 | `not_in_this_test` | Go on without turning. This test turns the deck by itself. |
