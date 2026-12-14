@@ -44,6 +44,9 @@ main > * { min-width: 0; }
 .fine { font-size: 13px; color: var(--muted); max-width: 64ch; }
 .claims sup { color: var(--accent); }
 .herorender { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin-top: 2px; } .points a { display: grid; gap: 1px; padding: 9px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; align-content: start; }
+.points b { font-family: var(--display); font-size: 17px; letter-spacing: -0.01em; } .points span { font-size: 14.5px; color: var(--muted); line-height: 1.35; } .points a:hover b { color: #c8500a; }
+@media (max-width: 480px) { .points { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .herotop { grid-template-columns: minmax(0, 1fr); } .herorender { max-width: 520px; margin: 0 auto; } }
 .hero h1 { font-size: clamp(36px, 5.2vw, 66px); line-height: 0.96; letter-spacing: -0.035em; }
 .lede { font-size: 18px; max-width: 62ch; }
@@ -148,7 +151,8 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .card .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; } .card h3 { font-size: 18px; } .card p { font-size: 14px; }
 .card dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; font-size: 13px; align-content: start; } .card dt { color: var(--muted); } .card dd { margin: 0; }
 .card .get { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
-.wanted { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.wanted { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.want img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 4px; }
 .want { border: 1.5px dashed var(--accent); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; font-size: 14px; } .want b { font-family: var(--display); font-size: 15.5px; }
 .card dl { grid-template-columns: 62px minmax(0, 1fr); } .cards.small { grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); } .card.object { scroll-margin-top: 70px; } .card.object:target { border-color: var(--mark); box-shadow: 0 0 0 2px var(--mark); } .card.object img { aspect-ratio: 520 / 300; }
 .setup { margin: 0; display: grid; gap: 8px; justify-items: center; } .setup img { width: 100%; max-width: 380px; height: auto; } .setup figcaption { font-size: 14px; max-width: 46ch; }

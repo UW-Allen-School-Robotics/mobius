@@ -2,11 +2,15 @@
 
 ![Two robot arms work at MÖBIUS. One lifts a part off a belt, and the other lowers a part into the turntable.](site/img/hero.webp)
 
-Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is a
-benchmark that resets itself. Four conveyors return each part to your robot, so trials run unattended.
+Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is an
+open benchmark that resets the scene, scores the trial and brings the next task by itself, for hundreds of trials in a row.
 
-A motorized turntable presents four task fixtures, from peg insertion to screw threading. Swap a quadrant to reproduce a task
-from another benchmark or add your own.
+- **Runs overnight.** Four conveyors return every part to your robot.
+- **Scores every trial.** A light beam, an NFC tag and a camera check the result.
+- **Climbs a difficulty ladder.** The turntable brings a harder task in the middle of a run.
+- **Compares across labs.** Each test has a code, so two labs can run exactly the same one.
+- **Works with your robot.** Bring an arm, a mobile robot or a humanoid, and your own policy.
+- **Grows with your tasks.** The hardware is open. Print a plate, or design your own.
 
 MÖBIUS stands for Manipulation Open Benchmark for Infinite, Unattended Sorting.
 
