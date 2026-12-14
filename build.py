@@ -43,9 +43,13 @@ def main():
     for x in levers:
         check(f"levers.toml, {x['id']}", x.get("needs", {}))
     tasks = []
+    clips = json.loads((ROOT / "site" / "clips" / "captions.json").read_text())
     for p in sorted((ROOT / "catalog" / "tasks").glob("*/entry.toml")):
         t = load(p) | {"id": p.parent.name}
         where = f"tasks/{t['id']}"
+        if t["id"] in clips:                             # a clip is optional, and it needs its film, its still and its captions
+            t["clip"] = [dict(at=c["at"], say=c["say"].rstrip(".") + ".") for c in clips[t["id"]]["captions"]]
+            bad += [f"{where}: site/clips/{t['id']}{x} does not exist" for x in (".mp4", ".webp") if not (ROOT / "site" / "clips" / f"{t['id']}{x}").exists()]
         for key in ("name", "order", "summary", "skill", "arms", "levers", "status"):
             if key not in t:
                 bad.append(f"{where}: {key} is missing")
