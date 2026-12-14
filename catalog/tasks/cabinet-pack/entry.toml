@@ -1,0 +1,22 @@
+name = "Pack a cabinet"
+order = 18
+summary = "The robot puts every object into a small acrylic cabinet and shuts the door. MÖBIUS measures how full the cabinet is and counts the objects that fell down the chute."
+skill = "Packing"
+arms = 1
+levers = { path = "drop", release = "none" }
+steps = [
+  { do = "Open the door", seen_by = "camera" },
+  { do = "Put the objects inside", seen_by = "camera" },
+  { do = "Shut the door", seen_by = "camera" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/cabinet-kit-parts.webp"
+
+[match]
+benchmark = "RLBench"
+task = "Put groceries in a cupboard"
+kind = "skill"
+differs = "Their task is in simulation, and nothing measures how full the cupboard is."
+link = "https://github.com/stepjam/RLBench"

@@ -64,6 +64,7 @@ range is above 70%.
 | Step | What sees it |
 |---|---|
 | A part goes through a hole | The light beam and the tag reader |
+| The robot shows that it has the right object | [A scan](api.md#tasks-with-a-scan) on the robot's own reader |
 | The table turns and locks | The wedge's switch |
 | The finished piece goes through the checker | The light beam, and the tags of all its parts |
 | A part leaves the belt, or sits in the kit or the bench | The overhead camera |

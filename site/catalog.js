@@ -1210,9 +1210,85 @@ const CATALOG = {
    "picture": "img/task-gears.webp?v=bad842fd"
   },
   {
-   "name": "Put a part away in a cabinet",
+   "name": "Pack a cabinet",
    "order": 18,
-   "summary": "The robot opens a side-hinged door, lays the part on the shelf that the task names and shuts the door. Shutting it drops the part into the chute.",
+   "summary": "The robot puts every object into a small acrylic cabinet and shuts the door. MÖBIUS measures how full the cabinet is and counts the objects that fell down the chute.",
+   "skill": "Packing",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Open the door",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Put the objects inside",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Shut the door",
+     "seen_by": "camera"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/cabinet-kit-parts.webp"
+   },
+   "match": {
+    "benchmark": "RLBench",
+    "task": "Put groceries in a cupboard",
+    "kind": "skill",
+    "differs": "Their task is in simulation, and nothing measures how full the cupboard is.",
+    "link": "https://github.com/stepjam/RLBench"
+   },
+   "id": "cabinet-pack",
+   "picture": "img/task-cabinet-pack.webp?v=ece53ca3"
+  },
+  {
+   "name": "Find an object in a packed cabinet",
+   "order": 19,
+   "summary": "The cabinet is full, and the robot looks for the object that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
+   "skill": "Searching in clutter",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Open the door",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Take out the named object and scan it",
+     "seen_by": "the robot's reader"
+    },
+    {
+     "do": "Drop it into the chute",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/cabinet-kit.webp"
+   },
+   "match": {
+    "benchmark": "Mechanical Search",
+    "task": "Find a known object under clutter",
+    "kind": "skill",
+    "differs": "Their objects lie in a heap in a bin. Ours stand packed in a cabinet, and an NFC scan confirms the find.",
+    "link": "https://ai.stanford.edu/mech-search/multistep"
+   },
+   "id": "cabinet-find",
+   "picture": "img/task-cabinet-find.webp?v=c285fea3"
+  },
+  {
+   "name": "Unpack a cabinet",
+   "order": 20,
+   "summary": "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen.",
    "skill": "Steps in order",
    "arms": 1,
    "levers": {
@@ -1221,39 +1297,39 @@ const CATALOG = {
    },
    "steps": [
     {
-     "do": "Open the door by its handle",
+     "do": "Open the door",
      "seen_by": "camera"
     },
     {
-     "do": "Lay the part on the named shelf",
-     "seen_by": "camera"
+     "do": "Take out an object and scan it",
+     "seen_by": "the robot's reader"
     },
     {
-     "do": "Shut the door",
-     "seen_by": "camera"
+     "do": "Drop it into the chute",
+     "seen_by": "gate and tag"
     },
     {
-     "do": "The part falls from the right shelf",
+     "do": "Empty the cabinet",
      "seen_by": "gate and tag"
     }
    ],
    "status": {
     "level": "cad",
-    "proof": "site/img/cabinet-cad.webp"
+    "proof": "site/img/cabinet-kit.webp"
    },
    "match": {
     "benchmark": "RLBench",
     "task": "Take a cup out of a cabinet",
     "kind": "skill",
-    "differs": "Their task is in simulation, and their cabinet's doors slide.",
+    "differs": "Their task is in simulation, and the robot takes out one cup.",
     "link": "https://github.com/stepjam/RLBench"
    },
-   "id": "cabinet",
-   "picture": "img/task-cabinet.webp?v=6875061f"
+   "id": "cabinet-unpack",
+   "picture": "img/task-cabinet-unpack.webp?v=dd1805ba"
   },
   {
    "name": "Steer through a 3D maze",
-   "order": 19,
+   "order": 21,
    "summary": "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through.",
    "skill": "Moving along a path",
    "arms": 1,
