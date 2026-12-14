@@ -115,20 +115,20 @@ class ScriptedInsert:
         self.inserting = False
         self.i, self.t, self.start = 0, 0.0, (e.d.qpos[e.qadr].copy(), 0.0)
 
-    def insertions(self, held, q_near):
-        """The cheapest way to stand the peg over its hole and lower it, given the peg's place in the tool."""
+    def insertions(self, held, q_near, shift=(0, 0, 0), lean=np.eye(3)):
+        """The cheapest way to stand the peg over its hole and lower it, given the peg's place in the tool. shift and lean put it off target."""
         e, best = self.env, None
         for k in range(0, FOLDS[e.object], max(1, FOLDS[e.object] // 12)):
-            r = rot_z(2 * math.pi * k / FOLDS[e.object])
-            low = pose(e.target + [0, 0, GRIP + OVER_BLOCK - self.half], r) @ inverse(held)
+            r = lean @ rot_z(2 * math.pi * k / FOLDS[e.object])
+            low = pose(e.target + shift + [0, 0, GRIP + OVER_BLOCK - self.half], r) @ inverse(held)
             q, c = self.solve(low[:3, 3], low[:3, :3], q_near, tries=3)
             far = np.abs(q - q_near).sum()
             if c < GOOD and (best is None or far < best[0]) and self.clear(q):
                 best = far, q, low
         return best
 
-    def insert(self):
-        """Plan the insertion from where the peg is now."""
+    def way_down(self):
+        """The insertion from where the peg is now: (joints now, the peg in the tool, the tool's lowest place, its height there, the joints on the way down)."""
         e = self.env
         q_now = e.d.qpos[e.qadr].copy()
         held = inverse(self.tool(q_now)) @ pose(*self.part())
@@ -136,14 +136,20 @@ class ScriptedInsert:
         if goal is None:
             raise RuntimeError(f"The {e.robot.name} can't reach the hole with the peg held this way.")
         _, q, low = goal
-        up, path = 2 * self.half - GRIP - OVER_BLOCK, []
+        up, path = 2 * self.half - GRIP - OVER_BLOCK, [q]
         for h in np.linspace(0, up + 0.004, 9)[1:]:                                          # up the hole's axis in small steps, so the way down is straight
             q, _ = self.solve(low[:3, 3] + [0, 0, h], low[:3, :3], q)
             path.insert(0, q)
-        over, _ = self.solve(low[:3, 3] + [0, 0, up + 0.045], low[:3, :3], q)
+        return q_now, held, low, up, path
+
+    def insert(self):
+        """Plan the insertion from where the peg is now."""
+        e = self.env
+        q_now, held, low, up, path = self.way_down()
+        over, _ = self.solve(low[:3, 3] + [0, 0, up + 0.045], low[:3, :3], path[0])
         if not self.clear(q_now, over, path[0], held=held):
             raise RuntimeError(f"The {e.robot.name} can't carry the peg to its hole without touching something.")
-        self.plan += [(over, 1, 1.8), (path[0], 1, 0.8), (path[0], 1, 0.3), *[(x, 1, 0.2) for x in path[1:]], (goal[1], 1, 0.2), (goal[1], 1, 0.2), (goal[1], 0, 0.5), (over, 0, 1.0)]
+        self.plan += [(over, 1, 1.8), (path[0], 1, 0.8), (path[0], 1, 0.3), *[(x, 1, 0.2) for x in path[1:]], (path[-1], 1, 0.2), (path[-1], 0, 0.5), (over, 0, 1.0)]
         self.inserting = True
 
     def clear(self, *way, held=None):
@@ -195,3 +201,72 @@ class ScriptedInsert:
         if s >= 1 and self.i < len(self.plan) - 1:
             self.start, self.i, self.t = (q, grip), self.i + 1, 0.0
         return np.r_[a, g].astype(np.float32)
+
+
+TURNS = {"round-peg": 0, "hexagon-peg": 25, "rectangle-peg": 45}        # the largest wrong turn of each peg, in degrees
+BACK_OFF = 0.010                                    # the peg rises this far above the plate before it moves across to its hole
+
+
+class ScriptedRecovery(ScriptedInsert):
+    """Brings the peg to a wrong place first, and then corrects it.
+
+    `mistake` says what is wrong. `correcting` turns true when the correction starts, so a recording can leave the mistake itself out.
+    """
+
+    def reset(self, task=None, object=None, rng=None):
+        super().reset(task, object)
+        self.rng = rng or np.random.default_rng()
+        self.mistake, self.correcting, self.off_target = None, False, False
+
+    def draw(self):
+        """A wrong place for the peg, at random."""
+        rng = self.rng
+        touching = bool(rng.random() < 0.5)                                                  # pressed on the plate beside the hole, or held above it
+        far, way = rng.uniform(0.004, 0.012 if touching else 0.020), rng.uniform(-math.pi, math.pi)
+        turn, lean = rng.uniform(-1, 1) * TURNS[self.env.object], 0.0 if touching else rng.uniform(0, 4)
+        return dict(touching=touching, shift_mm=[round(1000 * far * math.cos(way), 2), round(1000 * far * math.sin(way), 2)], turn_deg=round(turn, 1),
+                    lean_deg=round(lean, 1), lean_toward_deg=round(rng.uniform(-180, 180), 1), height_mm=-2.0 if touching else round(rng.uniform(4, 25), 1))
+
+    def insert(self):
+        (self.correct if self.off_target else self.go_wrong)()
+
+    def go_wrong(self):
+        e = self.env
+        q_now = e.d.qpos[e.qadr].copy()
+        held = inverse(self.tool(q_now)) @ pose(*self.part())
+        up = 2 * self.half - GRIP - OVER_BLOCK                                               # from the bottom of an insertion to the plate's top
+        for _ in range(30):                                                                  # the arm can't reach every wrong place, so draw until it can
+            x = self.mistake = self.draw()
+            toward, a = math.radians(x["lean_toward_deg"]), math.radians(x["lean_deg"])
+            lean = rot_z(toward) @ np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]) @ rot_z(math.radians(x["turn_deg"]) - toward)
+            goal = self.insertions(held, self.near_hole, np.array([*x["shift_mm"], 1000 * up + max(x["height_mm"], 4)]) / 1000, lean)
+            if goal is None:
+                continue
+            _, near, place = goal
+            over, _ = self.solve(place[:3, 3] + [0, 0, 0.030], place[:3, :3], near)
+            if self.clear(q_now, over, near, held=held):
+                break
+        else:
+            raise RuntimeError(f"The {e.robot.name} can't reach a wrong place near this hole.")
+        self.plan += [(over, 1, 1.8), (near, 1, 0.8)]
+        if x["touching"]:
+            down, _ = self.solve(place[:3, 3] + [0, 0, x["height_mm"] / 1000 - 0.004], place[:3, :3], near)
+            self.plan.append((down, 1, 0.5))
+        self.plan.append((self.plan[-1][0], 1, 0.4))
+        self.off_target = True
+
+    def correct(self):
+        e = self.env
+        q_now, held, low, up, path = self.way_down()
+        here = self.tool(q_now)
+        pos, r = self.part()
+        size = e.judge.size
+        bottom = pos[2] - self.half * abs(r[2, 2]) - size[1] * math.hypot(r[2, 0], r[2, 1]) - e.target[2]         # the peg's lowest point above the plate
+        rise = max(0.0, BACK_OFF - bottom)
+        back, _ = self.solve(here[:3, 3] + [0, 0, rise], here[:3, :3], q_now)
+        above, _ = self.solve(low[:3, 3] + [0, 0, up + max(BACK_OFF, bottom)], low[:3, :3], path[0])
+        over, _ = self.solve(low[:3, 3] + [0, 0, up + 0.045], low[:3, :3], path[0])
+        if not self.clear(q_now, back, above, path[0], held=held):
+            raise RuntimeError(f"The {e.robot.name} can't correct this mistake without touching something.")
+        self.plan += [*([(back, 1, 0.5)] if rise > 0.001 else []), (above, 1, 1.0), (path[0], 1, 0.5), (path[0], 1, 0.3), *[(x, 1, 0.2) for x in path[1:]], (path[-1], 1, 0.2), (path[-1], 0, 0.5), (over, 0, 1.0)]
+        self.inserting = self.correcting = True

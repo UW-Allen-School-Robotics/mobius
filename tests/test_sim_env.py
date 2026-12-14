@@ -11,7 +11,7 @@ import pytest
 
 import mobius_sim
 from mobius_sim import InsertionEnv, SimCell, yam_bench
-from mobius_sim.scripted import ScriptedInsert
+from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery
 
 pytestmark = pytest.mark.skipif(not os.environ.get("MOBIUS_YAM_XML"), reason="MOBIUS_YAM_XML isn't set")
 
@@ -126,6 +126,22 @@ def test_a_lifted_peg_counts_as_the_first_step():
         env.step(policy.act())
     assert env.judge.picked and env.close_trial("gave_up") == "gave_up"
     assert env.judge.events[-1]["data"]["steps_done"] == 1
+
+
+@pytest.mark.parametrize("peg", ["round-peg", "hexagon-peg", "rectangle-peg"])
+def test_a_recovery_starts_off_target_and_ends_in_the_hole(peg):
+    env = make(object=peg)
+    env.reset(seed=5)
+    policy = ScriptedRecovery(env)
+    policy.reset(rng=np.random.default_rng(5))
+    started = None
+    while env.judge.outcome is None:
+        action = policy.act()
+        if policy.correcting and started is None:
+            started = env.d.xpos[env.part] - env.target
+            assert env.judge.picked and env.held()
+        env.step(action)
+    assert np.hypot(*started[:2]) > 0.003 and env.judge.outcome == "success"
 
 
 def test_the_robot_gets_only_what_the_experiment_allows():

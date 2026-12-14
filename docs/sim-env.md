@@ -78,9 +78,11 @@ uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/r
 uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py demos/fmb --check
 ```
 
+- **Add recoveries.** `--recoveries` starts with the held peg in a wrong place: 4 to 20 mm to a side, turned, leaning, or pressed on the plate. It
+  records only the correction, so a policy never learns the mistake. Record them into their own folder.
 - **Train with both cameras.** The wrist camera can't see the peg when a trial starts, and the script goes straight to it. The overhead camera needs
   `may_use=("task", "camera")`, so say so beside the score.
-- **Evaluate with seeds under a million.** The demonstrations use seeds from a million up.
+- **Evaluate with seeds under a million.** The demonstrations use seeds from a million up, and the recoveries from two million up.
 
 ## Robots
 
