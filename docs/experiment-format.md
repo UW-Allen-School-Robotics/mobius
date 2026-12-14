@@ -68,7 +68,7 @@ changes it, so old scores never mix with a new design.
 
 ## Positions
 
-All positions are in millimetres and degrees, in one frame. The origin is the middle of the four belts, on top of the board. Z points up. The robot stands on
+All positions are in millimetres and degrees, in one frame. The origin is the middle of the four belts, on top of the table's shelf. Z points up. The robot stands on
 the -X side and faces +X, so +Y is on its left.
 
 ```toml

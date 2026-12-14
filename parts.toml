@@ -11,10 +11,22 @@ parts = [
 [[group]]
 name = "Frame"
 parts = [
-  { qty = 1, name = "Plywood board", detail = "18 mm birch, 1220 × 762 mm" },
   { qty = 2, name = "goBILDA U-channel, 384 mm", detail = "1120 Series, 15 hole", link = "https://www.gobilda.com/1120-series-u-channel-15-hole-384mm-length/" },
   { qty = 4, name = "goBILDA U-channel, 288 mm", detail = "1120 Series, 11 hole", link = "https://www.gobilda.com/1120-series-u-channel-11-hole-288mm-length/" },
   { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2", link = "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/" },
+]
+
+[[group]]
+name = "Table"
+parts = [
+  { qty = 1, name = "Plywood sheet", detail = "18 mm, 4 × 8 ft. It makes the notched shelf, the wall between the legs and the optional tabletop." },
+  { qty = 4, name = "Steel loop leg", detail = "28 in high and 24 in wide, such as VEVOR's", link = "https://vevor.com/metal-table-leg-c_10545/vevor-28-inch-adjustable-furniture-legs-square-reinforced-steel-office-table-legs-set-of-2-for-diy-max-load-1000-lbs-heavy-duty-desk-legs-quick-instalation-rich-accessories-legs-black-p_010863491290" },
+  { qty = 4, name = "Step-down caster", detail = "A foot on each lever lifts the table to roll.", link = "https://rockler.com/rockler-workbench-caster-kit-4-pack" },
+  { qty = 4, name = "goBILDA U-channel, 264 mm", detail = "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.", link = "https://www.robotshop.com/products/servocity-1120-series-u-channel-10-hole-264mm-length" },
+  { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2, for the uprights", link = "https://www.gobilda.com/1201-series-quad-block-pattern-mount-43-2/" },
+  { qty = 8, name = "Upright end plate", detail = "6 mm aluminium, laser cut" },
+  { qty = 16, name = "M10 nutsert", detail = "For a 14 mm hole" },
+  { qty = 6, name = "M8 × 140 bolt", detail = "They clamp the wall between the legs." },
 ]
 
 [[group]]

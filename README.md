@@ -64,7 +64,7 @@ on their own.
 | `site/` | The site. It is plain HTML, CSS and JavaScript. |
 | `build.py` | It checks the catalog and writes `site/catalog.js`. |
 | `tools/check_plate.py` | It checks that a plate fits the turntable. |
-| `docs/` | The plate standard, and drafts of the leaderboard and the turntable API |
+| `docs/` | The standards for plates, inserts and wings, and drafts of the leaderboard and the turntable API |
 
 ## Add a plate
 
