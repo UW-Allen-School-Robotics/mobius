@@ -185,8 +185,19 @@ def test_a_maze_trial_names_one_hole():
 
 
 def test_the_robot_gets_only_what_the_experiment_allows():
-    assert list(InsertionEnv(yam()).cameras) == ["wrist"]
-    assert list(InsertionEnv(yam(), may_use=("task", "camera")).cameras) == ["wrist", "overhead"]
+    assert list(InsertionEnv(yam()).cameras) == ["wrist", "top"]
+    assert list(InsertionEnv(yam(), may_use=("task", "camera")).cameras) == ["wrist", "top", "overhead"]
+
+
+def test_the_top_camera_is_where_i2rts_station_has_it():
+    """Their README: 60 degrees below level, on the arms' midline, and the axis meets the bases' plane 384 mm in front of them."""
+    env = make()
+    env.reset(seed=0)
+    c = env.d.camera("top")
+    look = -c.xmat.reshape(3, 3)[:, 2]
+    meets = c.xpos + look * (env.robot.base[2] - c.xpos[2]) / look[2]
+    assert c.xpos - [env.robot.base[0], 0, env.robot.base[2]] == pytest.approx([-0.166, 0, 0.954])
+    assert meets[:2] - [env.robot.base[0], 0] == pytest.approx([0.384, 0], abs=2e-3)
 
 
 def test_the_trial_loop_from_the_api(tmp_path):

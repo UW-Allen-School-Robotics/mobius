@@ -82,14 +82,14 @@ known = "design"                                 # or "estimated", or "measured"
 
 [[robot.camera]]
 id = "top"
-model = "Intel RealSense D435"
+model = "Intel RealSense D405"
 on = "scene"                                     # or the id of the arm that carries it
-at = { x = -590, y = 0, z = 900 }
-look_at = { x = -70, y = 0, z = 0 }
-image = [640, 360]
+at = { x = -656, y = 0, z = 1204 }
+look_at = { x = -105, y = 0, z = 250 }
+image = [640, 480]
 fps = 30
-fov_deg = 69                                     # across the width of the picture
-known = "estimated"
+fov_deg = 73                                     # across the width of the picture
+known = "design"
 ```
 
 - **A wrist camera** names its arm in `on`. Its `at` and `look_at` are in the frame of that arm's last link, so they stay true when the arm moves.

@@ -28,7 +28,7 @@ class InsertionEnv(gym.Env):
 
     Action: the target angle of each joint in radians, then the gripper from 0 (open) to 1 (closed).
     Observation: `agent_pos` has the same numbers, measured. `pixels` has one picture for each camera that the trial allows.
-    may_use works as in docs/api.md. The robot gets its own wrist camera, and the overhead camera only with "camera".
+    may_use works as in docs/api.md. The robot always gets its own cameras, `wrist` and `top`. MÖBIUS's `overhead` camera needs "camera".
     """
     metadata = {"render_modes": ["rgb_array"], "render_fps": FPS}
 
@@ -46,6 +46,8 @@ class InsertionEnv(gym.Env):
         if cameras:
             if robot.wrist_camera:
                 self.cameras["wrist"] = f"robot/{robot.wrist_camera}"
+            if robot.top_camera:
+                self.cameras["top"] = "top"
             if "camera" in may_use:
                 self.cameras["overhead"] = "overhead"
         self._models, self._renderers = {}, {}
@@ -94,6 +96,10 @@ class InsertionEnv(gym.Env):
         mid = np.array([b["x"], (b["y_in"] + b["y_out"]) / 2, (b["z_in"] + b["z_out"]) / 2]) - thick * np.array([0, math.sin(self.slope), math.cos(self.slope)])
         w.add_geom(name="belt_A", type=box, pos=mid, size=[b["width"] / 2, half, thick], quat=[math.cos(self.slope / 2), -math.sin(self.slope / 2), 0, 0], rgba=[0.20, 0.21, 0.23, 1], friction=[0.6, 0.005, 0.0001])
         w.add_camera(name="overhead", pos=OVERHEAD["pos"], quat=[math.sqrt(0.5), 0, 0, -math.sqrt(0.5)], fovy=OVERHEAD["fovy"])
+        if self.robot.top_camera:
+            c = self.robot.top_camera
+            a = math.radians(c["down_deg"])
+            w.add_camera(name="top", pos=c["pos"], xyaxes=[0, -1, 0, math.sin(a), 0, math.cos(a)], fovy=c["fovy"])
         w.add_camera(name="view", pos=[-0.75, 0.85, 0.75], xyaxes=[-0.83, -0.56, 0, 0.25, -0.37, 0.89], fovy=42)
         x, y, z = self.robot.base
         if z > 0:
