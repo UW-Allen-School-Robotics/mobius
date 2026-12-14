@@ -13,6 +13,7 @@ The API lets your code run an experiment, watch it live and read the results. M�
 | Get the overhead camera | [Cameras](#cameras) |
 | Get the success count | [Results](#results) |
 | Let the robot turn the table | [The table](turntable-api.md) |
+| Enroll your parts, count them and disenroll them | [Parts](parts-api.md) |
 
 ## Connect
 
@@ -80,7 +81,6 @@ Every fault says what happened, where, and what to do.
 |---|---|---|
 | `stuck_in_hole` | A part stayed in the hole | Counts as the robot's failure |
 | `jam_belt`, `jam_chute` | A part stopped on a belt or in the chute | Void, and it runs again |
-| `object_missing` | A part hasn't passed any gate for too long | Void |
 | `table_not_locked` | The table turned and didn't lock | Void |
 | `sensor_lost` | A gate, a reader or the camera stopped answering | Void |
 | `controller_lost` | The Pi and the controller lost each other | Void |
@@ -88,15 +88,17 @@ Every fault says what happened, where, and what to do.
 
 A `fault_cleared` event follows when a person has fixed it. `GET /faults` lists the open ones.
 
-**A `warning` doesn't stop the run.** One example is a reader that missed two tags in a row. It gives the experimenter time to look before it becomes a
-fault.
+**A `warning` doesn't stop the belts.** One example is a reader that missed two tags in a row. It gives you time to look before it becomes a fault. Some
+warnings about parts make the run wait after the current trial.
+
+**MÖBIUS counts its parts.** It tells you when one goes missing, and when something is on the belts that shouldn't be there. [The parts page](parts-api.md) has every message.
 
 **MÖBIUS can also message you.** Add a web address to the experiment file, and every fault goes there, for example to your lab's chat:
 
 ```toml
 [notify]
 webhook = "https://chat.example.org/hooks/robot-lab"
-on = ["fault", "ended"]
+on = ["fault", "parts", "ended"]
 ```
 
 ## Run an experiment
@@ -179,20 +181,21 @@ The stream is a WebSocket at `/events`. Each event has a number, so `/events?aft
 |---|---|---|
 | `trial_started` | The table is locked and the trial is open | Task, quadrant, object |
 | `gate` | A part passes a light beam | Which gate, and when the beam broke and cleared |
-| `tag` | A reader reads a part | Which reader, the tag's number and the object |
+| `tag` | A reader reads a part | Which reader, the part and the object |
+| `part_enrolled`, `part_disenrolled` | A part joins or leaves the pool | The part, and the reason if it leaves |
 | `trial_ended` | MÖBIUS scores the trial | Outcome, duration, hole, object, and the successes and trials so far |
 | `signal` | The machine becomes ready, starts moving or stops on a fault | `ready`, `moving` or `fault` |
 | `table` | The table unlocks, turns or locks | The quadrant in front |
 | `belts` | The loop changes speed or stops | The new speed in mm/s, and who asked |
 | `asked` | The robot asks about a part | The object, and the facts that it got |
-| `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the object if known, and what to do |
+| `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the part if known, and what to do |
 | `state` | The run starts, pauses, stops or ends | The new state, and who asked |
 
 ```json
 { "n": 1042, "run": "2027-02-03-001", "trial": 42, "time": "2027-02-03T14:05:09.412Z",
   "kind": "gate", "data": { "gate": "hole_middle", "side": "front", "blocked_ms": 41 } }
 { "n": 1043, "run": "2027-02-03-001", "trial": 42, "time": "2027-02-03T14:05:09.986Z",
-  "kind": "tag", "data": { "reader": "chute", "side": "front", "tag": "04A2243B5C6180", "object": "hexagon-peg" } }
+  "kind": "tag", "data": { "reader": "chute", "side": "front", "part": "hexagon-peg-02", "object": "hexagon-peg" } }
 ```
 
 **The gates and readers:**
@@ -279,7 +282,7 @@ signals, whatever the setting.
 |---|---|
 | `task` | The task, the object and the instruction. This is the default. |
 | `camera` | The overhead camera as well. It is off unless the experiment asks for it. |
-| `events` | Gates and tags as they happen, so the robot knows which part is coming |
+| `events` | Gates and tags as they happen, so the robot knows which object is coming. It doesn't get the part's number. |
 | `table` | Calls that [turn the table](turntable-api.md) |
 | `belts` | Calls that change the belts' speed or stop them |
 | `ask` | Facts about the part that it holds against the robot's own reader |
@@ -356,4 +359,4 @@ log.
 1. **The time limit.** The draft uses 60 seconds for each trial.
 2. **How early `moving` comes.** The draft uses 2 seconds.
 3. **How long a trial takes to close.** The draft uses 2 seconds for a falling part and 5 for one that the robot still holds.
-4. **How long a part may go unseen** before it counts as missing. It depends on the belt speed, so a measurement should set it.
+4. **How late a part may be** before it counts as missing. [The parts page](parts-api.md#still-to-decide) uses one and a half laps of the belts.
