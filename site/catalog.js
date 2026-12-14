@@ -1064,8 +1064,144 @@ const CATALOG = {
    "clip_version": "e186bc1e"
   },
   {
-   "name": "Put a part away in a cabinet",
+   "name": "Squeeze a soft part through",
    "order": 15,
+   "summary": "A soft part is too wide for its hole. The robot lines it up and squeezes it by the right amount, and it goes through.",
+   "skill": "Handling soft parts",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pick the soft part",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Line it up and squeeze it",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Lower it through and let go",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/squeeze-cad.webp"
+   },
+   "id": "squeeze",
+   "clip": [
+    {
+     "at": 0,
+     "say": "This soft part is too wide for its hole."
+    },
+    {
+     "at": 1.0,
+     "say": "Squeeze it too little, and it stays too wide."
+    },
+    {
+     "at": 2.35,
+     "say": "Squeeze it too much, and it gets too long."
+    },
+    {
+     "at": 3.85,
+     "say": "Squeeze it just right, and it goes in."
+    },
+    {
+     "at": 5.65,
+     "say": "Let go, and it springs open and falls."
+    },
+    {
+     "at": 6.65,
+     "say": "The second part has springy arms."
+    },
+    {
+     "at": 7.65,
+     "say": "Squeeze its top, and its feet close."
+    }
+   ],
+   "clip_version": "14928819"
+  },
+  {
+   "name": "Put a part away in a drawer",
+   "order": 16,
+   "summary": "The robot pulls a drawer out by its handle, lays the part in and pushes it shut. Shutting it drops the part into the chute.",
+   "skill": "Steps in order",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "drawer": "first",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pull the drawer out by its handle",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Lay the part in",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Push the drawer shut",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/box-drawer-cad.webp"
+   },
+   "match": {
+    "benchmark": "RLBench",
+    "task": "Put an item in a drawer",
+    "kind": "skill",
+    "differs": "Their task is in simulation, and the item stays in the drawer.",
+    "link": "https://github.com/stepjam/RLBench"
+   },
+   "id": "box-drawer"
+  },
+  {
+   "name": "Mesh a gear on a shaft",
+   "order": 17,
+   "summary": "The robot stands a loose shaft and slides a gear onto it. A handle or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
+   "skill": "Assembly with gears",
+   "arms": 1,
+   "levers": {
+    "path": "drop",
+    "release": "turn"
+   },
+   "steps": [
+    {
+     "do": "Stand the shaft in its hole",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Slide the gear on until it meshes",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn the gears until both parts fall through",
+     "seen_by": "gate and both tags"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/gears-cad.webp"
+   },
+   "match": {
+    "benchmark": "NIST Assembly Task Board 1",
+    "task": "Gear meshing",
+    "kind": "skill",
+    "differs": "Their shafts are fixed to the board. Ours is loose, so both parts come back.",
+    "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
+   },
+   "id": "gears"
+  },
+  {
+   "name": "Put a part away in a cabinet",
+   "order": 18,
    "summary": "The robot opens a side-hinged door, lays the part on the shelf that the task names and shuts the door. Shutting it drops the part into the chute.",
    "skill": "Steps in order",
    "arms": 1,
@@ -1105,46 +1241,8 @@ const CATALOG = {
    "id": "cabinet"
   },
   {
-   "name": "Put a part away in a drawer",
-   "order": 16,
-   "summary": "The robot pulls a drawer out by its handle, lays the part in and pushes it shut. Shutting it drops the part into the chute.",
-   "skill": "Steps in order",
-   "arms": 1,
-   "levers": {
-    "path": "drop",
-    "drawer": "first",
-    "release": "none"
-   },
-   "steps": [
-    {
-     "do": "Pull the drawer out by its handle",
-     "seen_by": "camera"
-    },
-    {
-     "do": "Lay the part in",
-     "seen_by": "camera"
-    },
-    {
-     "do": "Push the drawer shut",
-     "seen_by": "gate and tag"
-    }
-   ],
-   "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-box-drawer.webp"
-   },
-   "match": {
-    "benchmark": "RLBench",
-    "task": "Put an item in a drawer",
-    "kind": "skill",
-    "differs": "Their task is in simulation, and the item stays in the drawer.",
-    "link": "https://github.com/stepjam/RLBench"
-   },
-   "id": "box-drawer"
-  },
-  {
    "name": "Steer through a 3D maze",
-   "order": 17,
+   "order": 19,
    "summary": "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through.",
    "skill": "Moving along a path",
    "arms": 1,
@@ -1172,43 +1270,6 @@ const CATALOG = {
     "proof": "site/img/sketch-maze-3d.webp"
    },
    "id": "maze-3d"
-  },
-  {
-   "name": "Mesh a gear on a shaft",
-   "order": 18,
-   "summary": "The robot stands a loose shaft and slides a gear onto it. A handle or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
-   "skill": "Assembly with gears",
-   "arms": 1,
-   "levers": {
-    "path": "drop",
-    "release": "turn"
-   },
-   "steps": [
-    {
-     "do": "Stand the shaft in its hole",
-     "seen_by": "camera"
-    },
-    {
-     "do": "Slide the gear on until it meshes",
-     "seen_by": "camera"
-    },
-    {
-     "do": "Turn the gears until both parts fall through",
-     "seen_by": "gate and both tags"
-    }
-   ],
-   "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-gears.webp"
-   },
-   "match": {
-    "benchmark": "NIST Assembly Task Board 1",
-    "task": "Gear meshing",
-    "kind": "skill",
-    "differs": "Their shafts are fixed to the board. Ours is loose, so both parts come back.",
-    "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
-   },
-   "id": "gears"
   }
  ],
  "plates": [
