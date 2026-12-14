@@ -74,8 +74,9 @@ def sector(z0, z1):
     return tube(0, r, z0, z1).intersect(tri)
 
 
-def check(path, kind, way_in=None):
-    """way_in says how a part gets to a hole that the plate covers. Without it, a hole has to be open from above."""
+def check(path, kind, way_in=None, passive=None):
+    """way_in says how a part gets to a hole that the plate covers. Without it, a hole has to be open from above.
+    passive says what a plate is for when no part goes through it. Such a plate must be closed over the chute."""
     blank = one(solids(ROOT / "site" / "files" / f"blank-{kind}.step"))
     bodies = solids(path)
     rows = []
@@ -112,11 +113,14 @@ def check(path, kind, way_in=None):
     turns = [0] if quarter else [0, 90, 180, 270]
     reach = S["thick"] + S["part"] if way_in else 110                              # under a roof, the longest part still has to stand up in the hole
     open_ = [y for q in turns for y in S["hole_y"] if vol(meet(cq.Solid.makeCylinder(4, reach + 30, cq.Vector(S["hole_x"], y, -30)).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), float(q)), s)) < 0.5]
-    if way_in:
+    if passive:
+        rule("It is closed over the chute", not open_, f"No part goes through it. {passive}" if not open_ else f"{len(open_)} of {3 * len(turns)} hole positions are open, so a part could fall through. Close them, or take passive out of its entry.toml.")
+    elif way_in:
         say = f"{len(open_)} of {3 * len(turns)} hole positions are open under the roof. {way_in}" if open_ else f"No hole position is open from below up to {reach:.0f} mm, so the longest part can't stand in it."
     else:
-        say = f"{len(open_)} of {3 * len(turns)} hole positions are open from top to bottom." if open_ else "No hole position is open from top to bottom. A cover that the robot moves belongs in its own file. A plate with a fixed roof needs way_in in its entry.toml."
-    rule("A part can drop into the chute", open_, say)
+        say = f"{len(open_)} of {3 * len(turns)} hole positions are open from top to bottom." if open_ else "No hole position is open from top to bottom. A cover that the robot moves belongs in its own file. A plate with a fixed roof needs way_in in its entry.toml, and a plate that only holds things needs passive."
+    if not passive:
+        rule("A part can drop into the chute", open_, say)
     b = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 45).BoundingBox()           # a quadrant prints with its straight sides along the bed
     if quarter:
         rule("It fits a 256 mm print bed", max(b.xlen, b.ylen) <= S["bed"], f"It measures {b.xlen:.0f} × {b.ylen:.0f} × {b.zlen:.0f} mm.")
@@ -140,12 +144,13 @@ def main():
     a.add_argument("plate", type=Path)
     a.add_argument("--kind", choices=("quadrant", "deck"))
     a.add_argument("--way-in", help="for a plate with a fixed roof: how the part gets to the hole")
+    a.add_argument("--passive", help="for a plate that no part goes through: what it is for")
     a = a.parse_args()
     folder = a.plate if a.plate.is_dir() else None
     step = folder / "plate.step" if folder else a.plate
     entry = tomllib.loads((folder / "entry.toml").read_text()) if folder else {}
     kind = a.kind or entry.get("kind", "quadrant")
-    rows, s = check(step, kind, a.way_in or entry.get("way_in"))
+    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"))
     ok = all(r["ok"] for r in rows)
     for r in rows:
         print("pass" if r["ok"] else "FAIL", "|", r["rule"], "|", r["say"])

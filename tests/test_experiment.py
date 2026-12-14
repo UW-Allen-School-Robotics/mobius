@@ -40,6 +40,14 @@ def test_the_checker_refuses(change, says):
     assert test is None and any(says in b for b in bad), bad
 
 
+def test_a_passive_plate_has_no_trials():
+    test, bad = pin(quadrants=["fmb-quadrant", "kit-quadrant", "blank", "blank"])
+    assert not bad and "task" not in test["quadrants"][1] and x.code(test) != x.code(pin()[0])
+    assert any("a plate with a task" in b for b in pin(quadrants=["kit-quadrant", "blank", "blank", "blank"])[1])
+    assert any("stays in front" in b for b in pin(quadrants=["kit-quadrant", "fmb-quadrant", "blank", "blank"], turning="same")[1])
+    assert any("only holds things" in b for b in pin(quadrants=["fmb-quadrant", {"plate": "kit-quadrant", "task": "fmb-insertion"}, "blank", "blank"])[1])
+
+
 def test_our_own_setup_is_valid():
     bad, missing, pinned = x.check(OURS.parent)
     assert not bad and pinned["test_code"] == x.code(pin()[0])

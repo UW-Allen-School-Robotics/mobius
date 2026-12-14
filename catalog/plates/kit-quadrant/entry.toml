@@ -1,0 +1,14 @@
+name = "Kit quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It has a nest for each peg and one for the long screw. The nests are 6 mm deep."
+passive = "The robot takes a part from its nest and puts it back."
+tasks = []
+objects = ["round-peg", "hexagon-peg", "rectangle-peg", "headless-screw"]
+print = "PETG, underside down, with supports under the step near the middle"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

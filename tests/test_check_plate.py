@@ -25,12 +25,18 @@ def failed(shape, kind, tmp_path):
 @pytest.mark.parametrize("plate", sorted(p.parent.name for p in PLATES.glob("*/plate.step")))
 def test_our_plates_fit(plate):
     entry = tomllib.loads((PLATES / plate / "entry.toml").read_text())
-    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", "quadrant", entry.get("way_in"))[0])
+    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", "quadrant", entry.get("way_in"), entry.get("passive"))[0])
 
 
 @pytest.mark.parametrize("kind", ["quadrant", "deck"])
 def test_a_blank_only_lacks_a_hole(kind):
     assert [r["rule"] for r in c.check(FILES / f"blank-{kind}.step", kind)[0] if not r["ok"]] == ["A part can drop into the chute"]
+
+
+def test_a_passive_plate_is_closed():
+    say = "It holds the tools."
+    assert all(r["ok"] for r in c.check(FILES / "blank-quadrant.step", "quadrant", passive=say)[0])
+    assert [r["rule"] for r in c.check(PLATES / "shapes-quadrant" / "plate.step", "quadrant", passive=say)[0] if not r["ok"]] == ["It is closed over the chute"]
 
 
 def test_a_deck_with_one_hole_fits(tmp_path):

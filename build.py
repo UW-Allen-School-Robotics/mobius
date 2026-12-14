@@ -129,6 +129,8 @@ def main():
         if e.get("status", {}).get("level") == "simulated" and not any("simulated" in t for t in tasks if t["id"] in e.get("tasks", [])):
             bad.append(f"{where}: none of its tasks has run in simulation")
         bad += [f"{where}: no task is called {t!r}" for t in e.get("tasks", []) if t not in known]
+        if bool(e.get("passive")) == bool(e.get("tasks")):
+            bad.append(f"{where}: a plate has at least one task. A plate that only holds things has tasks = [] and passive, which says what it is for.")
         if e.get("kind") not in ("quadrant", "deck"):
             bad.append(f"{where}: kind is quadrant or deck")
         c = checked(d, where, "plate.step", "check_plate.py")
