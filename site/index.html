@@ -14,7 +14,7 @@
 <nav class="topnav">
   <a class="brand" href="#top"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
   <span class="navlinks">
-    <a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#experiment">Run an experiment</a><a href="#scores">Scoreboard</a><a href="#plates">Plates</a><a href="#design">Add yours</a><a href="#build">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a>
+    <a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#experiment">Run an experiment</a><a href="#scores">Scoreboard</a><a href="#plates">Catalog</a><a href="#design">Add yours</a><a href="#build">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a>
   </span>
 </nav>
 
@@ -176,21 +176,33 @@ look_at = { x = -70, y = 0, z = 0 }</code></pre>
 
   <section class="panel" id="plates" aria-labelledby="pl-h">
     <header class="sechead">
-      <h2 id="pl-h">Task plates</h2>
-      <p class="muted">A plate is the part of the turntable that your robot works on. Download one, print it and fit it. Every plate here
-        passed the same fit check.</p>
+      <h2 id="pl-h">Catalog</h2>
+      <p class="muted">Pick the pieces of your experiment. Download them, print them and fit them.</p>
     </header>
-    <p class="skline"><button class="chip pause-all" type="button"></button></p>
-    <div class="cards" id="plate-cards"></div>
-    <h3 class="subhead">Objects</h3>
-    <p class="muted">Your robot handles these parts. Several plates share the same ones, so you print them once.</p>
-    <p class="muted">Each part carries NFC tags inside it, so MÖBIUS knows which part went by. The orange ones are flat and measure 12 × 19 mm. The green ones are
-      glass capsules and measure 2 × 12 mm.
-      They fit in our CAD. We still have to test how far the reader reaches, so the files here don't have pockets for the tags yet.</p>
-    <div class="cards small" id="object-cards"></div>
-    <div id="wanted-part"><h3 class="subhead">Plates we would like to see</h3>
-    <p class="muted">We have sketched these tasks, and nobody has designed their plates yet.</p>
-    <div class="wanted" id="wanted"></div></div>
+    <div class="catbar"><div class="chips" role="group" aria-label="Which part of the catalog to show" id="kinds"></div><button class="chip pause-all" type="button"></button></div>
+    <div class="shelf" data-shelf="plates">
+      <p class="muted">A plate fits on the turntable, and your robot works on it. Every plate here passed the same fit check.</p>
+      <div class="cards" id="plate-cards"></div>
+      <div id="wanted-part"><h3 class="subhead">Plates we would like to see</h3>
+      <p class="muted">We have sketched these tasks, and nobody has designed their plates yet.</p>
+      <div class="wanted" id="wanted"></div></div>
+    </div>
+    <div class="shelf" data-shelf="inserts" hidden>
+      <p class="muted">An insert drops into a cut-out in the optional tabletop. No task needs one, because every task also works without the tabletop. The tabletop is
+        still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
+      <div class="cards" id="insert-cards"></div>
+    </div>
+    <div class="shelf" data-shelf="objects" hidden>
+      <p class="muted">An object rides the belts, and your robot picks it up. Several plates share the same ones, so you print them once.</p>
+      <p class="muted">Each object carries NFC tags inside it, so MÖBIUS knows which one went by. The orange ones are flat and measure 12 × 19 mm. The green ones are
+        glass capsules and measure 2 × 12 mm. They fit in our CAD. We still have to test how far the reader reaches, so the files here don't have pockets for the
+        tags yet.</p>
+      <div class="cards small" id="object-cards"></div>
+    </div>
+    <div class="shelf" data-shelf="tools" hidden>
+      <p class="muted">A tool helps the robot with a task. The robot puts it back when it has finished, so a tool never rides the belts.</p>
+      <div class="cards" id="tool-cards"></div>
+    </div>
   </section>
 
   <section class="panel" id="design" aria-labelledby="des-h">

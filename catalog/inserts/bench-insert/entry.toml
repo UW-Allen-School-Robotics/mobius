@@ -1,0 +1,12 @@
+name = "Bench"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It holds the tapped block still, so a robot with one arm can drive the screw."
+objects = ["tapped-block", "headless-screw"]
+tools = []
+print = "PETG, flat"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

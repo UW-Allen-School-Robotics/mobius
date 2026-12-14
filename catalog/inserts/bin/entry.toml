@@ -1,0 +1,13 @@
+name = "Bin"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It is a tray 40 mm deep. The robot puts parts there that don't belong in the run."
+objects = []
+tools = []
+lifts_by = "Pinch one of its walls and lift."
+print = "PETG, upright, with supports under the rim"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

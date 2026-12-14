@@ -1,0 +1,36 @@
+{
+ "standard": 1,
+ "sha256": "bb2cb4425d920136006fbecff1483da85a6f1e9c32693b9e5965b974c1354683",
+ "shape": {
+  "insert.step": "d37c96045ad7",
+  "bar.step": "3e739c93dc56"
+ },
+ "ok": true,
+ "rules": [
+  {
+   "rule": "One or more valid solids",
+   "ok": true,
+   "say": "The file holds 1 solid."
+  },
+  {
+   "rule": "The rim rests on the ledge",
+   "ok": true,
+   "say": "The rim is whole all the way round."
+  },
+  {
+   "rule": "It stays inside its space",
+   "ok": true,
+   "say": "It stays inside its space."
+  },
+  {
+   "rule": "A hand can lift it out",
+   "ok": true,
+   "say": "It has the finger notch."
+  },
+  {
+   "rule": "It fits a 256 mm print bed",
+   "ok": true,
+   "say": "It measures 119 × 119 × 6 mm."
+  }
+ ]
+}

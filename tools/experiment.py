@@ -121,12 +121,14 @@ def pin_test(t, where, bad):
             bad.append(f"{where}: {part} needs at least one fact")
         if part.rpartition("-")[0] not in t["objects"]:
             bad.append(f"{where}: {part} should be an object's name and a number, such as round-peg-1")
+    if "ask" in t["may_use"] and "reader-insert" not in [x.get("id") for x in t.get("inserts", [])]:
+        bad.append(f"{where}: the robot needs the reader-insert to ask about a part")
     for kind in ("inserts", "tools"):
         bad += [f"{where}: no {kind[:-1]} is called {x.get('id')!r}" for x in t.get(kind, []) if not (ROOT / "catalog" / kind / str(x.get("id")) / "entry.toml").exists()]
     if bad:
         return None
     pinned = dict(standard=STANDARD, quadrants=quadrants, objects=objects, turning=t["turning"], belt={k: float(v) for k, v in t["belt"].items()}, time_limit_s=float(t["time_limit_s"]),
-                trials=t["trials"], may_use=sorted(t["may_use"]), tabletop=t["tabletop"], inserts=t.get("inserts", []), tools=t.get("tools", []))
+                trials=t["trials"], may_use=sorted(t["may_use"]), tabletop=t["tabletop"], inserts=[x | dict(shape=seen(ROOT / "catalog" / "inserts" / x["id"])) for x in t.get("inserts", [])], tools=t.get("tools", []))
     return pinned | (dict(facts=facts) if facts else {})       # a test without facts keeps the code it always had
 
 

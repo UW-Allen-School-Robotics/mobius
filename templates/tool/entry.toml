@@ -1,0 +1,10 @@
+# Copy this folder to catalog/tools/<your-tool>/ and put a line drawing beside it as tool.svg.
+# A tool goes back to its place when the robot has used it. A part that rides the belts is an object.
+name = "My tool"
+by = "Who designed it"
+summary = "What it does, in one or two sentences."
+size = [0, 0, 0]                   # mm
+kept_in = []                       # the plates and inserts that hold it
+used_in = []                       # the tasks that use it
+link = "https://"
+get = "Where to get it, or how to make it."

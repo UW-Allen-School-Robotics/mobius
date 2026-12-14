@@ -1,0 +1,12 @@
+name = "Blank insert"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It covers a cut-out and sits level with the tabletop. Start your own design from it."
+objects = []
+tools = []
+print = "PETG, flat"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

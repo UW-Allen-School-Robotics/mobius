@@ -1,0 +1,8 @@
+name = "Screwdriver"
+by = "ContactBench"
+summary = "It has a 5 mm square tip that fits the short screw's socket. Using ContactBench's own driver makes scores easier to compare."
+size = [125, 12, 12]                # mm
+kept_in = ["driver-quadrant", "tool-holder"]
+used_in = ["driver"]
+link = "https://jingyi-xiang.github.io/contactbench"
+get = "Make it from ContactBench's own files. We drew this picture from the sizes that they publish."

@@ -1,0 +1,14 @@
+name = "PRISM mount"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It clamps a PRISM to the tabletop. PRISM is an open motor that can feel like a valve, a door handle or a knob."
+objects = []
+tools = []
+hardware = ["One PRISM", "Four M4 × 45 cap screws, washers and wing nuts", "Two printed clamp bars"]
+extra_files = ["bar.step", "bar_print.stl"]
+print = "PETG, flat"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

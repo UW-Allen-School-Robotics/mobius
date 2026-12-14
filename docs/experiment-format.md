@@ -47,10 +47,10 @@ tabletop = false
 | `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s. If the robot controls the belts, `rest_mm_s` is the top speed. |
 | `may_use` | What the robot receives: `"task"`, and `"camera"`, `"events"`, `"table"`, `"belts"` or `"ask"` if you add them |
 | `tabletop` | Whether the optional tabletop is fitted |
-| `inserts` | Inserts in the tabletop, each with its `id` and `slot`. The catalog has none yet. |
-| `tools` | Tools the robot may pick up, each with its `id` and its place. The catalog has none yet. |
+| `inserts` | Inserts in the tabletop, each with its `id` from `catalog/inserts/` and its `slot` |
+| `tools` | Tools the robot may pick up, each with its `id` from `catalog/tools/` and its `place` |
 
-If the robot can ask about a part, list what it may learn. Name each tagged part after its object, with a number:
+If the robot can ask about a part, fit the `reader-insert` and list what the robot may learn. Name each tagged part after its object, with a number:
 
 ```toml
 [test.facts]

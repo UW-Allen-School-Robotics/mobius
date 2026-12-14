@@ -16,7 +16,7 @@ We are designing the first unit and have not built it yet.
 
 | Part | State |
 |---|---|
-| Task plates and objects | Ten plates and eight objects are in CAD. You can download and print them. |
+| Catalog | Ten plates, eight inserts and eight objects are in CAD. You can download and print them. |
 | Simulation | Two tasks run in MuJoCo with one arm. |
 | Experiment file and scoring | They work, and nobody has recorded a run yet. |
 | API | It is a draft. The controller's software doesn't exist yet. |
@@ -44,6 +44,8 @@ on their own.
 |---|---|
 | `catalog/tasks/` | One folder for each task, with one `entry.toml` |
 | `catalog/plates/` | One folder for each task plate, with its CAD, its entry and its fit check |
+| `catalog/inserts/` | One folder for each insert that drops into the optional tabletop |
+| `catalog/tools/` | One folder for each tool that the robot uses and puts back |
 | `catalog/objects/` | One folder for each object that the robot handles, with STEP and STL files |
 | `catalog/tests/` | The tests on the scoreboard, with one file for each |
 | `experiments/` | Setups, each described by one `experiment.toml` |
