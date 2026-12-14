@@ -1,0 +1,78 @@
+# The wing standard, version 1
+
+A wing is anything that bolts to the side of the MÖBIUS table: a robot's mount, a work surface, a tool rack. This page says what the table offers, so
+that anybody can design one. The space beyond the joint is yours. Nobody has built a table or a wing yet.
+
+![What a wing meets](img/wing-standard.png)
+
+**The frame.** Sizes are in millimetres. The origin is in the middle of one side of the table, on the uprights' outer face and level with the shelf's top. X points away from the table, Y runs along the side, and
+Z points up. All four sides are the same, apart from the bolts' height.
+
+## The joint
+
+| What the table has | Where |
+|---|---|
+| Two uprights, with flat aluminium faces 48 wide | X = 0, Y = ±361, from Z = 6 to Z = 270 |
+| Four M10 threads, at the table's two ends | Y = ±361, Z = 54 and 246 |
+| Four M10 threads, at its two long sides | Y = ±361, Z = 30 and 222 |
+| Two 14 mm holes for pins | Y = ±361, Z = 150 |
+| A raised rim round each thread | 18 across, up to 1.5 proud of the face |
+
+| What a wing brings | Size |
+|---|---|
+| Two pins | 13.8 across, reaching 2.3 into the table. One is round. The other is only 10 wide along Y, so the two never fight. |
+| Four M10 bolts | They reach 12 to 18 past the table's face |
+| Bolt slots | From Z = 30 to 54 and from Z = 222 to 246. A wing with slots fits all four sides. |
+| A gap | 2 between the wing and the uprights, for the raised rims. A printed plate fills it and carries the pin. |
+
+**The pins set the place, and the bolts clamp it.** So a wing goes back to the same spot every time, and a robot keeps its calibration from the table.
+
+## Where it stands
+
+**A wing stands on the shelf, beside the notch.** Each end of the shelf has a notch in the middle for robots that walk or drive up. The two strips beside it carry the wing's weight.
+
+| | |
+|---|---|
+| The strips | Y = ±336 to ±406, from X = 8 to X = 224, at Z = 0. A steel leg runs under all of each strip. |
+| The notch | 672 wide, from X = 8 outward. It is open down to the floor. A wing may hang into it, because a wing and a robot on the floor never share an end. |
+| Along the long sides | There is no strip, so the bolts carry the wing |
+| Legs to the floor | Not needed, so the whole table can still roll on its step-down casters |
+
+## The top
+
+A wing may have any top, or none. One that carries on the work surface follows these sizes:
+
+| | |
+|---|---|
+| Height | Z = 294, level with the tabletop |
+| Inner edge | X = 23 |
+| Width | Y = -406 to 406 |
+| Low fence | 60 high, 6 thick and 22 in from the edge, round the free sides |
+
+**Stay inside Y = ±406 up to the tabletop's height,** so that a wing on the next side still fits. There is no limit on how far out a wing reaches, apart from its load.
+
+## Its load
+
+| | Design load |
+|---|---|
+| The joint, with nothing under the wing | 350 N·m, pulling away from the table. It is half of what bends the uprights. |
+| At an end of the table | One Franka Research 3 that pushes as hard as it can |
+| At a long side | A work surface with a person leaning on it |
+
+A heavier wing may add its own feet or weight low on the table.
+
+![The notched table from above](img/notched-table.png)
+
+## Two wings that follow it
+
+| Wing | What it carries |
+|---|---|
+| YAM wing | Two YAMs, 490 from the loop's middle and 150 to each side, with two cut-outs for inserts |
+| Blank wing | A plain panel, for more work surface |
+
+A robot that needs no wing uses the notch, or stands beside the table.
+
+## What a shared wing contains
+
+It follows the plates and the inserts: one folder with `entry.toml`, `wing.step` and the print or cut files. The entry names the robot, where its base stands
+in the frame above, its mass and its hardest push. The catalog has no folder for wings yet, so open an issue to share the first one.
