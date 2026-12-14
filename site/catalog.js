@@ -1168,7 +1168,8 @@ const CATALOG = {
     "differs": "Their task is in simulation, and the item stays in the drawer.",
     "link": "https://github.com/stepjam/RLBench"
    },
-   "id": "box-drawer"
+   "id": "box-drawer",
+   "picture": "img/task-box-drawer.webp?v=b3c41d70"
   },
   {
    "name": "Mesh a gear on a shaft",
@@ -1205,7 +1206,8 @@ const CATALOG = {
     "differs": "Their shafts are fixed to the board. Ours is loose, so both parts come back.",
     "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
    },
-   "id": "gears"
+   "id": "gears",
+   "picture": "img/task-gears.webp?v=bad842fd"
   },
   {
    "name": "Put a part away in a cabinet",
@@ -1246,7 +1248,8 @@ const CATALOG = {
     "differs": "Their task is in simulation, and their cabinet's doors slide.",
     "link": "https://github.com/stepjam/RLBench"
    },
-   "id": "cabinet"
+   "id": "cabinet",
+   "picture": "img/task-cabinet.webp?v=b7a0d475"
   },
   {
    "name": "Steer through a 3D maze",
@@ -1277,7 +1280,8 @@ const CATALOG = {
     "level": "sketch",
     "proof": "site/img/sketch-maze-3d.webp"
    },
-   "id": "maze-3d"
+   "id": "maze-3d",
+   "picture": "img/task-maze-3d.webp?v=33d8d646"
   }
  ],
  "plates": [

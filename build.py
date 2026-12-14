@@ -57,10 +57,17 @@ def main():
         bad.extend(f"{where}: {f.relative_to(ROOT)} does not exist" for f in film if not f.exists())
         if film[0].exists():                             # a new film gets a new address, so no browser keeps showing the old one
             x["clip_version"] = hashlib.sha256(film[0].read_bytes()).hexdigest()[:8]
+
+    def add_picture(x):
+        """A task with no clip yet can show a still, site/img/task-<id>.webp, in the same place."""
+        still = ROOT / "site" / "img" / f"task-{x['id']}.webp"
+        if "clip" not in x and still.exists():
+            x["picture"] = f"img/{still.name}?v={hashlib.sha256(still.read_bytes()).hexdigest()[:8]}"
     for p in sorted((ROOT / "catalog" / "tasks").glob("*/entry.toml")):
         t = load(p) | {"id": p.parent.name}
         where = f"tasks/{t['id']}"
         add_clip(t, where)
+        add_picture(t)
         for key in ("name", "order", "summary", "skill", "arms", "levers", "status"):
             if key not in t:
                 bad.append(f"{where}: {key} is missing")
