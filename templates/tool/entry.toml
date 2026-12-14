@@ -7,4 +7,5 @@ size = [0, 0, 0]                   # mm
 kept_in = []                       # the plates and inserts that hold it
 used_in = []                       # the tasks that use it
 link = "https://"
+licence_note = "The licence of its files, or where to find it"
 get = "Where to get it, or how to make it."

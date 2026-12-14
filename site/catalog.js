@@ -7,6 +7,20 @@ const CATALOG = {
   "built",
   "tested"
  ],
+ "licences": {
+  "CC-BY-4.0": [
+   "CC BY 4.0",
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "CC-BY-SA-4.0": [
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "CC-BY-NC-SA-4.0": [
+   "CC BY-NC-SA 4.0",
+   "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  ]
+ },
  "levers": [
   {
    "id": "shape",
@@ -1196,6 +1210,105 @@ const CATALOG = {
     "plate_print.stl",
     "plate.svg"
    ]
+  },
+  {
+   "name": "Bench quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It holds the tapped block still, so a robot with one arm can drive the screw.",
+   "passive": "The robot works on the block and puts everything back.",
+   "tasks": [],
+   "objects": [
+    "tapped-block",
+    "headless-screw"
+   ],
+   "print": "PETG, underside down, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "bench-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "Bin quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It is a wide tray with walls 20 mm high. The robot puts parts there that don't belong in the run.",
+   "passive": "The robot puts parts in it and takes them out again.",
+   "tasks": [],
+   "objects": [],
+   "print": "PETG, underside down, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "bin-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "Kit quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It has a nest for each peg and one for the long screw. The nests are 6 mm deep.",
+   "passive": "The robot takes a part from its nest and puts it back.",
+   "tasks": [],
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg",
+    "headless-screw"
+   ],
+   "print": "PETG, underside down, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "kit-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
+  },
+  {
+   "name": "Tool holder quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "Two sockets hold drivers upright, 60 mm apart. The robot fetches one, uses it and puts it back.",
+   "passive": "The robot takes a tool from it and puts it back.",
+   "tasks": [],
+   "objects": [],
+   "hardware": [
+    "Two ContactBench screwdrivers with a 5 mm square tip, made from ContactBench's own files"
+   ],
+   "print": "PETG, underside down, with supports under the step near the middle",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "tool-holder-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg"
+   ]
   }
  ],
  "inserts": [
@@ -1654,12 +1767,14 @@ const CATALOG = {
    ],
    "kept_in": [
     "driver-quadrant",
+    "tool-holder-quadrant",
     "tool-holder"
    ],
    "used_in": [
     "driver"
    ],
    "link": "https://jingyi-xiang.github.io/contactbench",
+   "licence_note": "See ContactBench's page",
    "get": "Make it from ContactBench's own files. We drew this picture from the sizes that they publish.",
    "id": "driver",
    "files": [

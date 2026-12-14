@@ -1,0 +1,14 @@
+name = "Bin quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It is a wide tray with walls 20 mm high. The robot puts parts there that don't belong in the run."
+passive = "The robot puts parts in it and takes them out again."
+tasks = []
+objects = []
+print = "PETG, underside down, with supports under the step near the middle"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

@@ -10,6 +10,9 @@ Commons Attribution 4.0 International licence (CC BY 4.0). You may share and ada
 including commercial use. When you do, credit "The MÖBIUS Authors", link to the licence, and say whether you
 changed them. There is NO WARRANTY, to the extent permitted by applicable law.
 
+A catalog entry can carry its own licence in its entry.toml, when it builds on someone else's design. That licence
+then applies to every file in the entry's folder, and the entry names the work that it builds on.
+
 The pictures show parts from other makers, such as goBILDA's channel and I2RT's YAM arm. This project doesn't
 include those makers' CAD files. Get them from the makers.
 

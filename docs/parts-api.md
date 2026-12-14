@@ -1,0 +1,189 @@
+# Parts: enroll, count, disenroll
+
+**This is a draft, version 0.1, to discuss.** Nothing here runs yet. It belongs to [the MÖBIUS API](api.md).
+
+A MÖBIUS runs for hours with nobody beside it. So it has to know which parts it owns, notice when one goes missing, and tell a person.
+
+![Enroll, census, disenroll, and the printed number](img/api-parts.png)
+
+## Three names
+
+| Name | Example | What it means |
+|---|---|---|
+| Object | `round-peg` | A design in the catalog, with the fingerprint of its exact shape |
+| Part | `round-peg-07` | One printed copy of that design. The number is printed on it. |
+| Tag | `04A2243B5C6180` | An NFC tag's own number, from its factory. Most parts hold two, so one of them usually faces a reader. |
+
+**Enrolling ties the three together.** After that, people, the log and the messages all say `round-peg-07`, and nobody has to handle a tag's number.
+
+## A part's life
+
+| State | What it means | What happens if it turns up on a belt |
+|---|---|---|
+| `ready` | It is enrolled and fit to use | MÖBIUS expects it if it belongs to this run, and tells you if it doesn't |
+| `lost` | It went missing, and nobody has found it yet | It becomes `ready` again, and MÖBIUS tells you |
+| `disenrolled` | A person took it out of the pool | MÖBIUS asks you to take it off |
+
+## Enroll a part
+
+```python
+part = cell.parts.enroll("round-peg", number=7, reader="corner_3")
+print(part.id, part.tags)          # round-peg-07 ['04A2243B5C6180', '04B91F3B5C6181']
+```
+
+1. **Say what it is:** the design, and the number printed on the part.
+2. **Hold it on the reader** and turn it slowly. The call waits until it has read every tag that the design lists.
+3. **MÖBIUS writes the record,** and the part is `ready`.
+
+```json
+{ "id": "round-peg-07", "object": "round-peg", "number": 7, "state": "ready",
+  "shape": "5b0c7e19a2d4", "tags": ["04A2243B5C6180", "04B91F3B5C6181"],
+  "enrolled": "2027-02-01T10:12:00Z", "note": "PETG, batch 3",
+  "passes": 0, "trials": 0, "successes": 0 }
+```
+
+MÖBIUS refuses in four cases, and the answer says why:
+
+| Case | Answer |
+|---|---|
+| The number is already in use, or belonged to a disenrolled part | `number_taken` |
+| A tag belongs to another part | `tag_taken`, with that part's name |
+| It read fewer tags than the design lists within 30 seconds | `tags_missing`, with the number that it read |
+| A run is going, and it isn't paused | `run_is_going` |
+
+**The record keeps the shape's fingerprint.** If the design changes later, MÖBIUS knows that this part is the old shape. A run that needs the new shape then
+refuses to start with it.
+
+**A tag can't tell MÖBIUS the part's shape.** The person who enrolls it says what it is, so check the design and the number before you confirm.
+
+## Count the parts
+
+The census compares the parts that should be on the belts with the parts that MÖBIUS sees. It needs two sensors that already sit together at corner 3:
+
+- **The tag reader gives names.** Every part on the belts passes it once in each lap.
+- **The light beam gives a count.** It sees a part even when no tag reads.
+
+```python
+c = cell.census()
+print(c.expected, c.seen, c.missing, c.strays)
+```
+
+```json
+{ "lap": 212, "expected": 6, "seen": 5,
+  "missing": [ { "part": "round-peg-07", "laps": 1.6, "last_seen": "corner_3", "time": "2027-02-03T14:06:58Z" } ],
+  "strays": [] }
+```
+
+- **It counts in laps, not seconds.** One lap is about 2.1 m of belt. The belts may slow down or stop for a pick, and the census waits with them.
+- **A part in the robot's hand isn't missing.** The count leaves out the trial's own part until the trial closes.
+- **Every run starts with a census.** The belts go round one and a half times, and the run starts only when the right parts are there and nothing else is. The log
+  then names each part, so the experiment file only has to say how many of each object it needs.
+
+## What MÖBIUS tells you
+
+| Code | What it saw | What it usually means | What the run does |
+|---|---|---|---|
+| `part_unread` | A part is one and a half laps late, and the count is right | Its tags face away, or one has failed | Goes on. After 3 laps it pauses. |
+| `part_missing` | A part is one and a half laps late, and the count is one short | It fell off, it is stuck, or the robot still holds it | Pauses after this trial |
+| `part_stray` | Something is on the belt that doesn't belong to this run | See the next table | Pauses after this trial |
+| `part_suspect` | One of a part's tags hasn't read for 50 laps, or the part fails far more often than its twins | It may be chipped or worn | Goes on |
+| `part_found` | A lost part is back | Someone put it back, or it came loose | Nothing |
+
+A stray comes with one of four reasons:
+
+| Reason | What to do |
+|---|---|
+| `unknown` | Nobody has enrolled it. Enroll it, or take it off. |
+| `disenrolled` | It is out of the pool. Take it off. |
+| `other_run` | It is enrolled, and this run doesn't use it. Take it off. |
+| `no_tag` | Something passes the beam in every lap, and no tag ever reads. Take it off and look at it. |
+
+**A jam is still a fault.** If a beam stays blocked, the belts stop at once, as [the main page](api.md#fault-messages) says. The census finds what a beam
+can't, such as a part on the floor.
+
+**Dropping a part is the robot's mistake.** If the trial's own part goes missing, the trial keeps its result, and only then does the run pause. A void trial
+would reward a robot that throws a part away.
+
+**`part_suspect` compares twins.** MÖBIUS compares a part only with other copies of the same shape, in the same task, and only after 20 trials each. The design is the same, so a
+clear difference points to the copy.
+
+### It reaches you
+
+Every message names the part, says where it was last seen, and tells you what to do. It also carries a picture from the overhead camera.
+
+```json
+{ "n": 2210, "run": "2027-02-03-001", "trial": 57, "time": "2027-02-03T14:07:44.010Z",
+  "kind": "warning", "data": { "code": "part_missing", "part": "round-peg-07", "object": "round-peg",
+  "last_seen": "corner_3", "laps": 1.6, "picture": "/runs/2027-02-03-001/pictures/2210.jpg",
+  "say": "Round peg 07 hasn't come back.",
+  "do": "Look on the floor by the robot and in its hand, then under the turntable. Put it on a belt, or mark it lost.",
+  "then": ["found", "lost"] } }
+```
+
+Read these from the event stream, or let MÖBIUS send them to your lab's chat:
+
+```toml
+[notify]
+webhook = "https://chat.example.org/hooks/robot-lab"
+on = ["fault", "parts", "ended"]
+```
+
+**The run waits for a person by default.** For a night run, the experiment file can say `when_missing = "go_on"`:
+
+```toml
+[census]
+when_missing = "go_on"     # or "wait", the default
+```
+
+The run then goes on while at least one copy of that object is left. The log marks those trials as `short`. They don't count on the scoreboard, because the
+test says how many parts ride the belts. A stray always makes the run wait.
+
+## Disenroll a part
+
+Do this when a part is damaged or worn, so it leaves the working pool.
+
+```python
+cell.parts.disenroll("round-peg-07", reason="damaged", note="chipped edge")
+```
+
+- **Reasons** are `damaged`, `worn`, `tag_failed` and `other`.
+- **MÖBIUS never forgets it.** The number and the tags stay tied to that part. If someone puts it back on a belt by mistake, MÖBIUS recognises it.
+- **The number isn't used again,** so an old log always points to the right part.
+- **`cell.parts.restore("round-peg-07")`** undoes a mistake.
+- **During a run,** MÖBIUS pauses after the trial and asks for another copy. Enroll one or take a `ready` one, and the run goes on. The log keeps the swap.
+
+## A number that people can see
+
+Each part has its two-digit number printed into one end. Nobody has printed or tested one yet.
+
+- **It is small and has the part's own colour.** The digits are 3 mm tall and 0.3 mm deep. A person can read them when they tilt the part to the light.
+- **It should be hard for a robot to see.** For the overhead camera, the number would be only about 6 pixels tall, with no change of colour. A wrist camera comes closer, so a test
+  has to show what it can read.
+- **It doesn't change the fit,** because it goes into the end and not into the sides.
+- **Train and test with different copies** if you want to be sure that a policy doesn't learn the numbers.
+
+Every copy needs its own number, so its print file differs in that one place. A small tool can write the files for `round-peg` 1 to 8 in one go.
+
+## Every call
+
+| Call | Request | What it does |
+|---|---|---|
+| `cell.parts.enroll(object, number, reader)` | `POST /parts` | Ties a design, a number and the tags together |
+| `cell.parts.list(state="ready")` | `GET /parts` | Lists the parts |
+| `cell.parts.get("round-peg-07")` | `GET /parts/round-peg-07` | Gives one part's record |
+| `cell.parts.at("corner_3")` | `GET /readers/corner_3/part` | Says which part is on a reader. Use it when you find one on the floor. |
+| `cell.parts.disenroll(id, reason)` | `POST /parts/{id}/disenroll` | Takes a part out of the pool |
+| `cell.parts.restore(id)` | `POST /parts/{id}/restore` | Puts it back |
+| `cell.parts.lost(id)` | `POST /parts/{id}/lost` | Says that nobody can find it. The run can then go on with another copy. |
+| `cell.census()` | `GET /census` | Compares the parts expected with the parts seen |
+
+**Only the experiment key can use these.** The robot can't enroll or disenroll a part, and it never learns a part's number or its tags. With `may_use = ["task", "events"]`, it learns
+only the object, such as `round-peg`.
+
+**The list of parts belongs to the MÖBIUS,** and it stays from one run to the next. Each run's log keeps its own copy.
+
+## Still to decide
+
+1. **How late is missing?** The draft says one and a half laps. A test with real tags should set it, because it depends on how often a reader misses a part.
+2. **Parts that touch.** The beam counts two touching parts as one. The test has to show whether both tags still read.
+3. **Finished pieces.** In the assembly task, two parts ride as one. The census then has to expect both tags and one count.

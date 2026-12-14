@@ -43,7 +43,7 @@ Copy the template into the matching folder in `catalog/`, then run the build.
 | The fixings match the blank | The pins, the hooked edge and the thumbscrew have to hold your plate. |
 | The plate stays inside its space | Nothing may touch the next quadrant, the chute's cover or the hand that reaches for the thumbscrew. |
 | The outer ring is flat underneath | Two rests hold the deck there when a robot pushes down. |
-| A part can drop into the chute | The part has to come back by itself. |
+| A part can drop into the chute | The part has to come back by itself. A plate that only holds things is closed there instead. |
 | It fits a 256 mm print bed | Most labs can then print it. |
 
 The check writes `check.json` and a line drawing into your folder. The build refuses a plate whose file changed after its check.
@@ -90,4 +90,4 @@ Emails.
 ## Licence
 
 You keep the credit for your plate. By adding it, you share it under CC BY 4.0, so other labs can print it and change it. Code that you add is under
-Apache 2.0. [AUTHORS](AUTHORS) says how to be listed as an author.
+Apache 2.0. If your plate builds on a design with stricter terms, put that licence in `entry.toml` and name the work with `based_on`. [AUTHORS](AUTHORS) says how to be listed as an author.

@@ -23,7 +23,8 @@ KNOWN = ("design", "estimated", "measured")
 BLANK = "blank"
 TEST = {"name": str, "summary": str, "quadrants": list, "objects": dict, "turning": str, "belt": dict, "time_limit_s": (int, float), "trials": int, "may_use": list, "tabletop": bool, "inserts": list, "tools": list, "facts": dict}
 NEEDS = ("quadrants", "objects", "turning", "belt", "time_limit_s", "trials", "may_use", "tabletop")
-TOP = {"schema", "name", "by", "runs_on", "use_test", "test", "robot", "machine", "seed"}
+TOP = {"schema", "name", "by", "runs_on", "use_test", "test", "robot", "machine", "seed", "notify", "census"}
+NOTIFY, WHEN_MISSING = ("fault", "parts", "ended"), ("wait", "go_on")
 ARM = {"id", "model", "gripper", "side", "base", "known"}
 CAMERA = {"id", "model", "on", "at", "look_at", "mount", "image", "fps", "fov_deg", "known"}
 
@@ -76,7 +77,13 @@ def pin_test(t, where, bad):
         if not (d / "entry.toml").exists():
             bad.append(f"{where}: no plate is called {plate!r}")
             continue
-        can = load(d / "entry.toml")["tasks"]
+        entry = load(d / "entry.toml")
+        if entry.get("passive"):                              # it only holds things, so it has no trials of its own
+            if "task" in q:
+                bad.append(f"{where}: quadrant {n}, {plate}, only holds things and has no task")
+            quadrants.append({"plate": plate, "shape": seen(d)})
+            continue
+        can = entry["tasks"]
         task = q.get("task") or (can[0] if len(can) == 1 else None)
         if task not in can:
             bad.append(f"{where}: quadrant {n}, {plate}, needs a task from {', '.join(can)}")
@@ -85,10 +92,10 @@ def pin_test(t, where, bad):
         if not steps:
             bad.append(f"{where}: the task {task} has no steps yet")
         quadrants.append({"plate": plate, "shape": seen(d), "task": task, "steps": [s["seen_by"] for s in steps]})
-    if all(q["plate"] == BLANK for q in quadrants):
-        bad.append(f"{where}: at least one quadrant needs a plate")
-    if quadrants and t["turning"] == "same" and quadrants[0]["plate"] == BLANK:
-        bad.append(f"{where}: the first quadrant stays in front, and it is blank")
+    if all("task" not in q for q in quadrants):
+        bad.append(f"{where}: at least one quadrant needs a plate with a task")
+    if quadrants and t["turning"] == "same" and "task" not in quadrants[0]:
+        bad.append(f"{where}: the first quadrant stays in front, and it has no task")
     objects = {}
     for o, n in t["objects"].items():
         d = ROOT / "catalog" / "objects" / o
@@ -99,7 +106,7 @@ def pin_test(t, where, bad):
         else:
             objects[o] = {"count": n, "shape": seen(d)}
     for q in quadrants:
-        if q["plate"] != BLANK and not set(load(ROOT / "catalog" / "plates" / q["plate"] / "entry.toml")["objects"]) & set(objects):
+        if "task" in q and not set(load(ROOT / "catalog" / "plates" / q["plate"] / "entry.toml")["objects"]) & set(objects):
             bad.append(f"{where}: none of these objects suits {q['plate']}")
     if t["turning"] not in TURNING:
         bad.append(f"{where}: turning is one of {', '.join(TURNING)}")
@@ -120,7 +127,7 @@ def pin_test(t, where, bad):
         if not isinstance(known_facts, dict) or not known_facts:
             bad.append(f"{where}: {part} needs at least one fact")
         if part.rpartition("-")[0] not in t["objects"]:
-            bad.append(f"{where}: {part} should be an object's name and a number, such as round-peg-1")
+            bad.append(f"{where}: {part} should be an object's name and a number, such as round-peg-07")
     if "ask" in t["may_use"] and "reader-insert" not in [x.get("id") for x in t.get("inserts", [])]:
         bad.append(f"{where}: the robot needs the reader-insert to ask about a part")
     for kind in ("inserts", "tools"):
@@ -185,6 +192,11 @@ def check(folder):
     if e.get("runs_on") not in ("real", "sim"):
         bad.append("runs_on is real or sim")
     bad += [f"{k} is missing" for k in ("name", "by") if not e.get(k)]
+    n, c = e.get("notify", {}), e.get("census", {})
+    if n and (set(n) != {"webhook", "on"} or not str(n["webhook"]).startswith("https://") or not n["on"] or set(n["on"]) - set(NOTIFY)):
+        bad.append(f"notify needs a webhook that starts with https://, and on, which lists {', '.join(NOTIFY)}")
+    if c and (set(c) != {"when_missing"} or c["when_missing"] not in WHEN_MISSING):
+        bad.append(f"census takes when_missing, which is one of {', '.join(WHEN_MISSING)}")
     if ("use_test" in e) == ("test" in e):
         bad.append("name a test from the catalog with use_test, or write your own under [test]")
         return bad, missing, None

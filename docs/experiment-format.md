@@ -41,7 +41,7 @@ tabletop = false
 
 | Setting | What it means |
 |---|---|
-| `quadrants` | Four places. The first faces the robot, and the rest go anticlockwise from above. Use `"blank"` for an empty one. Name the task when a plate has more than one. |
+| `quadrants` | Four places. The first faces the robot, and the rest go anticlockwise from above. Use `"blank"` for an empty one. A plate that only holds things takes a place and has no trials. Name the task when a plate has more than one. |
 | `objects` | How many of each object ride the belts |
 | `turning` | `"same"` keeps the first quadrant in front. `"in order"` and `"random"` change it each trial. `"robot"` lets the robot ask for each turn. |
 | `belt` | The speed of the belt while the robot picks, and the speed of the others, in mm/s. If the robot controls the belts, `rest_mm_s` is the top speed. |
@@ -50,12 +50,12 @@ tabletop = false
 | `inserts` | Inserts in the tabletop, each with its `id` from `catalog/inserts/` and its `slot` |
 | `tools` | Tools the robot may pick up, each with its `id` from `catalog/tools/` and its `place` |
 
-If the robot can ask about a part, fit the `reader-insert` and list what the robot may learn. Name each tagged part after its object, with a number:
+If the robot can ask about a part, fit the `reader-insert` and list what the robot may learn. Name each part as you [enrolled it](parts-api.md), by its object and its number:
 
 ```toml
 [test.facts]
-round-peg-1 = { goes_to = "lid-quadrant" }
-round-peg-2 = { goes_to = "shapes-quadrant", handle_with = "care" }
+round-peg-07 = { goes_to = "lid-quadrant" }
+round-peg-08 = { goes_to = "shapes-quadrant", handle_with = "care" }
 ```
 
 ## Each test has a code
@@ -95,6 +95,19 @@ known = "estimated"
 - **A wrist camera** names its arm in `on`. Its `at` and `look_at` are in the frame of that arm's last link, so they stay true when the arm moves.
 - **`known` says how you know a position.** The checker lists every position that nobody has measured.
 - **MÖBIUS's own camera isn't in the file,** because it stands in the same place on every MÖBIUS.
+
+## Messages and missing parts
+
+Two optional blocks at the top level say how MÖBIUS reaches you, and what a run does when [a part goes missing](parts-api.md#what-möbius-tells-you). They don't change the test's code.
+
+```toml
+[notify]
+webhook = "https://chat.example.org/hooks/robot-lab"
+on = ["fault", "parts", "ended"]
+
+[census]
+when_missing = "wait"      # or "go_on", for a night run
+```
 
 ## The lock
 
