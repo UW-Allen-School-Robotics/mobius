@@ -79,6 +79,27 @@
     <div class="legend" id="legend"></div>
     <div class="tablewrap"><table class="tasks" id="task-table"></table></div>
     <p class="fine">A task here gives you a score that is easier to compare. It does not give you the other benchmark's official score.</p>
+    <article class="pathcard novel" id="novel" aria-labelledby="novel-h">
+      <div class="catbar"><span class="pathtag">Not tested yet</span><button class="chip pause-all" type="button"></button></div>
+      <h3 id="novel-h">Novel MÖBIUS Tasks</h3>
+      <p class="muted">Most benchmarks give a policy one task, score it and stop for a reset. MÖBIUS resets itself and identifies every part, so it can test how a policy
+        explores, adapts and sets priorities over hundreds of trials in a row.</p>
+      <h4>The trapped maze</h4>
+      <p>A peg with a groove goes in through a hole of its own shape, and the maze holds it by the groove. The robot slides it to the hole where it falls through. When
+        the robot can't reach any farther, the turntable turns with the peg still inside. A script generates new mazes, for one shape or for up to three that cross.
+        The maze is designed in CAD, and nobody has printed it yet.</p>
+      <div class="films">
+        <figure class="film"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-single.webp" data-src="films/trapped-maze-single.mp4" aria-label="An animation of the trapped maze with one shape. A round peg slides along the lanes, the turntable turns twice, and the peg falls through the last hole."></video><figcaption><b>One shape.</b> The solution takes 18 steps and two quarter turns of the table.</figcaption></figure>
+        <figure class="film"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-cross.webp" data-src="films/trapped-maze-cross.mp4" aria-label="An animation of the trapped maze with three shapes. A round, a hexagon and a rectangle peg each follow their own way, and the ways cross."></video><figcaption><b>Three shapes.</b> Each peg has its own way through, and the ways cross.</figcaption></figure>
+      </div>
+      <h4>Four more concepts</h4>
+      <div class="concepts">
+        <figure><img src="img/novel-changing-rule.webp" width="880" height="550" loading="lazy" alt="Twelve tries in a row, each marked right or wrong. Halfway through, the hidden rule changes from orange parts to hexagons."><figcaption><b>The Changing Rule</b><span>A hidden rule decides which tries count. Then it changes, and nothing tells the robot. The score counts how many tries it needs to find the new rule.</span></figcaption></figure>
+        <figure><img src="img/novel-look-alikes.webp" width="880" height="550" loading="lazy" alt="Three parts that look the same. Inside, one is heavy, one is off-balance and one rattles."><figcaption><b>Look-Alikes</b><span>Parts look the same and differ inside. The robot has to lift, tilt or shake one to find out which hole it belongs in.</span></figcaption></figure>
+        <figure><img src="img/novel-rush.webp" width="880" height="550" loading="lazy" alt="Parts worth 1, 3 or 5 points ride round the belts. The robot takes the 5 and lets the 1 pass."><figcaption><b>The Rush</b><span>Parts arrive faster than the robot can handle them, and some are worth more. The robot chooses what to take and what to let pass.</span></figcaption></figure>
+        <figure><img src="img/novel-setter-solver.webp" width="880" height="550" loading="lazy" alt="Two robots on opposite sides of MÖBIUS. Each robot's parts ride round to the other."><figcaption><b>Setter and Solver</b><span>One robot sets a challenge that it has done itself, and the other has to solve it. Then they swap.</span></figcaption></figure>
+      </div>
+    </article>
   </section>
 
   <section class="panel" id="how" aria-labelledby="how-h">
