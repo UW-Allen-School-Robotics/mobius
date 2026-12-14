@@ -57,6 +57,12 @@ def test_messages_and_missing_parts(extra, fine, tmp_path):
     assert not fine or pinned["test_code"] == x.code(pin()[0])
 
 
+def test_the_reader_can_sit_on_the_turntable():
+    ask = dict(may_use=["task", "ask"], facts={"round-peg-07": {"goes_to": "fmb-quadrant"}})
+    assert pin(quadrants=["fmb-quadrant", "reader-quadrant", "blank", "blank"], **ask)[0]
+    assert pin(**ask)[0] is None
+
+
 def test_our_own_setup_is_valid():
     bad, missing, pinned = x.check(OURS.parent)
     assert not bad and pinned["test_code"] == x.code(pin()[0])

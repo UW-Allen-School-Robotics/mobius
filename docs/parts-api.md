@@ -192,15 +192,16 @@ cell.parts.disenroll("round-peg-07", reason="damaged", note="chipped edge")
 
 ## A number that people can see
 
-Each part has its two-digit number printed into one end. Nobody has printed or tested one yet.
+Each part has its two-digit number printed into its top end. The numbers are in CAD for all eight objects, and nobody has printed one yet.
 
-- **It is small and has the part's own colour.** The digits are 3 mm tall and 0.3 mm deep. A person can read them when they tilt the part to the light.
-- **It should be hard for a robot to see.** For the overhead camera, the number would be only about 6 pixels tall, with no change of colour. A wrist camera comes closer, so a test
+- **It is small and has the part's own colour.** The digits are 4 mm tall and 0.4 mm deep. A person can read them when they tilt the part to the light.
+- **A line under the number shows which way is up,** so nobody reads 06 as 90.
+- **It should be hard for a robot to see.** For the overhead camera, the number would be only about 8 pixels tall, with no change of colour. A wrist camera comes closer, so a test
   has to show what it can read.
 - **It doesn't change the fit,** because it goes into the end and not into the sides.
 - **Train and test with different copies** if you want to be sure that a policy doesn't learn the numbers.
 
-Every copy needs its own number, so its print file differs in that one place. A small tool can write the files for `round-peg` 1 to 8 in one go.
+Every copy needs its own number, so its print file differs in that one place. The catalog's files stay plain, so the test codes don't change.
 
 ## Every call
 

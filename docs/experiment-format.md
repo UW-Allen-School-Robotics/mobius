@@ -50,7 +50,7 @@ tabletop = false
 | `inserts` | Inserts in the tabletop, each with its `id` from `catalog/inserts/` and its `slot` |
 | `tools` | Tools the robot may pick up, each with its `id` from `catalog/tools/` and its `place` |
 
-If the robot can ask about a part, fit the `reader-insert` and list what the robot may learn. Name each part as you [enrolled it](parts-api.md), by its object and its number:
+If the robot can ask about a part, fit the `reader-quadrant` or the `reader-insert` and list what the robot may learn. Name each part as you [enrolled it](parts-api.md), by its object and its number:
 
 ```toml
 [test.facts]
