@@ -279,7 +279,7 @@ const CATALOG = {
     "trials": 12,
     "successes": 12,
     "arm_height_mm": 250,
-    "date": "2026-12-13"
+    "date": "2026-12-14"
    },
    "id": "drop-through",
    "clip": [
@@ -332,7 +332,7 @@ const CATALOG = {
     "trials": 12,
     "successes": 12,
     "arm_height_mm": 250,
-    "date": "2026-12-13"
+    "date": "2026-12-14"
    },
    "id": "fmb-insertion",
    "clip": [

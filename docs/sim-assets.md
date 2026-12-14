@@ -6,6 +6,12 @@ one geometry.
 The models use the Personal Robotics Lab's [asset_manager](https://github.com/personalrobotics/asset_manager) format. Each one is a folder with a MuJoCo
 file and a `meta.yaml`.
 
+```sh
+pip install "mobius_assets[sim] @ git+https://github.com/UW-Allen-School-Robotics/mobius"
+```
+
+Leave out `[sim]` if you only want the files. Add `@` and a commit to the end of the address to stay on one version.
+
 ```python
 import mujoco
 from asset_manager import AssetManager

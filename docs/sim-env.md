@@ -11,13 +11,23 @@ Run a policy on a MÖBIUS task without the hardware. The simulation gives out tr
 | `mobius/fmb-insertion-v0` | `fmb-quadrant` | Put a peg through a hole 50 mm deep |
 | `mobius/drop-through-v0` | `shapes-quadrant` | Put a peg through a hole 10 or 24 mm deep |
 
+## Install
+
+You need Python 3.11 or later.
+
+```sh
+pip install "mobius_assets[sim] @ git+https://github.com/UW-Allen-School-Robotics/mobius"
+```
+
+This installs the pegs, the plates, the arm and both environments.
+
 ## Run one trial
 
 ```python
 import gymnasium as gym
 import mobius_sim
 
-env = gym.make("mobius/fmb-insertion-v0", robot=mobius_sim.yam_bench(), object="hexagon-peg")
+env = gym.make("mobius/fmb-insertion-v0", robot=mobius_sim.yam(), object="hexagon-peg")
 observation, info = env.reset(seed=0)
 print(info["trial"]["instruction"])              # Put the hexagon peg through its hole.
 observation, reward, terminated, truncated, info = env.step(env.action_space.sample())
@@ -36,9 +46,11 @@ observation, reward, terminated, truncated, info = env.step(env.action_space.sam
 ## Run a set of trials
 
 ```python
-from mobius_sim import SimCell, yam_bench
+from mobius_sim import SimCell, yam
+from mobius_sim.scripted import ScriptedInsert       # or your own policy
 
-cell = SimCell(yam_bench(), trials=20, seed=7, log="events.jsonl")
+cell = SimCell(yam(), trials=20, seed=7, log="events.jsonl")
+policy = ScriptedInsert(cell.env)
 while trial := cell.next_trial():
     policy.reset(trial.task, trial.object)
     while trial.running:
@@ -66,7 +78,7 @@ because it can tell whether the robot still holds the peg. A held peg ends as `t
 - **Only the front quadrant is there.** The other three, the fence, the chute and the camera post are missing.
 - **Nobody has compared it with a real MÖBIUS.** Friction, mass and the arm's gains are estimates, so a score here doesn't predict a score on hardware.
 - **No learned policy has run on it yet.** `mobius_sim.scripted` is a scripted policy that reads the peg's true place. It shows that the task can be
-  done, and its score isn't a baseline. It succeeded in 24 of 24 trials with the arm at 250 mm, 12 on each plate.
+  done, and its score isn't a baseline. It succeeded in 24 of 24 trials, 12 on each plate.
 
 ## Record demonstrations
 
@@ -78,15 +90,23 @@ uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/r
 uv run --python 3.12 --group dev --with "lerobot[dataset]==0.7.1" python tools/record_demos.py demos/fmb --check
 ```
 
+- **Add recoveries.** `--recoveries` starts with the held peg in a wrong place: 4 to 20 mm to a side, turned, leaning, or pressed on the plate. It
+  records only the correction, so a policy never learns the mistake. Record them into their own folder.
 - **Train with both cameras.** The wrist camera can't see the peg when a trial starts, and the script goes straight to it. The overhead camera needs
   `may_use=("task", "camera")`, so say so beside the score.
-- **Evaluate with seeds under a million.** The demonstrations use seeds from a million up.
+- **Evaluate with seeds under a million.** The demonstrations use seeds from a million up, and the recoveries from two million up.
 
 ## Robots
 
-**You need an arm's model to run a trial.** `yam_bench()` is our YAM, and its model isn't public yet. If you have a MuJoCo file of the YAM with the same
-names, set `MOBIUS_YAM_XML` to its path. The [pegs and plates](sim-assets.md) load without any arm. To use another arm, describe it with
-`mobius_sim.Robot`: its MuJoCo file, its joints, its gripper, its gains and where it stands.
+`yam()` is the I2RT YAM with its `linear_4310` gripper and a RealSense D405 on the wrist. The model comes from
+[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/main/i2rt_yam) under the MIT licence, and it installs with this package. It
+stands where [our setup](../experiments/two-yam-arms/experiment.toml) puts the left arm.
+
+The gains are the model's own, so the arm gives way by 1 to 2 mm under a load. The holes have 1.5 mm of clearance, so a policy has to correct for it.
+
+To use another arm, describe it with `mobius_sim.Robot`: its MuJoCo file, its joints, its gripper and where it stands.
+
+## Work on the simulation
 
 ```sh
 uv run --python 3.12 --group dev python tools/run_scripted.py --trials 6

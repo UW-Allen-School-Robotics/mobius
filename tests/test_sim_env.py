@@ -1,23 +1,20 @@
 """The episode environment starts the same way for the same seed, and scores every outcome as docs/api.md says.
 
-    MOBIUS_YAM_XML=<a MuJoCo file of the YAM> uv run --python 3.12 --group dev pytest tests/test_sim_env.py
+    uv run --python 3.12 --group dev pytest tests/test_sim_env.py
 """
 import json
-import os
 
 import gymnasium as gym
 import numpy as np
 import pytest
 
 import mobius_sim
-from mobius_sim import InsertionEnv, SimCell, yam_bench
-from mobius_sim.scripted import ScriptedInsert
-
-pytestmark = pytest.mark.skipif(not os.environ.get("MOBIUS_YAM_XML"), reason="MOBIUS_YAM_XML isn't set")
+from mobius_sim import InsertionEnv, SimCell, yam
+from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery
 
 
 def make(**k):
-    return InsertionEnv(yam_bench(), cameras=False, **k)
+    return InsertionEnv(yam(), cameras=False, **k)
 
 
 def put(env, xyz, quat=(1, 0, 0, 0)):
@@ -37,6 +34,15 @@ def wait(env, seconds=2.0):
 
 def hole(env, gate):
     return np.array(env.judge.gates[gate]["top"]) + [0, 0, 0.284]
+
+
+def test_the_tool_closes_along_x_and_points_along_z():
+    env = make()
+    env.reset(seed=0)
+    r = env.d.site("robot/fingertips").xmat.reshape(3, 3)
+    apart = r.T @ (env.d.geom("robot/left_pad").xpos - env.d.geom("robot/right_pad").xpos)
+    assert abs(apart[0]) > 0.09 and np.abs(apart[1:]).max() < 1e-3
+    assert (r.T @ (env.d.site("robot/fingertips").xpos - env.d.geom("robot/left_pad").xpos))[2] > 0
 
 
 def test_the_holes_have_the_apis_names():
@@ -128,14 +134,30 @@ def test_a_lifted_peg_counts_as_the_first_step():
     assert env.judge.events[-1]["data"]["steps_done"] == 1
 
 
+@pytest.mark.parametrize("peg", ["round-peg", "hexagon-peg", "rectangle-peg"])
+def test_a_recovery_starts_off_target_and_ends_in_the_hole(peg):
+    env = make(object=peg)
+    env.reset(seed=5)
+    policy = ScriptedRecovery(env)
+    policy.reset(rng=np.random.default_rng(5))
+    started = None
+    while env.judge.outcome is None:
+        action = policy.act()
+        if policy.correcting and started is None:
+            started = env.d.xpos[env.part] - env.target
+            assert env.judge.picked and env.held()
+        env.step(action)
+    assert np.hypot(*started[:2]) > 0.003 and env.judge.outcome == "success"
+
+
 def test_the_robot_gets_only_what_the_experiment_allows():
-    assert list(InsertionEnv(yam_bench()).cameras) == ["wrist"]
-    assert list(InsertionEnv(yam_bench(), may_use=("task", "camera")).cameras) == ["wrist", "overhead"]
+    assert list(InsertionEnv(yam()).cameras) == ["wrist"]
+    assert list(InsertionEnv(yam(), may_use=("task", "camera")).cameras) == ["wrist", "overhead"]
 
 
 def test_the_trial_loop_from_the_api(tmp_path):
     log = tmp_path / "log.jsonl"
-    cell = SimCell(yam_bench(), trials=3, seed=1, cameras=False, log=log)
+    cell = SimCell(yam(), trials=3, seed=1, cameras=False, log=log)
     policy = ScriptedInsert(cell.env)
     seen = []
     while trial := cell.next_trial():
@@ -159,5 +181,5 @@ def test_the_trial_loop_from_the_api(tmp_path):
 @pytest.mark.parametrize("name", ["mobius/fmb-insertion-v0", "mobius/drop-through-v0"])
 def test_gymnasium_accepts_the_environment(name):
     from gymnasium.utils.env_checker import check_env
-    env = gym.make(name, robot=mobius_sim.yam_bench(), image_size=(96, 128))
+    env = gym.make(name, robot=mobius_sim.yam(), image_size=(96, 128))
     check_env(env.unwrapped, skip_render_check=True)
