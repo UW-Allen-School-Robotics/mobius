@@ -2707,9 +2707,9 @@ const CATALOG = {
     },
     {
      "qty": 1,
-     "name": "Limit switch",
-     "detail": "M5Stack Unit Limit. It shows that the deck is locked.",
-     "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U145/16679758"
+     "name": "Lever switch",
+     "detail": "Pololu 1402. It shows that the deck is locked.",
+     "link": "https://www.pololu.com/product/1402"
     }
    ]
   },
@@ -2737,13 +2737,13 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "M5Stack Unit PbHub v1.1",
-     "detail": "It connects the roller sensors, the limit switch and the status light.",
+     "detail": "It connects the roller sensors and the status light.",
      "link": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1"
     },
     {
-     "qty": 12,
+     "qty": 11,
      "name": "Grove cable",
-     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, three of 1 m and four of 2 m.",
+     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, two of 1 m and four of 2 m.",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064"
     },
     {

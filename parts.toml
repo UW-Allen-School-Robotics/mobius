@@ -50,7 +50,7 @@ parts = [
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
   { qty = 10, name = "Glass capsule NFC tag, 2 × 12 mm", detail = "NTAG216. The tapped block takes one, and the short screw takes two." },
-  { qty = 1, name = "Limit switch", detail = "M5Stack Unit Limit. It shows that the deck is locked.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U145/16679758" },
+  { qty = 1, name = "Lever switch", detail = "Pololu 1402. It shows that the deck is locked.", link = "https://www.pololu.com/product/1402" },
 ]
 
 [[group]]
@@ -59,8 +59,8 @@ parts = [
   { qty = 1, name = "M5Stack StamPLC", detail = "The controller. It runs the belts, the turntable and the sensors.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381" },
   { qty = 1, name = "M5Stack Unit 8Servos2-I2C", detail = "It drives the belts' controllers and the two servos.", link = "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C" },
   { qty = 1, name = "M5Stack Unit PaHub v2.1", detail = "One port for each tag reader", link = "https://docs.m5stack.com/en/unit/Unit_PaHub_v2.1" },
-  { qty = 1, name = "M5Stack Unit PbHub v1.1", detail = "It connects the roller sensors, the limit switch and the status light.", link = "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" },
-  { qty = 12, name = "Grove cable", detail = "M5Stack. Two of 0.2 m, three of 0.5 m, three of 1 m and four of 2 m.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064" },
+  { qty = 1, name = "M5Stack Unit PbHub v1.1", detail = "It connects the roller sensors and the status light.", link = "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" },
+  { qty = 11, name = "Grove cable", detail = "M5Stack. Two of 0.2 m, three of 0.5 m, two of 1 m and four of 2 m.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064" },
   { qty = 1, name = "Status light", detail = "M5Stack Unit NeoHEX. It shows ready, moving and fault.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" },
   { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
   { qty = 1, name = "7-inch touch screen", detail = "Raspberry Pi Touch Display 2", link = "https://www.raspberrypi.com/products/touch-display-2/" },
