@@ -132,6 +132,32 @@ def main():
         bad += [f"{where}: {f} does not exist" for f in e.get("extra_files", []) if not (d / f).exists()]
         files = [f for f in ("plate.step", "plate_print.stl", "plate.svg", *e.get("extra_files", [])) if (d / f).exists()]
         plates.append(e | dict(id=d.name, files=files))
+    tools = []
+    for p in sorted((ROOT / "catalog" / "tools").glob("*/entry.toml")):
+        d, e = p.parent, load(p)
+        where = f"tools/{d.name}"
+        bad += [f"{where}: {key} is missing" for key in ("name", "by", "summary", "size", "kept_in", "used_in", "link", "get") if key not in e]
+        bad += [f"{where}: no task is called {t!r}" for t in e.get("used_in", []) if t not in known]
+        if not (d / "tool.svg").exists():
+            bad.append(f"{where}: tool.svg does not exist")
+        tools.append(e | dict(id=d.name, files=["tool.svg"]))
+    inserts = []
+    for p in sorted((ROOT / "catalog" / "inserts").glob("*/entry.toml")):
+        d, e = p.parent, load(p)
+        where = f"inserts/{d.name}"
+        common(d, e, where, ("name", "standard", "by", "summary", "objects", "tools", "print", "license", "status"))
+        bad += [f"{where}: no object is called {o!r}" for o in e.get("objects", []) if o not in things]
+        bad += [f"{where}: no tool is called {t!r}" for t in e.get("tools", []) if t not in {x["id"] for x in tools}]
+        c = checked(d, where, "insert.step", "check_insert.py")
+        if c is None:
+            continue
+        if not c["ok"] or c["standard"] != e.get("standard"):
+            bad.append(f"{where}: the insert did not pass the fit check for standard {e.get('standard')}")
+        bad += [f"{where}: {f} does not exist" for f in e.get("extra_files", []) if not (d / f).exists()]
+        inserts.append(e | dict(id=d.name, files=[f for f in ("insert.step", "insert_print.stl", "insert.svg", *e.get("extra_files", [])) if (d / f).exists()]))
+    inserts.sort(key=lambda e: (e["id"] != "blank-insert", e["name"]))
+    homes = {x["id"] for x in plates + inserts}
+    bad += [f"tools/{t['id']}: nothing is called {k!r}" for t in tools for k in t.get("kept_in", []) if k not in homes]
     order = {t["id"]: t.get("order", 99) for t in tasks}
     plates.sort(key=lambda e: min([order.get(t, 99) for t in e.get("tasks", [])] or [99]))
     boards = []
@@ -165,13 +191,13 @@ def main():
                 bad.append(f"parts.toml, {g['name']}: a part needs a name and a whole qty")
     if bad:
         sys.exit("\n".join(bad))
-    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, levers=levers, tasks=tasks, plates=plates, objects=objects, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
+    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, levers=levers, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text() != text:
             sys.exit("site/catalog.js is out of date. Run build.py.")
     else:
         OUT.write_text(text)
-        for kind, items in (("plates", plates), ("objects", objects)):
+        for kind, items in (("plates", plates), ("inserts", inserts), ("objects", objects), ("tools", tools)):
             served = ROOT / "site" / "files" / kind
             shutil.rmtree(served, ignore_errors=True)
             for e in items:
@@ -185,7 +211,7 @@ def main():
             (served / f"{k}.svg").write_text(svg)
         for s in setups:
             shutil.copy(ROOT / "experiments" / s["id"] / "experiment.toml", served / f"{s['id']}.toml")
-    print(f"{len(tasks)} tasks, {len(plates)} plates, {len(objects)} objects, {len(levers)} levers, {len(boards)} tests, {len(setups)} setups, {len(rows)} runs and {sum(len(g['parts']) for g in parts)} parts pass")
+    print(f"{len(tasks)} tasks, {len(plates)} plates, {len(inserts)} inserts, {len(objects)} objects, {len(tools)} tools, {len(levers)} levers, {len(boards)} tests, {len(setups)} setups, {len(rows)} runs and {sum(len(g['parts']) for g in parts)} parts pass")
 
 
 if __name__ == "__main__":

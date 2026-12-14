@@ -26,6 +26,16 @@ A task plate is the part of the turntable that your robot works on. It is either
    uv run --python 3.12 python build.py
    ```
 
+## Add an insert, an object or a tool
+
+| What | Template | Check |
+|---|---|---|
+| Insert, for the optional tabletop | `templates/insert/` | `tools/check_insert.py`, against [docs/insert-standard.md](docs/insert-standard.md) |
+| Object, which rides the belts | `templates/object/` | `tools/check_object.py` |
+| Tool, which goes back to its place | `templates/tool/` | None. Add a line drawing and say where to get it. |
+
+Copy the template into the matching folder in `catalog/`, then run the build.
+
 ## What the fit check looks at
 
 | Check | Why |

@@ -1,0 +1,12 @@
+name = "Kit tray"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It has a nest for each peg and one for the screw. Each peg fits only its own nest."
+objects = ["round-peg", "hexagon-peg", "rectangle-peg", "headless-screw"]
+tools = []
+print = "PETG, flat"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

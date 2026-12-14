@@ -1,0 +1,14 @@
+name = "Control panel"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It has three lit buttons, a slider and a knob. MÖBIUS reads every press, slide and turn."
+objects = []
+tools = []
+hardware = ["Three 24 mm arcade buttons, Adafruit 3429", "One 75 mm slide potentiometer, Adafruit 4219", "One 10 kΩ potentiometer, Adafruit 562"]
+extra_files = ["knob.step", "knob_print.stl", "strap.step", "strap_print.stl"]
+print = "PETG, flat, with its top face on the bed"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

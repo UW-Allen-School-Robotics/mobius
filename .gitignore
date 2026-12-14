@@ -3,5 +3,7 @@ __pycache__/
 .pytest_cache/
 site/files/plates/
 site/files/objects/
+site/files/inserts/
+site/files/tools/
 out/
 site/files/setups/

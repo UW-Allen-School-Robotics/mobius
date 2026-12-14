@@ -1,0 +1,16 @@
+# Copy this folder to catalog/inserts/<your-insert>/ and put your CAD beside it as insert.step. Start from site/files/blank-insert.step.
+name = "My insert"
+standard = 1
+by = "Your name or your lab"
+summary = "What it does, in one or two sentences."
+objects = []                       # the objects it holds, from catalog/objects
+tools = []                         # the tools it holds, from catalog/tools
+# hardware = ["Screws and other parts to buy"]
+# extra_files = ["lid.step", "lid_print.stl"]
+# lifts_by = "If it has no finger notch: how a hand takes it out."
+print = "The plastic and which way up"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"                      # cad, built or tested
+proof = "check.json"

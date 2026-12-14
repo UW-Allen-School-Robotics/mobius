@@ -1,0 +1,12 @@
+name = "Tool holder"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "It holds two drivers upright. The robot fetches one, uses it and puts it back."
+objects = []
+tools = ["driver"]
+print = "PETG, flat"
+license = "CC-BY-4.0"
+
+[status]
+level = "cad"
+proof = "check.json"

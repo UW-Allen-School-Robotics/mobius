@@ -18,10 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA, STANDARD = "mobius-experiment/1", 1
 TURNING = {"same": "the first quadrant stays in front", "random": "a random quadrant each trial", "in order": "the next quadrant each trial", "robot": "the robot asks for each turn"}
-MAY_USE = ("task", "camera", "events", "table", "belts")
+MAY_USE = ("task", "camera", "events", "table", "belts", "ask")
 KNOWN = ("design", "estimated", "measured")
 BLANK = "blank"
-TEST = {"name": str, "summary": str, "quadrants": list, "objects": dict, "turning": str, "belt": dict, "time_limit_s": (int, float), "trials": int, "may_use": list, "tabletop": bool, "inserts": list, "tools": list}
+TEST = {"name": str, "summary": str, "quadrants": list, "objects": dict, "turning": str, "belt": dict, "time_limit_s": (int, float), "trials": int, "may_use": list, "tabletop": bool, "inserts": list, "tools": list, "facts": dict}
 NEEDS = ("quadrants", "objects", "turning", "belt", "time_limit_s", "trials", "may_use", "tabletop")
 TOP = {"schema", "name", "by", "runs_on", "use_test", "test", "robot", "machine", "seed"}
 ARM = {"id", "model", "gripper", "side", "base", "known"}
@@ -113,12 +113,23 @@ def pin_test(t, where, bad):
         bad.append(f"{where}: the time limit and the number of trials are more than zero")
     if t.get("inserts") and not t["tabletop"]:
         bad.append(f"{where}: an insert needs the tabletop")
+    facts = t.get("facts", {})
+    if ("ask" in t["may_use"]) != bool(facts):
+        bad.append(f"{where}: \"ask\" in may_use and [test.facts] go together")
+    for part, known_facts in facts.items():
+        if not isinstance(known_facts, dict) or not known_facts:
+            bad.append(f"{where}: {part} needs at least one fact")
+        if part.rpartition("-")[0] not in t["objects"]:
+            bad.append(f"{where}: {part} should be an object's name and a number, such as round-peg-1")
+    if "ask" in t["may_use"] and "reader-insert" not in [x.get("id") for x in t.get("inserts", [])]:
+        bad.append(f"{where}: the robot needs the reader-insert to ask about a part")
     for kind in ("inserts", "tools"):
         bad += [f"{where}: no {kind[:-1]} is called {x.get('id')!r}" for x in t.get(kind, []) if not (ROOT / "catalog" / kind / str(x.get("id")) / "entry.toml").exists()]
     if bad:
         return None
-    return dict(standard=STANDARD, quadrants=quadrants, objects=objects, turning=t["turning"], belt={k: float(v) for k, v in t["belt"].items()}, time_limit_s=float(t["time_limit_s"]),
-                trials=t["trials"], may_use=sorted(t["may_use"]), tabletop=t["tabletop"], inserts=t.get("inserts", []), tools=t.get("tools", []))
+    pinned = dict(standard=STANDARD, quadrants=quadrants, objects=objects, turning=t["turning"], belt={k: float(v) for k, v in t["belt"].items()}, time_limit_s=float(t["time_limit_s"]),
+                trials=t["trials"], may_use=sorted(t["may_use"]), tabletop=t["tabletop"], inserts=[x | dict(shape=seen(ROOT / "catalog" / "inserts" / x["id"])) for x in t.get("inserts", [])], tools=t.get("tools", []))
+    return pinned | (dict(facts=facts) if facts else {})       # a test without facts keeps the code it always had
 
 
 def check_robot(r, bad, missing):

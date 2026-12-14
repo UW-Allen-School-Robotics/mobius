@@ -189,6 +189,26 @@ const CATALOG = {
    ]
   },
   {
+   "id": "knowledge",
+   "group": "run",
+   "name": "Knowledge",
+   "question": "What does the robot know about a part?",
+   "settings": [
+    {
+     "id": "told",
+     "name": "Everything"
+    },
+    {
+     "id": "ask",
+     "name": "It can ask the reader"
+    },
+    {
+     "id": "task",
+     "name": "The task alone"
+    }
+   ]
+  },
+  {
    "id": "tool",
    "group": "run",
    "name": "Tool",
@@ -1178,6 +1198,222 @@ const CATALOG = {
    ]
   }
  ],
+ "inserts": [
+  {
+   "name": "Blank insert",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It covers a cut-out and sits level with the tabletop. Start your own design from it.",
+   "objects": [],
+   "tools": [],
+   "print": "PETG, flat",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "blank-insert",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  },
+  {
+   "name": "Bench",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It holds the tapped block still, so a robot with one arm can drive the screw.",
+   "objects": [
+    "tapped-block",
+    "headless-screw"
+   ],
+   "tools": [],
+   "print": "PETG, flat",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "bench-insert",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  },
+  {
+   "name": "Bin",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It is a tray 40 mm deep. The robot puts parts there that don't belong in the run.",
+   "objects": [],
+   "tools": [],
+   "lifts_by": "Pinch one of its walls and lift.",
+   "print": "PETG, upright, with supports under the rim",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "bin",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  },
+  {
+   "name": "Control panel",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It has three lit buttons, a slider and a knob. MÖBIUS reads every press, slide and turn.",
+   "objects": [],
+   "tools": [],
+   "hardware": [
+    "Three 24 mm arcade buttons, Adafruit 3429",
+    "One 75 mm slide potentiometer, Adafruit 4219",
+    "One 10 kΩ potentiometer, Adafruit 562"
+   ],
+   "extra_files": [
+    "knob.step",
+    "knob_print.stl",
+    "strap.step",
+    "strap_print.stl"
+   ],
+   "print": "PETG, flat, with its top face on the bed",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "control-panel",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg",
+    "knob.step",
+    "knob_print.stl",
+    "strap.step",
+    "strap_print.stl"
+   ]
+  },
+  {
+   "name": "Kit tray",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It has a nest for each peg and one for the screw. Each peg fits only its own nest.",
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg",
+    "headless-screw"
+   ],
+   "tools": [],
+   "print": "PETG, flat",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "kit-tray",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  },
+  {
+   "name": "PRISM mount",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It clamps a PRISM to the tabletop. PRISM is an open motor that can feel like a valve, a door handle or a knob.",
+   "objects": [],
+   "tools": [],
+   "hardware": [
+    "One PRISM",
+    "Four M4 × 45 cap screws, washers and wing nuts",
+    "Two printed clamp bars"
+   ],
+   "extra_files": [
+    "bar.step",
+    "bar_print.stl"
+   ],
+   "print": "PETG, flat",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "prism-mount",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg",
+    "bar.step",
+    "bar_print.stl"
+   ]
+  },
+  {
+   "name": "Reader",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "The robot holds a part against it and learns what the experiment lets it know. Two parts can look the same and still belong in different places.",
+   "objects": [
+    "round-peg",
+    "hexagon-peg",
+    "rectangle-peg",
+    "headless-screw",
+    "short-screw",
+    "tapped-block"
+   ],
+   "tools": [],
+   "hardware": [
+    "One M5Stack Unit NFC with its Grove cable",
+    "Two M3 × 8 screws"
+   ],
+   "extra_files": [
+    "cap.step",
+    "cap_print.stl"
+   ],
+   "print": "PETG",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "reader-insert",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg",
+    "cap.step",
+    "cap_print.stl"
+   ]
+  },
+  {
+   "name": "Tool holder",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "It holds two drivers upright. The robot fetches one, uses it and puts it back.",
+   "objects": [],
+   "tools": [
+    "driver"
+   ],
+   "print": "PETG, flat",
+   "license": "CC-BY-4.0",
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "tool-holder",
+   "files": [
+    "insert.step",
+    "insert_print.stl",
+    "insert.svg"
+   ]
+  }
+ ],
  "objects": [
   {
    "name": "Headless screw",
@@ -1403,6 +1639,31 @@ const CATALOG = {
     "object_print.stl",
     "object.svg",
     "tags.webp"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "Screwdriver",
+   "by": "ContactBench",
+   "summary": "It has a 5 mm square tip that fits the short screw's socket. Using ContactBench's own driver makes scores easier to compare.",
+   "size": [
+    125,
+    12,
+    12
+   ],
+   "kept_in": [
+    "driver-quadrant",
+    "tool-holder"
+   ],
+   "used_in": [
+    "driver"
+   ],
+   "link": "https://jingyi-xiang.github.io/contactbench",
+   "get": "Make it from ContactBench's own files. We drew this picture from the sizes that they publish.",
+   "id": "driver",
+   "files": [
+    "tool.svg"
    ]
   }
  ],
