@@ -104,6 +104,10 @@ can't, such as a part on the floor.
 **Dropping a part is the robot's mistake.** If the trial's own part goes missing, the trial keeps its result, and only then does the run pause. A void trial
 would reward a robot that throws a part away.
 
+**This also watches a robot that drives.** A mobile robot can pick a part on one side, drive round and do its task on the other. A success puts the part
+back on the belts, and so does a drop onto them, and the reader then names it again. If the trial closes and the part doesn't come back, the robot most likely dropped it on the way. `part_missing` then tells you to
+look along the route.
+
 **`part_suspect` compares twins.** MÖBIUS compares a part only with other copies of the same shape, in the same task, and only after 20 trials each. The design is the same, so a
 clear difference points to the copy.
 
