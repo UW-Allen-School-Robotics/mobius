@@ -1,0 +1,10 @@
+name = "Grooved rectangle peg"
+by = "The MÖBIUS Authors"
+summary = "It is the plain rectangle peg, 32.4 × 20.9 mm, with a groove 6.4 mm high round its middle. The maze holds it by the groove."
+print = "PETG, standing up, with support in the groove"
+license = "CC-BY-4.0"
+tags = { flat = 2, capsule = 0 }            # NFC tags inside it, one on each side of the groove
+
+[status]
+level = "cad"
+proof = "check.json"

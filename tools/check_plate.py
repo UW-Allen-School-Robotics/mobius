@@ -19,6 +19,7 @@ import cadquery as cq
 ROOT = Path(__file__).resolve().parent.parent
 STANDARD = 1
 S = dict(radius=195.0, thick=10.0, inner=120.0, high=100.0, ring=188.0, hole_x=-154.0, hole_y=(48.0, 0.0, -48.0), slot=44.0, sleeve_y=(-70.0, 22.0), sleeve=14.0, bed=256.0, part=60.0)
+HUB = dict(top=4.0, reach=126.5, mast=21.5, pin=(100.0, 40.0), pin_d=6.0, pin_up=3.5, screw=45.0, screw_d=4.0, screw_up=5.0)    # what a deck meets when it replaces the raised middle
 SLIP = 5.0                                                        # mm³: what two CAD kernels may disagree about
 
 
@@ -74,9 +75,20 @@ def sector(z0, z1):
     return tube(0, r, z0, z1).intersect(tri)
 
 
-def check(path, kind, way_in=None, passive=None):
+def on_the_hub(s):
+    """What is wrong with a deck that replaces the raised middle: (what the mast, the pins and the screws would hit, what would reach into the hub plate), in mm³."""
+    rod = lambda x, y, z0, z1, d: cq.Solid.makeCylinder(d / 2, z1 - z0, cq.Vector(x, y, z0))
+    a, b = HUB["pin"]
+    hits = {"the camera mast": vol(meet(rod(0, 0, -50, 300, 2 * HUB["mast"]), s)),
+            "a pin": sum(vol(meet(rod(x, y, HUB["top"], HUB["top"] + HUB["pin_up"], HUB["pin_d"]), s)) for x, y in [(i * a, j * b) for i in (-1, 1) for j in (-1, 1)] + [(i * b, j * a) for i in (-1, 1) for j in (-1, 1)]),
+            "a screw": sum(vol(meet(rod(x, y, HUB["top"], HUB["top"] + HUB["screw_up"], HUB["screw_d"]), s)) for x, y in ((HUB["screw"], 0), (-HUB["screw"], 0), (0, HUB["screw"]), (0, -HUB["screw"])))}
+    return {k: v for k, v in hits.items() if v > SLIP}, vol(meet(tube(0, HUB["reach"] - .5, -50, HUB["top"] - .05), s))
+
+
+def check(path, kind, way_in=None, passive=None, replaces=None):
     """way_in says how a part gets to a hole that the plate covers. Without it, a hole has to be open from above.
-    passive says what a plate is for when no part goes through it. Such a plate must be closed over the chute."""
+    passive says what a plate is for when no part goes through it. Such a plate must be closed over the chute.
+    replaces is "raised middle" for a deck that fills the middle and bolts to the hub itself."""
     blank = one(solids(ROOT / "site" / "files" / f"blank-{kind}.step"))
     bodies = solids(path)
     rows = []
@@ -93,9 +105,17 @@ def check(path, kind, way_in=None, passive=None):
         rule("It faces the robot", False, f"The plate's middle is at X {c.x:.0f}, Y {c.y:.0f}. Turn and move it so it lies over the blank, at X -110, Y 0.")
         return rows, s
     near = box(-S["inner"], 0, -300, 300, -50, S["thick"] + 1) if quarter else tube(0, S["inner"], -50, S["thick"] + 1)
-    extra, gone = vol(less(meet(s, near), blank)), vol(less(meet(blank, near), s))
-    rule("The fixings match the blank", extra < SLIP and gone < SLIP, "The pins, the thumbscrew and the hooked edge fit." if extra < SLIP and gone < SLIP else f"Within 120 mm of the centre, the plate has {extra:.0f} mm³ too much and {gone:.0f} mm³ too little. Keep that area as it is in the blank.")
-    up = sector(S["thick"], S["high"]).cut(box(-S["inner"], 300, -300, 300, 0, 200)) if quarter else tube(S["inner"], S["radius"], S["thick"], S["high"])
+    whole = replaces == "raised middle" and not quarter
+    if whole:
+        hits, low_ = on_the_hub(s)
+        say = "The mast, the pins and the four screws have room, and nothing reaches into the hub plate."
+        if hits or low_ >= SLIP:
+            say = " ".join([f"The plate fills the place of {k}, by {v:.0f} mm³." for k, v in hits.items()] + ([f"{low_:.0f} mm³ reaches into the hub plate, below Z = 4."] if low_ >= SLIP else []))
+        rule("It fits the hub without the raised middle", not hits and low_ < SLIP, say)
+    else:
+        extra, gone = vol(less(meet(s, near), blank)), vol(less(meet(blank, near), s))
+        rule("The fixings match the blank", extra < SLIP and gone < SLIP, "The pins, the thumbscrew and the hooked edge fit." if extra < SLIP and gone < SLIP else f"Within 120 mm of the centre, the plate has {extra:.0f} mm³ too much and {gone:.0f} mm³ too little. Keep that area as it is in the blank.")
+    up = sector(S["thick"], S["high"]).cut(box(-S["inner"], 300, -300, 300, 0, 200)) if quarter else tube(0 if whole else S["inner"], S["radius"], HUB["top"] if whole else S["thick"], S["high"])
     low = [box(S["hole_x"] - S["slot"] / 2, S["hole_x"] + S["slot"] / 2, *S["sleeve_y"], -S["sleeve"], 0.0)]
     if not quarter:
         low = [low[0].rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90.0 * q) for q in range(4)]
@@ -145,12 +165,13 @@ def main():
     a.add_argument("--kind", choices=("quadrant", "deck"))
     a.add_argument("--way-in", help="for a plate with a fixed roof: how the part gets to the hole")
     a.add_argument("--passive", help="for a plate that no part goes through: what it is for")
+    a.add_argument("--replaces", choices=("raised middle",), help="for a deck that fills the middle and bolts to the hub itself")
     a = a.parse_args()
     folder = a.plate if a.plate.is_dir() else None
     step = folder / "plate.step" if folder else a.plate
     entry = tomllib.loads((folder / "entry.toml").read_text()) if folder else {}
     kind = a.kind or entry.get("kind", "quadrant")
-    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"))
+    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"), a.replaces or entry.get("replaces"))
     ok = all(r["ok"] for r in rows)
     for r in rows:
         print("pass" if r["ok"] else "FAIL", "|", r["rule"], "|", r["say"])

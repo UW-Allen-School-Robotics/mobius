@@ -15,7 +15,7 @@ $("#task-table").innerHTML = `<thead><tr><th>Task</th><th>Skill</th><th>Arms</th
 
 // ---- the plates ----------------------------------------------------------------------------------
 const TASK = Object.fromEntries(CATALOG.tasks.map((t) => [t.id, t]));
-const FILE = (f) => ({ "plate.step": "STEP", "plate_print.stl": "STL to print", "plate.svg": "", "object.step": "STEP", "object_print.stl": "STL to print", "object.svg": "", "tags.webp": "", "insert.step": "STEP", "insert_print.stl": "STL to print", "insert.svg": "", "tool.svg": "" }[f] ?? f);
+const FILE = (f) => ({ "plate.step": "STEP", "plate_print.stl": "STL to print", "print_pieces.zip": "STL pieces to print", "plate.svg": "", "object.step": "STEP", "object_print.stl": "STL to print", "object.svg": "", "tags.webp": "", "insert.step": "STEP", "insert_print.stl": "STL to print", "insert.svg": "", "tool.svg": "" }[f] ?? f);
 const licence = (x) => { const [name, url] = CATALOG.licences[x.license]; return `<a href="${url}" rel="noopener">${name}</a>${x.based_on ? `<br>Based on <a href="${esc(x.based_on.link)}" rel="noopener">${esc(x.based_on.name)}</a>` : ""}`; };
 const OBJECT = Object.fromEntries(CATALOG.objects.map((o) => [o.id, o]));
 const get = (kind, x) => x.files.filter(FILE).map((f) => `<a class="chip" href="files/${kind}/${x.id}/${f}" download="${x.id}-${f}">${esc(FILE(f))}</a>`).join("");

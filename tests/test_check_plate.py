@@ -25,7 +25,7 @@ def failed(shape, kind, tmp_path):
 @pytest.mark.parametrize("plate", sorted(p.parent.name for p in PLATES.glob("*/plate.step")))
 def test_our_plates_fit(plate):
     entry = tomllib.loads((PLATES / plate / "entry.toml").read_text())
-    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", "quadrant", entry.get("way_in"), entry.get("passive"))[0])
+    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", entry.get("kind", "quadrant"), entry.get("way_in"), entry.get("passive"), entry.get("replaces"))[0])
 
 
 @pytest.mark.parametrize("kind", ["quadrant", "deck"])
@@ -37,6 +37,19 @@ def test_a_passive_plate_is_closed():
     say = "It holds the tools."
     assert all(r["ok"] for r in c.check(FILES / "blank-quadrant.step", "quadrant", passive=say)[0])
     assert [r["rule"] for r in c.check(PLATES / "shapes-quadrant" / "plate.step", "quadrant", passive=say)[0] if not r["ok"]] == ["It is closed over the chute"]
+
+
+def test_a_deck_can_replace_the_raised_middle(tmp_path):
+    hub, hole = "It fits the hub without the raised middle", cq.Solid.makeCylinder(16, 80, V(0, 154, -10))
+    rod = lambda x, y, z, d, h: cq.Solid.makeCylinder(d / 2, h, V(x, y, z))
+    full = c.tube(22, 195, 4, 30).fuse(c.tube(126.5, 195, 0, 5)).cut(hole, *[rod(x, y, 3, 6.6, 5) for x in (-100, 100) for y in (-40, 40)], *[rod(x, y, 3, 6.6, 5) for x in (-40, 40) for y in (-100, 100)], *[rod(x, y, 3, 5.6, 7) for x, y in ((45, 0), (-45, 0), (0, 45), (0, -45))])
+    for shape, fits in ((full, True), (full.fuse(rod(45, 0, 4, 8, 7)), False), (full.fuse(rod(100, 40, 4, 8, 4)), False), (full.fuse(rod(0, 10, 4, 10, 9)), False), (full.fuse(rod(70, 0, 0, 20, 5)), False)):
+        f = tmp_path / "plate.step"
+        cq.exporters.export(cq.Workplane(obj=shape), str(f))
+        rows = c.check(f, "deck", replaces="raised middle")[0]
+        assert next(r["ok"] for r in rows if r["rule"] == hub) is fits, rows
+        assert not fits or all(r["ok"] for r in rows), rows
+    assert not all(r["ok"] for r in c.check(f, "deck")[0])
 
 
 def test_a_deck_with_one_hole_fits(tmp_path):

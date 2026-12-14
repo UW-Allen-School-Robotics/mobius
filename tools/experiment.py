@@ -63,7 +63,11 @@ def pin_test(t, where, bad):
         return None
     seen = lambda d: json.loads((d / "check.json").read_text()).get("shape", {}) if (d / "check.json").exists() else {}
     quadrants = []
-    if len(t["quadrants"]) != 4:
+    names = [q.get("plate") if isinstance(q, dict) else q for q in t["quadrants"]]
+    deck = [n for n in names if (ROOT / "catalog" / "plates" / str(n) / "entry.toml").exists() and load(ROOT / "catalog" / "plates" / str(n) / "entry.toml").get("kind") == "deck"]
+    if deck and len(names) != 1:
+        bad.append(f"{where}: {deck[0]} covers the whole turntable, so it is the only plate in the list")
+    elif not deck and len(names) != 4:
         bad.append(f"{where}: the table has four quadrants. Use \"{BLANK}\" for an empty one.")
     for n, q in enumerate(t["quadrants"], 1):
         q = {"plate": q} if isinstance(q, str) else dict(q)
@@ -247,6 +251,8 @@ def plan(e, test):
         rect(x0, x1, y0, y1, 'fill="#e3e6ea" stroke="#1b2129" stroke-width="2.5"')
         label((x0 + x1) / 2, (y0 + y1) / 2, n, 34, 'fill="#5f6b76" font-weight="600"')
     o.append('<circle cx="0" cy="0" r="195" fill="#fff" stroke="#17607e" stroke-width="4"/><path d="M-138-138 138 138M138-138-138 138" stroke="#17607e" stroke-width="3"/>')
+    if len(test["quadrants"]) == 1:                           # one plate covers the whole turntable
+        o[-1] = '<circle cx="0" cy="0" r="195" fill="#fff" stroke="#17607e" stroke-width="4"/>'
     for (x, y), d in zip(((-132, 0), (0, -132), (132, 0), (0, 132)), test["quadrants"]):
         words = (SHORT.get(d["plate"]) or d["plate"].replace("-quadrant", "").replace("fmb", "FMB").replace("-", " ")).split(" ")
         for i, w in enumerate(words):

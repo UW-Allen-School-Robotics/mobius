@@ -8,6 +8,7 @@ tasks = ["drop-through"]           # folder names from catalog/tasks. Add a task
 objects = ["round-peg"]            # folder names from catalog/objects. Reuse an object if you can, or add yours there.
 hardware = []                      # bought parts that the plate needs, such as a pin or a spring
 # passive = "The robot takes a tool from it and puts it back."   # only for a plate that no part goes through. It has tasks = []
+# replaces = "raised middle"       # only for a deck that fills the middle and bolts to the hub itself
 # way_in = "The part slides in from the side."   # only for a plate with a fixed roof over its hole
 print = "The plastic, which way up, and whether it needs supports"
 license = "CC-BY-4.0"
