@@ -10,6 +10,7 @@ tools = []                         # the tools it holds, from catalog/tools
 # lifts_by = "If it has no finger notch: how a hand takes it out."
 print = "The plastic and which way up"
 license = "CC-BY-4.0"
+# based_on = { name = "Their project", link = "https://" }   # if their licence asks for its own terms, use it above: CC-BY-SA-4.0 or CC-BY-NC-SA-4.0
 
 [status]
 level = "cad"                      # cad, built or tested

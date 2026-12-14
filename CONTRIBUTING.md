@@ -90,4 +90,4 @@ Emails.
 ## Licence
 
 You keep the credit for your plate. By adding it, you share it under CC BY 4.0, so other labs can print it and change it. Code that you add is under
-Apache 2.0. [AUTHORS](AUTHORS) says how to be listed as an author.
+Apache 2.0. If your plate builds on a design with stricter terms, put that licence in `entry.toml` and name the work with `based_on`. [AUTHORS](AUTHORS) says how to be listed as an author.

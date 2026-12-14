@@ -5,4 +5,5 @@ size = [125, 12, 12]                # mm
 kept_in = ["driver-quadrant", "tool-holder"]
 used_in = ["driver"]
 link = "https://jingyi-xiang.github.io/contactbench"
+licence_note = "See ContactBench's page"
 get = "Make it from ContactBench's own files. We drew this picture from the sizes that they publish."

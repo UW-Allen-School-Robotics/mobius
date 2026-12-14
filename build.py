@@ -21,6 +21,9 @@ import score  # noqa: E402
 
 OUT = ROOT / "site" / "catalog.js"
 LEVELS = ["sketch", "cad", "simulated", "built", "tested"]
+# The licences that a catalog entry may carry: what a card says, and where the licence is
+LICENCES = {"CC-BY-4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "CC-BY-SA-4.0": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+            "CC-BY-NC-SA-4.0": ("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/")}
 
 
 def load(path):
@@ -92,6 +95,10 @@ def main():
     def common(d, e, where, keys):
         bad.extend(f"{where}: {key} is missing" for key in keys if key not in e)
         level, proof = e.get("status", {}).get("level"), e.get("status", {}).get("proof")
+        if e.get("license") not in LICENCES:
+            bad.append(f"{where}: its license is one of {', '.join(LICENCES)}")
+        if e.get("license", "CC-BY-4.0") != "CC-BY-4.0" and not e.get("based_on", {}).keys() >= {"name", "link"}:
+            bad.append(f"{where}: {e.get('license')} needs based_on, with the name and link of the work that asks for it")
         if level not in LEVELS[1:]:
             bad.append(f"{where}: its status is one of {', '.join(LEVELS[1:])}")
         if not proof or (not proof.startswith("http") and not (d / proof).exists()):
@@ -136,7 +143,7 @@ def main():
     for p in sorted((ROOT / "catalog" / "tools").glob("*/entry.toml")):
         d, e = p.parent, load(p)
         where = f"tools/{d.name}"
-        bad += [f"{where}: {key} is missing" for key in ("name", "by", "summary", "size", "kept_in", "used_in", "link", "get") if key not in e]
+        bad += [f"{where}: {key} is missing" for key in ("name", "by", "summary", "size", "kept_in", "used_in", "link", "get", "licence_note") if key not in e]
         bad += [f"{where}: no task is called {t!r}" for t in e.get("used_in", []) if t not in known]
         if not (d / "tool.svg").exists():
             bad.append(f"{where}: tool.svg does not exist")
@@ -191,7 +198,7 @@ def main():
                 bad.append(f"parts.toml, {g['name']}: a part needs a name and a whole qty")
     if bad:
         sys.exit("\n".join(bad))
-    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, levers=levers, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
+    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text() != text:
             sys.exit("site/catalog.js is out of date. Run build.py.")

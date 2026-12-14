@@ -10,6 +10,7 @@ hardware = []                      # bought parts that the plate needs, such as 
 # way_in = "The part slides in from the side."   # only for a plate with a fixed roof over its hole
 print = "The plastic, which way up, and whether it needs supports"
 license = "CC-BY-4.0"
+# based_on = { name = "Their project", link = "https://" }   # if their licence asks for its own terms, use it above: CC-BY-SA-4.0 or CC-BY-NC-SA-4.0
 extra_files = []                   # files for parts that move, such as "lid.step"
 
 [status]

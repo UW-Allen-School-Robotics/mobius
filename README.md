@@ -87,7 +87,7 @@ on their own.
 | What | Licence |
 |---|---|
 | Code | Apache 2.0, in [LICENSE-CODE](LICENSE-CODE) |
-| CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN) |
+| CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN). An entry that builds on someone else's design can carry its own licence, and its card shows it. |
 
 [AUTHORS](AUTHORS) lists the MÖBIUS Authors, and [CITATION.cff](CITATION.cff) says how to cite the project. We develop MÖBIUS at the University of
 Washington's Paul G. Allen School of Computer Science & Engineering.

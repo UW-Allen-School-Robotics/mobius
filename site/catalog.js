@@ -7,6 +7,20 @@ const CATALOG = {
   "built",
   "tested"
  ],
+ "licences": {
+  "CC-BY-4.0": [
+   "CC BY 4.0",
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "CC-BY-SA-4.0": [
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "CC-BY-NC-SA-4.0": [
+   "CC BY-NC-SA 4.0",
+   "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  ]
+ },
  "levers": [
   {
    "id": "shape",
@@ -1660,6 +1674,7 @@ const CATALOG = {
     "driver"
    ],
    "link": "https://jingyi-xiang.github.io/contactbench",
+   "licence_note": "See ContactBench's page",
    "get": "Make it from ContactBench's own files. We drew this picture from the sizes that they publish.",
    "id": "driver",
    "files": [
