@@ -7,21 +7,21 @@ const LEVEL = { sketch: ["Sketch", "We drew it and worked out its sizes."], cad:
 $("#legend").innerHTML = CATALOG.levels.map((l) => `<span><i class="dot ${l}"></i><b>${LEVEL[l][0]}</b> ${LEVEL[l][1]}</span>`).join("");
 $("#task-table").innerHTML = `<thead><tr><th>Task</th><th>Skill</th><th>Arms</th><th>Closest task elsewhere</th><th>Status</th></tr></thead><tbody>` + CATALOG.tasks.map((t) => {
   const m = t.match, name = m && `${esc(m.benchmark)}, ${esc(m.task)}`;
-  const plate = CATALOG.plates.find((p) => p.tasks.includes(t.id));
+  const plate = CATALOG.plates.find((p) => p.tasks.includes(t.id) && !p.clip);          // a plate with its own clip does not show the task's
   return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="Watch: ${esc(t.name)}"><img src="clips/${t.id}.webp?v=${t.clip_version}" width="640" height="480" alt="" loading="lazy"></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
     `<td>${m ? `${m.link ? `<a href="${esc(m.link)}" rel="noopener">${name}</a>` : name}<small>${esc(m.differs)}</small>` : t.easier_than ? `<span class="muted">The easy version of “${esc(CATALOG.tasks.find((o) => o.id === t.easier_than).name)}”</span>` : '<span class="muted">We found no close match</span>'}</td>` +
     `<td><span class="state"><i class="dot ${t.status.level}"></i>${t.status.proof && t.status.level !== "simulated" ? `<a href="${esc(t.status.proof.replace(/^site\//, ""))}">${LEVEL[t.status.level][0]}</a>` : LEVEL[t.status.level][0]}</span>${t.simulated ? `<small>A scripted policy finished ${t.simulated.successes} of ${t.simulated.trials} trials. The script knew where the peg was.</small>` : ""}</td></tr>`;
 }).join("") + "</tbody>";
 
 // ---- the plates ----------------------------------------------------------------------------------
-const TASK = Object.fromEntries(CATALOG.tasks.map((t) => [t.id, t]));
+const TASK = Object.fromEntries(CATALOG.tasks.map((t) => [t.id, t])), PLATE = Object.fromEntries(CATALOG.plates.map((x) => [x.id, x]));
 const FILE = (f) => ({ "plate.step": "STEP", "plate_print.stl": "STL to print", "print_pieces.zip": "STL pieces to print", "plate.svg": "", "object.step": "STEP", "object_print.stl": "STL to print", "object.svg": "", "tags.webp": "", "insert.step": "STEP", "insert_print.stl": "STL to print", "insert.svg": "", "tool.svg": "" }[f] ?? f);
 const licence = (x) => { const [name, url] = CATALOG.licences[x.license]; return `<a href="${url}" rel="noopener">${name}</a>${x.based_on ? `<br>Based on <a href="${esc(x.based_on.link)}" rel="noopener">${esc(x.based_on.name)}</a>` : ""}`; };
 const OBJECT = Object.fromEntries(CATALOG.objects.map((o) => [o.id, o]));
 const get = (kind, x) => x.files.filter(FILE).map((f) => `<a class="chip" href="files/${kind}/${x.id}/${f}" download="${x.id}-${f}">${esc(FILE(f))}</a>`).join("");
 $("#plate-cards").innerHTML = CATALOG.plates.map((p) => {
   const at = `files/plates/${p.id}/`;
-  const shown = p.tasks.filter((t) => TASK[t].clip), drawing = `<img src="${at}plate.svg" alt="Line drawing of the ${esc(p.name)}" loading="lazy">`;
+  const shown = p.clip ? [p.id] : p.tasks.filter((t) => TASK[t].clip), drawing = `<img src="${at}plate.svg" alt="Line drawing of the ${esc(p.name)}" loading="lazy">`;
   const clip = shown.length ? `<div class="clip"><video muted loop playsinline preload="none" width="640" height="480"></video><p class="caption"></p>${shown.length > 1 ? `<div class="chips" role="group" aria-label="Which task to show">${shown.map((t) => `<button class="chip" type="button" data-clip="${t}">${esc(TASK[t].name)}</button>`).join("")}</div>` : ""}</div>` : drawing;
   return `<article class="card" id="plate-${p.id}" data-clips="${shown.join(" ")}">${clip}<div class="top"><h3>${esc(p.name)}</h3><span class="state"><i class="dot ${p.status.level}"></i>${LEVEL[p.status.level][0]}</span></div>` +
     `<p>${esc(p.summary)}</p><dl>${p.passive ? `<dt>Use</dt><dd>${esc(p.passive)}</dd>` : `<dt>Task</dt><dd>${p.tasks.map((t) => esc(TASK[t].name)).join(", ")}</dd>`}${p.objects.length ? `<dt>Objects</dt><dd>${p.objects.map((o) => `<a href="#object-${o}">${esc(OBJECT[o].name)}</a>`).join(", ")}</dd>` : ""}${p.hardware?.length ? `<dt>Hardware</dt><dd>${p.hardware.map(esc).join("<br>")}</dd>` : ""}<dt>By</dt><dd>${esc(p.by)}</dd><dt>Licence</dt><dd>${licence(p)}</dd></dl>` +
@@ -34,8 +34,8 @@ let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const near = new Set(), videos = [...document.querySelectorAll(".clip video, .film video")];
 const run = () => { for (const v of videos) if (near.has(v) && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
 function show(card, id) {
-  const v = card.querySelector("video"), say = card.querySelector(".caption"), lines = TASK[id].clip;
-  v.pause(); v.removeAttribute("src"); v.poster = `clips/${id}.webp?v=${TASK[id].clip_version}`; v.dataset.src = `clips/${id}.mp4?v=${TASK[id].clip_version}`; v.setAttribute("aria-label", `A short animation of the task: ${TASK[id].name}`);
+  const v = card.querySelector("video"), say = card.querySelector(".caption"), own = TASK[id] ?? PLATE[id], lines = own.clip;
+  v.pause(); v.removeAttribute("src"); v.poster = `clips/${id}.webp?v=${own.clip_version}`; v.dataset.src = `clips/${id}.mp4?v=${own.clip_version}`; v.setAttribute("aria-label", `A short animation of the ${TASK[id] ? "task" : "plate"}: ${own.name}`);
   const caption = () => { const t = lines.findLast((c) => c.at <= v.currentTime + 0.05)?.say ?? lines[0].say; if (say.textContent !== t) say.textContent = t; };
   v.ontimeupdate = caption; v.onseeked = caption; say.textContent = lines[0].say;
   card.querySelectorAll("[data-clip]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.clip === id));
@@ -52,7 +52,7 @@ addEventListener("mobius-pause", (e) => { paused = e.detail; run(); });
 const tags = (t) => [[t.flat, "flat", "flat"], [t.capsule, "glass capsule", "glass capsules"]].filter((x) => x[0]).map(([n, one, many]) => `${n} ${n > 1 ? many : one}`).join(" and ");
 $("#object-cards").innerHTML = CATALOG.objects.map((o) => `<article class="card object" id="object-${o.id}"><div class="pair"><img src="files/objects/${o.id}/object.svg" alt="Line drawing of the ${esc(o.name.toLowerCase())}" loading="lazy">${o.files.includes("tags.webp") ? `<img src="files/objects/${o.id}/tags.webp" alt="The same part, see-through, with its tags: ${tags(o.tags)}" loading="lazy">` : ""}</div><div class="top"><h3>${esc(o.name)}</h3></div><p>${esc(o.summary)}</p>` +
   `<dl><dt>Size</dt><dd>${o.size.join(" × ")} mm</dd><dt>Weight</dt><dd>${o.grams} g if solid</dd>${o.tags ? `<dt>NFC tags</dt><dd>${tags(o.tags)}</dd>` : ""}<dt>Used by</dt><dd>${CATALOG.plates.filter((p) => p.objects.includes(o.id)).map((p) => esc(p.name)).join(", ")}</dd><dt>Licence</dt><dd>${licence(o)}</dd></dl><div class="get">${get("objects", o)}</div></article>`).join("");
-const INSERT = Object.fromEntries(CATALOG.inserts.map((x) => [x.id, x])), TOOL = Object.fromEntries(CATALOG.tools.map((x) => [x.id, x])), PLATE = Object.fromEntries(CATALOG.plates.map((x) => [x.id, x]));
+const INSERT = Object.fromEntries(CATALOG.inserts.map((x) => [x.id, x])), TOOL = Object.fromEntries(CATALOG.tools.map((x) => [x.id, x]));
 const links = (kind, ids, all) => ids.map((i) => `<a href="#${kind}-${i}">${esc(all[i].name)}</a>`).join(", ");
 $("#insert-cards").innerHTML = CATALOG.inserts.map((x) => `<article class="card" id="insert-${x.id}"><img src="files/inserts/${x.id}/insert.svg" alt="Line drawing of the ${esc(x.name.toLowerCase())}" loading="lazy"><div class="top"><h3>${esc(x.name)}</h3><span class="state"><i class="dot ${x.status.level}"></i>${LEVEL[x.status.level][0]}</span></div><p>${esc(x.summary)}</p>` +
   `<dl>${x.objects.length ? `<dt>Objects</dt><dd>${links("object", x.objects, OBJECT)}</dd>` : ""}${x.tools.length ? `<dt>Tools</dt><dd>${links("tool", x.tools, TOOL)}</dd>` : ""}${x.hardware?.length ? `<dt>Hardware</dt><dd>${x.hardware.map(esc).join("<br>")}</dd>` : ""}<dt>By</dt><dd>${esc(x.by)}</dd><dt>Licence</dt><dd>${licence(x)}</dd></dl><div class="get">${get("inserts", x)}<span class="muted">Fits standard ${x.standard}</span></div></article>`).join("");

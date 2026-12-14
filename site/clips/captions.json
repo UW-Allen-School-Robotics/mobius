@@ -320,5 +320,26 @@
     "say": "Only the rectangle peg fits this hole, and it falls through"
    }
   ]
+ },
+ "reader-quadrant": {
+  "seconds": 7.2,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Hold the part against the reader"
+   },
+   {
+    "at": 1.5,
+    "say": "Turn it until a tag faces the reader"
+   },
+   {
+    "at": 2.4,
+    "say": "The robot learns what the experiment lets it know"
+   },
+   {
+    "at": 3.9,
+    "say": "Then the part goes through the plain hole"
+   }
+  ]
  }
 }
