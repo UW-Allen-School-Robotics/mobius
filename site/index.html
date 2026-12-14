@@ -34,10 +34,11 @@
           <span>Open hardware design</span>
         </div>
         <p class="fine"><sup>*</sup> MÖBIUS supports robots that can reach the belt and the turntable and can grasp the parts. A person sets it up, selects the
-          tasks and clears any jams. We are designing the first unit and have not built it yet.</p>
+          tasks and clears any jams. We are designing the first unit and have not built it yet. We posed
+          the animations by hand, and nothing in them is simulated.</p>
       </div>
-      <img class="herorender" src="img/hero.webp" width="1400" height="1176"
-           alt="Two robot arms work at MÖBIUS. One lifts a part off a belt, and the other lowers a part into the turntable.">
+      <figure class="film herofilm"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/run.webp" data-src="films/run.mp4" aria-label="An animation of MÖBIUS at work. The belts carry pegs round while two arms put a peg through a block. The table turns, one arm holds a sprung lid open and the other puts its peg in."></video>
+        <button class="chip pause-all" type="button"></button></figure>
     </div>
     <div class="sketches">
       <figure class="sketch tall">
@@ -84,7 +85,8 @@
   </section>
 
   <section class="panel" id="how" aria-labelledby="how-h">
-    <header class="sechead"><h2 id="how-h">How it works</h2></header>
+    <header class="sechead"><h2 id="how-h">How it works</h2>
+      <p class="muted">The belts bring each part to your robot and take it away again. The turntable brings the next task.</p></header>
     <div class="paths">
       <article class="pathcard">
         <img class="shot" src="img/insert.webp" width="1000" height="625" loading="lazy" alt="A gripper holds a rectangular peg above its hole. Two more pegs already stand in theirs.">
@@ -98,10 +100,15 @@
         <img class="shot" src="img/robot.webp" width="1000" height="625" loading="lazy" alt="Two robot arms reach over the clear fence to the belt and the turntable.">
         <span class="pathtag b">Your robot</span>
         <h3>Your robot keeps its own controller and cameras</h3>
-        <p>MÖBIUS sends your robot the next task over the network and records what happens. Your robot decides how to do it. A
-          second robot can work from the opposite side at the same time.</p>
+        <p>MÖBIUS sends your robot the next task over the network and records what happens. Your robot decides how to do it.</p>
         <div class="flow"><span class="me">MÖBIUS</span><i></i><span>Next task</span><i></i><span>Your robot</span><i></i><span>Run log</span></div>
       </article>
+    </div>
+    <div class="catbar"><h3 class="subhead">Bring the robot you have</h3><button class="chip pause-all" type="button"></button></div>
+    <p class="muted">The belts and the turntable are the same from both sides, so two robots can share one MÖBIUS. A robot that drives can use both sides by itself.</p>
+    <div class="films">
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> The peg that one drops rides round to the other.</figcaption></figure>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp" data-src="films/mobile.mp4" aria-label="An animation of one mobile robot. It drops a peg, drives to the far side, meets the same peg there and does another task."></video><figcaption><b>One robot that drives round.</b> It meets the same peg on the far side and does another task.</figcaption></figure>
     </div>
   </section>
 
@@ -131,6 +138,18 @@
           <tr><td>Robot's controls</td><td>None, or the turntable, the belts or both</td></tr>
         </tbody>
       </table></div>
+    </div>
+    <h3 class="subhead">Choose who controls the belts and the table</h3>
+    <div class="split wide-left">
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/control.webp" data-src="films/control.mp4" aria-label="An animation in two parts. First MÖBIUS runs the belts at a steady speed. Then the robot slows the belts, stops them for a pick, speeds them up and turns the table with API calls."></video><figcaption><b>The same trial twice.</b> MÖBIUS runs it first, and then the robot does.</figcaption></figure>
+      <div class="filetext">
+        <p><b>MÖBIUS runs the program.</b> The belts keep one speed, and the table turns after each trial. Every robot gets the same conditions.</p>
+        <p><b>Your robot gives the orders.</b> It can slow the belts, stop them for a pick and ask for the next task. The experiment has to allow it.</p>
+        <pre class="code"><code>cell.belts.speed(25)
+cell.belts.stop()
+cell.belts.speed(50)
+cell.table.turn_to("lid")</code></pre>
+      </div>
     </div>
     <h3 class="subhead">One file describes all of it</h3>
     <div class="split">
@@ -190,6 +209,7 @@ look_at = { x = -70, y = 0, z = 0 }</code></pre>
     <div class="shelf" data-shelf="inserts" hidden>
       <p class="muted">An insert drops into a cut-out in the optional tabletop. No task needs one, because every task also works without the tabletop. The tabletop is
         still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/tabletop.webp" data-src="films/tabletop.mp4" aria-label="An animation of the optional tabletop. Its frame, panel, clear plates and inserts come together round MÖBIUS and come apart again."></video><figcaption><b>The optional tabletop.</b> It goes round a MÖBIUS that already works, and it comes off again.</figcaption></figure>
       <div class="cards" id="insert-cards"></div>
     </div>
     <div class="shelf" data-shelf="objects" hidden>

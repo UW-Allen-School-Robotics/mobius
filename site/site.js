@@ -31,7 +31,7 @@ $("#plate-cards").innerHTML = CATALOG.plates.map((p) => {
 // ---- the clips -----------------------------------------------------------------------------------
 // A clip loads when its card comes near, plays only on screen, and stops for the pause button and for people who ask for less motion.
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const near = new Set(), videos = [...document.querySelectorAll(".clip video")];
+const near = new Set(), videos = [...document.querySelectorAll(".clip video, .film video")];
 const run = () => { for (const v of videos) if (near.has(v) && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
 function show(card, id) {
   const v = card.querySelector("video"), say = card.querySelector(".caption"), lines = TASK[id].clip;
@@ -42,7 +42,7 @@ function show(card, id) {
   run();
 }
 const watch = new IntersectionObserver((es) => { for (const e of es) near[e.isIntersecting ? "add" : "delete"](e.target); run(); }, { rootMargin: "80px" });
-for (const v of videos) { const card = v.closest(".card"); show(card, card.dataset.clips.split(" ")[0]); watch.observe(v); }
+for (const v of videos) { const card = v.closest(".card"); if (card) show(card, card.dataset.clips.split(" ")[0]); watch.observe(v); }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-clip]"), a = e.target.closest("[data-show]");
   if (b) show(b.closest(".card"), b.dataset.clip);
