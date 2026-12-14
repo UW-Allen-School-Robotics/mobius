@@ -11,5 +11,5 @@ steps = [
 ]
 
 [status]
-level = "sketch"
-proof = "site/img/sketch-maze-3d.webp"
+level = "cad"
+proof = "site/img/maze-3d-cad.webp"

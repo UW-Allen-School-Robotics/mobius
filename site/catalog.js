@@ -1221,7 +1221,7 @@ const CATALOG = {
    },
    "steps": [
     {
-     "do": "Open the door by its knob",
+     "do": "Open the door by its handle",
      "seen_by": "camera"
     },
     {
@@ -1238,8 +1238,8 @@ const CATALOG = {
     }
    ],
    "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-cabinet.webp"
+    "level": "cad",
+    "proof": "site/img/cabinet-cad.webp"
    },
    "match": {
     "benchmark": "RLBench",
@@ -1249,7 +1249,7 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet",
-   "picture": "img/task-cabinet.webp?v=b7a0d475"
+   "picture": "img/task-cabinet.webp?v=6875061f"
   },
   {
    "name": "Steer through a 3D maze",
@@ -1277,11 +1277,11 @@ const CATALOG = {
     }
    ],
    "status": {
-    "level": "sketch",
-    "proof": "site/img/sketch-maze-3d.webp"
+    "level": "cad",
+    "proof": "site/img/maze-3d-cad.webp"
    },
    "id": "maze-3d",
-   "picture": "img/task-maze-3d.webp?v=33d8d646"
+   "picture": "img/task-maze-3d.webp?v=1d182288"
   }
  ],
  "plates": [

@@ -5,15 +5,15 @@ skill = "Steps in order"
 arms = 1
 levers = { path = "drop", release = "none" }
 steps = [
-  { do = "Open the door by its knob", seen_by = "camera" },
+  { do = "Open the door by its handle", seen_by = "camera" },
   { do = "Lay the part on the named shelf", seen_by = "camera" },
   { do = "Shut the door", seen_by = "camera" },
   { do = "The part falls from the right shelf", seen_by = "gate and tag" },
 ]
 
 [status]
-level = "sketch"
-proof = "site/img/sketch-cabinet.webp"
+level = "cad"
+proof = "site/img/cabinet-cad.webp"
 
 [match]
 benchmark = "RLBench"
