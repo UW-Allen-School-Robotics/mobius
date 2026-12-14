@@ -243,7 +243,17 @@ const CATALOG = {
     "arm_height_mm": 250,
     "date": "2026-12-13"
    },
-   "id": "drop-through"
+   "id": "drop-through",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Match each part to its hole."
+    },
+    {
+     "at": 3.6,
+     "say": "Let go, and it drops onto the belts below."
+    }
+   ]
   },
   {
    "name": "Insert a peg",
@@ -285,7 +295,21 @@ const CATALOG = {
     "arm_height_mm": 250,
     "date": "2026-12-13"
    },
-   "id": "fmb-insertion"
+   "id": "fmb-insertion",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Line the peg up with a tight hole."
+    },
+    {
+     "at": 2.3,
+     "say": "Keep it straight for all 50 mm."
+    },
+    {
+     "at": 4.5,
+     "say": "Let go."
+    }
+   ]
   },
   {
    "name": "Screw a part through",
@@ -324,7 +348,21 @@ const CATALOG = {
     "differs": "Both tasks take a 540° turn. Their leg ends up tight.",
     "link": "https://github.com/clvrai/furniture-bench"
    },
-   "id": "screw-through"
+   "id": "screw-through",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Set the screw in a threaded hole."
+    },
+    {
+     "at": 1.5,
+     "say": "Turn it, let go, and grip it again."
+    },
+    {
+     "at": 4.4,
+     "say": "The thread runs out, and it drops."
+    }
+   ]
   },
   {
    "name": "Turn a driver",
@@ -367,7 +405,25 @@ const CATALOG = {
     "differs": "Our screw drops through at the end.",
     "link": "https://jingyi-xiang.github.io/contactbench"
    },
-   "id": "driver"
+   "id": "driver",
+   "clip": [
+    {
+     "at": 0,
+     "say": "A short screw sinks where fingers can't reach."
+    },
+    {
+     "at": 1.5,
+     "say": "Take the driver."
+    },
+    {
+     "at": 3.9,
+     "say": "Turn the screw until it drops."
+    },
+    {
+     "at": 6.6,
+     "say": "Put the driver back."
+    }
+   ]
   },
   {
    "name": "Hold a lid open",
@@ -405,7 +461,21 @@ const CATALOG = {
     "differs": "Their task opens a small chest for a cube.",
     "link": "https://duobench.github.io/"
    },
-   "id": "sprung-lid"
+   "id": "sprung-lid",
+   "clip": [
+    {
+     "at": 0,
+     "say": "One hand holds a sprung lid open."
+    },
+    {
+     "at": 2.0,
+     "say": "The other puts the part in."
+    },
+    {
+     "at": 5.1,
+     "say": "Let go, and the lid shuts itself."
+    }
+   ]
   },
   {
    "name": "Open and shut a drawer",
@@ -443,7 +513,21 @@ const CATALOG = {
     "differs": "Their task is in simulation, and the bowl stays in the drawer.",
     "link": "https://github.com/Lifelong-Robot-Learning/LIBERO"
    },
-   "id": "drawer"
+   "id": "drawer",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Pull the drawer all the way open."
+    },
+    {
+     "at": 2.4,
+     "say": "Now the two holes line up."
+    },
+    {
+     "at": 5.2,
+     "say": "Shut it for the next trial."
+    }
+   ]
   },
   {
    "name": "Steer through a maze",
@@ -474,7 +558,21 @@ const CATALOG = {
     "level": "cad",
     "proof": "site/img/maze-cad.webp"
    },
-   "id": "maze"
+   "id": "maze",
+   "clip": [
+    {
+     "at": 0,
+     "say": "A hidden pin sits in the hole."
+    },
+    {
+     "at": 1.1,
+     "say": "Lower, turn and feel the way through."
+    },
+    {
+     "at": 6.2,
+     "say": "The pin leaves the groove, and the part drops."
+    }
+   ]
   },
   {
    "name": "Turn a knob to release",
@@ -508,7 +606,21 @@ const CATALOG = {
     "differs": "Their knob stops at a number. Ours releases a part.",
     "link": "https://arxiv.org/html/2602.05441"
    },
-   "id": "knob-release"
+   "id": "knob-release",
+   "clip": [
+    {
+     "at": 0,
+     "say": "The part waits on a shutter."
+    },
+    {
+     "at": 3.0,
+     "say": "Turn the knob all the way."
+    },
+    {
+     "at": 4.6,
+     "say": "The part drops, and the shutter shuts itself."
+    }
+   ]
   },
   {
    "name": "Hold a knob open",
@@ -546,7 +658,21 @@ const CATALOG = {
     "differs": "Their task holds a sprung microwave door, in simulation.",
     "link": "https://duobench.github.io/"
    },
-   "id": "knob-hold"
+   "id": "knob-hold",
+   "clip": [
+    {
+     "at": 0,
+     "say": "One hand turns the knob and holds it."
+    },
+    {
+     "at": 2.0,
+     "say": "The other puts the part in."
+    },
+    {
+     "at": 4.9,
+     "say": "Let go, and the shutter shuts itself."
+    }
+   ]
   },
   {
    "name": "Screw two parts together",
@@ -585,7 +711,21 @@ const CATALOG = {
     "differs": "Their board also tests pegs, gears and connectors.",
     "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
    },
-   "id": "assemble"
+   "id": "assemble",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Screw the two parts together."
+    },
+    {
+     "at": 2.7,
+     "say": "Stand the piece in a sliding frame."
+    },
+    {
+     "at": 5.0,
+     "say": "Push it along. Only a finished piece reaches the hole."
+    }
+   ]
   },
   {
    "name": "Take two parts apart",
@@ -621,7 +761,25 @@ const CATALOG = {
     "level": "cad",
     "proof": "site/img/assembly-cad.webp"
    },
-   "id": "take-apart"
+   "id": "take-apart",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Stand the piece in the bench."
+    },
+    {
+     "at": 1.3,
+     "say": "Unscrew it."
+    },
+    {
+     "at": 3.3,
+     "say": "Put the screw through its hole."
+    },
+    {
+     "at": 6.2,
+     "say": "Put the block through its slot."
+    }
+   ]
   },
   {
    "name": "Hold a drawer open",
@@ -659,7 +817,21 @@ const CATALOG = {
     "differs": "Their task holds a sprung microwave door, in simulation.",
     "link": "https://duobench.github.io/"
    },
-   "id": "drawer-hold"
+   "id": "drawer-hold",
+   "clip": [
+    {
+     "at": 0,
+     "say": "One hand pulls the drawer open and holds it."
+    },
+    {
+     "at": 2.0,
+     "say": "The other drops the part through."
+    },
+    {
+     "at": 4.9,
+     "say": "Let go, and the drawer shuts itself."
+    }
+   ]
   }
  ],
  "plates": [

@@ -1,0 +1,210 @@
+{
+ "drop-through": {
+  "seconds": 7.5,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Match each part to its hole"
+   },
+   {
+    "at": 3.6,
+    "say": "Let go, and it drops onto the belts below"
+   }
+  ]
+ },
+ "fmb-insertion": {
+  "seconds": 6.2,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Line the peg up with a tight hole"
+   },
+   {
+    "at": 2.3,
+    "say": "Keep it straight for all 50 mm"
+   },
+   {
+    "at": 4.5,
+    "say": "Let go"
+   }
+  ]
+ },
+ "screw-through": {
+  "seconds": 5.9,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Set the screw in a threaded hole"
+   },
+   {
+    "at": 1.5,
+    "say": "Turn it, let go, and grip it again"
+   },
+   {
+    "at": 4.4,
+    "say": "The thread runs out, and it drops"
+   }
+  ]
+ },
+ "driver": {
+  "seconds": 9.0,
+  "captions": [
+   {
+    "at": 0,
+    "say": "A short screw sinks where fingers can't reach"
+   },
+   {
+    "at": 1.5,
+    "say": "Take the driver"
+   },
+   {
+    "at": 3.9,
+    "say": "Turn the screw until it drops"
+   },
+   {
+    "at": 6.6,
+    "say": "Put the driver back"
+   }
+  ]
+ },
+ "sprung-lid": {
+  "seconds": 6.6,
+  "captions": [
+   {
+    "at": 0,
+    "say": "One hand holds a sprung lid open"
+   },
+   {
+    "at": 2.0,
+    "say": "The other puts the part in"
+   },
+   {
+    "at": 5.1,
+    "say": "Let go, and the lid shuts itself"
+   }
+  ]
+ },
+ "drawer": {
+  "seconds": 7.4,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Pull the drawer all the way open"
+   },
+   {
+    "at": 2.4,
+    "say": "Now the two holes line up"
+   },
+   {
+    "at": 5.2,
+    "say": "Shut it for the next trial"
+   }
+  ]
+ },
+ "maze": {
+  "seconds": 7.6,
+  "captions": [
+   {
+    "at": 0,
+    "say": "A hidden pin sits in the hole"
+   },
+   {
+    "at": 1.1,
+    "say": "Lower, turn and feel the way through"
+   },
+   {
+    "at": 6.2,
+    "say": "The pin leaves the groove, and the part drops"
+   }
+  ]
+ },
+ "knob-release": {
+  "seconds": 6.7,
+  "captions": [
+   {
+    "at": 0,
+    "say": "The part waits on a shutter"
+   },
+   {
+    "at": 3.0,
+    "say": "Turn the knob all the way"
+   },
+   {
+    "at": 4.6,
+    "say": "The part drops, and the shutter shuts itself"
+   }
+  ]
+ },
+ "knob-hold": {
+  "seconds": 6.2,
+  "captions": [
+   {
+    "at": 0,
+    "say": "One hand turns the knob and holds it"
+   },
+   {
+    "at": 2.0,
+    "say": "The other puts the part in"
+   },
+   {
+    "at": 4.9,
+    "say": "Let go, and the shutter shuts itself"
+   }
+  ]
+ },
+ "assemble": {
+  "seconds": 9.0,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Screw the two parts together"
+   },
+   {
+    "at": 2.7,
+    "say": "Stand the piece in a sliding frame"
+   },
+   {
+    "at": 5.0,
+    "say": "Push it along. Only a finished piece reaches the hole"
+   }
+  ]
+ },
+ "take-apart": {
+  "seconds": 9.2,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Stand the piece in the bench"
+   },
+   {
+    "at": 1.3,
+    "say": "Unscrew it"
+   },
+   {
+    "at": 3.3,
+    "say": "Put the screw through its hole"
+   },
+   {
+    "at": 6.2,
+    "say": "Put the block through its slot"
+   }
+  ]
+ },
+ "drawer-hold": {
+  "seconds": 6.2,
+  "captions": [
+   {
+    "at": 0,
+    "say": "One hand pulls the drawer open and holds it"
+   },
+   {
+    "at": 2.0,
+    "say": "The other drops the part through"
+   },
+   {
+    "at": 4.9,
+    "say": "Let go, and the drawer shuts itself"
+   }
+  ]
+ }
+}

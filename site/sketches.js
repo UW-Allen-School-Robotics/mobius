@@ -159,9 +159,9 @@
     return me;
   });
   let paused = still.matches, last = 0;
-  const button = document.getElementById("sk-pause");
-  const mark = () => { button.textContent = paused ? "Play the sketches" : "Pause the sketches"; button.setAttribute("aria-pressed", paused); };
-  button.addEventListener("click", () => { paused = !paused; mark(); });
+  const buttons = document.querySelectorAll(".pause-all");            // every one of them stops the sketches and the clips
+  const mark = () => { for (const b of buttons) { b.textContent = paused ? "Play the animations" : "Pause the animations"; b.setAttribute("aria-pressed", paused); } dispatchEvent(new CustomEvent("mobius-pause", { detail: paused })); };
+  for (const b of buttons) b.addEventListener("click", () => { paused = !paused; mark(); });
   mark();
   requestAnimationFrame(function frame(ms) {
     const dt = Math.min(.05, (ms - last) / 1000); last = ms;

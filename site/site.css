@@ -164,3 +164,8 @@ td small { display: block; color: var(--muted); font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .facts { margin: 0; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 3px 10px; font-size: 13.5px; } .facts dt { color: var(--muted); } .facts dd { margin: 0; }
 .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+#plate-cards .card { scroll-margin-top: 70px; } #plate-cards .card:target { border-color: var(--mark); box-shadow: 0 0 0 2px var(--mark); }
+.clip { display: grid; gap: 8px; } .clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 10px; background: #fdfdfd; }
+.clip .caption { font-weight: 600; min-height: 1.5em; } .clip .chips button { font-size: 13px; }
+.card .line img { width: 104px; padding: 4px; border-radius: 8px; display: block; }
+.withclip { min-width: 300px; } .withclip a { float: left; width: 92px; margin: 2px 12px 4px 0; } .withclip a img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; } .withclip a:hover img { border-color: var(--fg); } .withclip span { display: block; overflow: hidden; }

@@ -13,6 +13,7 @@ A task plate is the part of the turntable that your robot works on. It is either
 4. **Choose your objects.** Objects are the parts that the robot handles. Reuse one from `catalog/objects/` if you can, so other labs don't have to
    print a new one. To add one, copy `templates/object/` to `catalog/objects/<your-object>/`, save your CAD there as `object.step`, and run
    `tools/check_object.py` on the folder. It also writes the STL.
+   You can also add a short clip of the task to `site/clips/`: an MP4, a still and its lines in `captions.json`. It helps people see what the task is.
 5. **Run the fit check.** It tells you what to change if your plate does not fit.
 
    ```sh

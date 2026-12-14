@@ -7,7 +7,8 @@ const LEVEL = { sketch: ["Sketch", "We drew it and worked out its sizes."], cad:
 $("#legend").innerHTML = CATALOG.levels.map((l) => `<span><i class="dot ${l}"></i><b>${LEVEL[l][0]}</b> ${LEVEL[l][1]}</span>`).join("");
 $("#task-table").innerHTML = `<thead><tr><th>Task</th><th>Skill</th><th>Arms</th><th>Closest task elsewhere</th><th>Status</th></tr></thead><tbody>` + CATALOG.tasks.map((t) => {
   const m = t.match, name = m && `${esc(m.benchmark)}, ${esc(m.task)}`;
-  return `<tr><td><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
+  const plate = CATALOG.plates.find((p) => p.tasks.includes(t.id));
+  return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="Watch: ${esc(t.name)}"><img src="clips/${t.id}.webp" width="640" height="480" alt="" loading="lazy"></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
     `<td>${m ? `${m.link ? `<a href="${esc(m.link)}" rel="noopener">${name}</a>` : name}<small>${esc(m.differs)}</small>` : t.easier_than ? `<span class="muted">The easy version of “${esc(CATALOG.tasks.find((o) => o.id === t.easier_than).name)}”</span>` : '<span class="muted">We found no close match</span>'}</td>` +
     `<td><span class="state"><i class="dot ${t.status.level}"></i>${t.status.proof && t.status.level !== "simulated" ? `<a href="${esc(t.status.proof.replace(/^site\//, ""))}">${LEVEL[t.status.level][0]}</a>` : LEVEL[t.status.level][0]}</span>${t.simulated ? `<small>A scripted policy finished ${t.simulated.successes} of ${t.simulated.trials} trials. The script knew where the peg was.</small>` : ""}</td></tr>`;
 }).join("") + "</tbody>";
@@ -19,10 +20,34 @@ const OBJECT = Object.fromEntries(CATALOG.objects.map((o) => [o.id, o]));
 const get = (kind, x) => x.files.filter(FILE).map((f) => `<a class="chip" href="files/${kind}/${x.id}/${f}" download="${x.id}-${f}">${esc(FILE(f))}</a>`).join("");
 $("#plate-cards").innerHTML = CATALOG.plates.map((p) => {
   const at = `files/plates/${p.id}/`;
-  return `<article class="card"><img src="${at}plate.svg" alt="Line drawing of the ${esc(p.name)}" loading="lazy"><div class="top"><h3>${esc(p.name)}</h3><span class="state"><i class="dot ${p.status.level}"></i>${LEVEL[p.status.level][0]}</span></div>` +
+  const shown = p.tasks.filter((t) => TASK[t].clip), drawing = `<img src="${at}plate.svg" alt="Line drawing of the ${esc(p.name)}" loading="lazy">`;
+  const clip = shown.length ? `<div class="clip"><video muted loop playsinline preload="none" width="640" height="480"></video><p class="caption"></p>${shown.length > 1 ? `<div class="chips" role="group" aria-label="Which task to show">${shown.map((t) => `<button class="chip" type="button" data-clip="${t}">${esc(TASK[t].name)}</button>`).join("")}</div>` : ""}</div>` : drawing;
+  return `<article class="card" id="plate-${p.id}" data-clips="${shown.join(" ")}">${clip}<div class="top"><h3>${esc(p.name)}</h3><span class="state"><i class="dot ${p.status.level}"></i>${LEVEL[p.status.level][0]}</span></div>` +
     `<p>${esc(p.summary)}</p><dl><dt>Task</dt><dd>${p.tasks.map((t) => esc(TASK[t].name)).join(", ")}</dd><dt>Objects</dt><dd>${p.objects.map((o) => `<a href="#object-${o}">${esc(OBJECT[o].name)}</a>`).join(", ")}</dd>${p.hardware?.length ? `<dt>Hardware</dt><dd>${p.hardware.map(esc).join("<br>")}</dd>` : ""}<dt>By</dt><dd>${esc(p.by)}</dd></dl>` +
-    `<div class="get">${get("plates", p)}<span class="muted">Fits standard ${p.standard}</span></div></article>`;
+    `<div class="get">${shown.length ? `<span class="line">${drawing}</span>` : ""}${get("plates", p)}<span class="muted">Fits standard ${p.standard}</span></div></article>`;
 }).join("");
+
+// ---- the clips -----------------------------------------------------------------------------------
+// A clip loads when its card comes near, plays only on screen, and stops for the pause button and for people who ask for less motion.
+let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const near = new Set(), videos = [...document.querySelectorAll(".clip video")];
+const run = () => { for (const v of videos) if (near.has(v) && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
+function show(card, id) {
+  const v = card.querySelector("video"), say = card.querySelector(".caption"), lines = TASK[id].clip;
+  v.pause(); v.removeAttribute("src"); v.poster = `clips/${id}.webp`; v.dataset.src = `clips/${id}.mp4`; v.setAttribute("aria-label", `A short animation of the task: ${TASK[id].name}`);
+  const caption = () => { const t = lines.findLast((c) => c.at <= v.currentTime + 0.05)?.say ?? lines[0].say; if (say.textContent !== t) say.textContent = t; };
+  v.ontimeupdate = caption; v.onseeked = caption; say.textContent = lines[0].say;
+  card.querySelectorAll("[data-clip]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.clip === id));
+  run();
+}
+const watch = new IntersectionObserver((es) => { for (const e of es) near[e.isIntersecting ? "add" : "delete"](e.target); run(); }, { rootMargin: "80px" });
+for (const v of videos) { const card = v.closest(".card"); show(card, card.dataset.clips.split(" ")[0]); watch.observe(v); }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-clip]"), a = e.target.closest("[data-show]");
+  if (b) show(b.closest(".card"), b.dataset.clip);
+  if (a) show(document.querySelector(a.getAttribute("href")), a.dataset.show);
+});
+addEventListener("mobius-pause", (e) => { paused = e.detail; run(); });
 $("#object-cards").innerHTML = CATALOG.objects.map((o) => `<article class="card object" id="object-${o.id}"><img src="files/objects/${o.id}/object.svg" alt="Line drawing of the ${esc(o.name.toLowerCase())}" loading="lazy"><div class="top"><h3>${esc(o.name)}</h3></div><p>${esc(o.summary)}</p>` +
   `<dl><dt>Size</dt><dd>${o.size.join(" × ")} mm</dd><dt>Weight</dt><dd>${o.grams} g if solid</dd><dt>Used by</dt><dd>${CATALOG.plates.filter((p) => p.objects.includes(o.id)).map((p) => esc(p.name)).join(", ")}</dd></dl><div class="get">${get("objects", o)}</div></article>`).join("");
 const made = new Set(CATALOG.plates.flatMap((p) => p.tasks));
