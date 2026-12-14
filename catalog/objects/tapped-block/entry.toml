@@ -3,6 +3,7 @@ by = "The MÖBIUS Authors"
 summary = "This block has a thread for the headless screw. A thin lip stops the screw after about one turn."
 print = "PETG, lip down"
 license = "CC-BY-4.0"
+tags = { flat = 2, capsule = 1 }            # NFC tags inside it. docs/api.md says how MÖBIUS reads them.
 
 [status]
 level = "cad"

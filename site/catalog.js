@@ -253,7 +253,8 @@ const CATALOG = {
      "at": 3.6,
      "say": "Let go, and it drops onto the belts below."
     }
-   ]
+   ],
+   "clip_version": "6ef5e6c4"
   },
   {
    "name": "Insert a peg",
@@ -309,7 +310,8 @@ const CATALOG = {
      "at": 4.5,
      "say": "Let go."
     }
-   ]
+   ],
+   "clip_version": "a5ffdcb1"
   },
   {
    "name": "Screw a part through",
@@ -362,7 +364,8 @@ const CATALOG = {
      "at": 4.4,
      "say": "The thread runs out, and it drops."
     }
-   ]
+   ],
+   "clip_version": "7aa327ab"
   },
   {
    "name": "Turn a driver",
@@ -423,7 +426,8 @@ const CATALOG = {
      "at": 6.6,
      "say": "Put the driver back."
     }
-   ]
+   ],
+   "clip_version": "00fdbe4b"
   },
   {
    "name": "Hold a lid open",
@@ -475,7 +479,8 @@ const CATALOG = {
      "at": 5.1,
      "say": "Let go, and the lid shuts itself."
     }
-   ]
+   ],
+   "clip_version": "8fef99c1"
   },
   {
    "name": "Open and shut a drawer",
@@ -527,7 +532,8 @@ const CATALOG = {
      "at": 5.2,
      "say": "Shut it for the next trial."
     }
-   ]
+   ],
+   "clip_version": "9ff09903"
   },
   {
    "name": "Steer through a maze",
@@ -572,7 +578,8 @@ const CATALOG = {
      "at": 6.2,
      "say": "The pin leaves the groove, and the part drops."
     }
-   ]
+   ],
+   "clip_version": "d4bbc3ef"
   },
   {
    "name": "Turn a knob to release",
@@ -620,7 +627,8 @@ const CATALOG = {
      "at": 4.6,
      "say": "The part drops, and the shutter shuts itself."
     }
-   ]
+   ],
+   "clip_version": "fe53369e"
   },
   {
    "name": "Hold a knob open",
@@ -672,7 +680,8 @@ const CATALOG = {
      "at": 4.9,
      "say": "Let go, and the shutter shuts itself."
     }
-   ]
+   ],
+   "clip_version": "afe17ede"
   },
   {
    "name": "Screw two parts together",
@@ -725,7 +734,8 @@ const CATALOG = {
      "at": 5.0,
      "say": "Push it along. Only a finished piece reaches the hole."
     }
-   ]
+   ],
+   "clip_version": "8f58810d"
   },
   {
    "name": "Take two parts apart",
@@ -779,7 +789,8 @@ const CATALOG = {
      "at": 6.2,
      "say": "Put the block through its slot."
     }
-   ]
+   ],
+   "clip_version": "63cfd7fe"
   },
   {
    "name": "Hold a drawer open",
@@ -831,7 +842,8 @@ const CATALOG = {
      "at": 4.9,
      "say": "Let go, and the drawer shuts itself."
     }
-   ]
+   ],
+   "clip_version": "987bd441"
   }
  ],
  "plates": [
@@ -1173,6 +1185,10 @@ const CATALOG = {
    "summary": "This is a 24 mm shaft with a short 30 mm thread in the middle. It works either way up.",
    "print": "PETG, standing up, with a brim",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1187,7 +1203,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1196,6 +1213,10 @@ const CATALOG = {
    "summary": "It measures 29.4 mm across its flats, like FMB's small hexagon peg.",
    "print": "PETG, standing up",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1210,7 +1231,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1219,6 +1241,10 @@ const CATALOG = {
    "summary": "This maze takes 9 moves, with 4 turns and 1 lift. It has 5 dead ends. Run tools/maze_part.py --level forks --seed 3 to make it again.",
    "print": "PETG, standing up with the handle on top",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "show_side": 225,
    "status": {
     "level": "cad",
@@ -1234,7 +1260,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1243,6 +1270,10 @@ const CATALOG = {
    "summary": "This maze takes 7 moves, with 3 turns and no dead ends. Run tools/maze_part.py --level stairs --seed 2 to make it again.",
    "print": "PETG, standing up with the handle on top",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "show_side": 0,
    "status": {
     "level": "cad",
@@ -1258,7 +1289,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1267,6 +1299,10 @@ const CATALOG = {
    "summary": "It measures 32.4 × 20.9 mm, like FMB's small rectangle peg.",
    "print": "PETG, standing up",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1281,7 +1317,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1290,6 +1327,10 @@ const CATALOG = {
    "summary": "It is 32.4 mm across, like FMB's small round peg.",
    "print": "PETG, standing up",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 0
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1304,7 +1345,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1313,6 +1355,10 @@ const CATALOG = {
    "summary": "This screw is too short for fingers once it sits in its ring. It has a 5.5 mm square socket in both ends, so it works either way up.",
    "print": "PETG, standing up",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 2
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1327,7 +1373,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   },
   {
@@ -1336,6 +1383,10 @@ const CATALOG = {
    "summary": "This block has a thread for the headless screw. A thin lip stops the screw after about one turn.",
    "print": "PETG, lip down",
    "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 2,
+    "capsule": 1
+   },
    "status": {
     "level": "cad",
     "proof": "check.json"
@@ -1350,7 +1401,8 @@ const CATALOG = {
    "files": [
     "object.step",
     "object_print.stl",
-    "object.svg"
+    "object.svg",
+    "tags.webp"
    ]
   }
  ],
@@ -1585,9 +1637,14 @@ const CATALOG = {
     },
     {
      "qty": 50,
-     "name": "NFC tag, 12 × 19 mm",
-     "detail": "NTAG213, two for each object",
+     "name": "Flat NFC tag, 12 × 19 mm",
+     "detail": "NTAG213. Every object takes two.",
      "link": "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html"
+    },
+    {
+     "qty": 10,
+     "name": "Glass capsule NFC tag, 2 × 12 mm",
+     "detail": "NTAG216. The tapped block takes one, and the short screw takes two."
     },
     {
      "qty": 1,

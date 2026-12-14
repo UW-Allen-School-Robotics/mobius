@@ -8,14 +8,14 @@ $("#legend").innerHTML = CATALOG.levels.map((l) => `<span><i class="dot ${l}"></
 $("#task-table").innerHTML = `<thead><tr><th>Task</th><th>Skill</th><th>Arms</th><th>Closest task elsewhere</th><th>Status</th></tr></thead><tbody>` + CATALOG.tasks.map((t) => {
   const m = t.match, name = m && `${esc(m.benchmark)}, ${esc(m.task)}`;
   const plate = CATALOG.plates.find((p) => p.tasks.includes(t.id));
-  return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="Watch: ${esc(t.name)}"><img src="clips/${t.id}.webp" width="640" height="480" alt="" loading="lazy"></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
+  return `<tr><td class="withclip">${t.clip ? `<a href="#plate-${plate?.id}" data-show="${t.id}" aria-label="Watch: ${esc(t.name)}"><img src="clips/${t.id}.webp?v=${t.clip_version}" width="640" height="480" alt="" loading="lazy"></a>` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.summary)}</small></span></td><td>${esc(t.skill)}</td><td class="nowrap">${t.arms} or more</td>` +
     `<td>${m ? `${m.link ? `<a href="${esc(m.link)}" rel="noopener">${name}</a>` : name}<small>${esc(m.differs)}</small>` : t.easier_than ? `<span class="muted">The easy version of “${esc(CATALOG.tasks.find((o) => o.id === t.easier_than).name)}”</span>` : '<span class="muted">We found no close match</span>'}</td>` +
     `<td><span class="state"><i class="dot ${t.status.level}"></i>${t.status.proof && t.status.level !== "simulated" ? `<a href="${esc(t.status.proof.replace(/^site\//, ""))}">${LEVEL[t.status.level][0]}</a>` : LEVEL[t.status.level][0]}</span>${t.simulated ? `<small>A scripted policy finished ${t.simulated.successes} of ${t.simulated.trials} trials. The script knew where the peg was.</small>` : ""}</td></tr>`;
 }).join("") + "</tbody>";
 
 // ---- the plates ----------------------------------------------------------------------------------
 const TASK = Object.fromEntries(CATALOG.tasks.map((t) => [t.id, t]));
-const FILE = (f) => ({ "plate.step": "STEP", "plate_print.stl": "STL to print", "plate.svg": "", "object.step": "STEP", "object_print.stl": "STL to print", "object.svg": "" }[f] ?? f);
+const FILE = (f) => ({ "plate.step": "STEP", "plate_print.stl": "STL to print", "plate.svg": "", "object.step": "STEP", "object_print.stl": "STL to print", "object.svg": "", "tags.webp": "" }[f] ?? f);
 const OBJECT = Object.fromEntries(CATALOG.objects.map((o) => [o.id, o]));
 const get = (kind, x) => x.files.filter(FILE).map((f) => `<a class="chip" href="files/${kind}/${x.id}/${f}" download="${x.id}-${f}">${esc(FILE(f))}</a>`).join("");
 $("#plate-cards").innerHTML = CATALOG.plates.map((p) => {
@@ -34,7 +34,7 @@ const near = new Set(), videos = [...document.querySelectorAll(".clip video")];
 const run = () => { for (const v of videos) if (near.has(v) && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
 function show(card, id) {
   const v = card.querySelector("video"), say = card.querySelector(".caption"), lines = TASK[id].clip;
-  v.pause(); v.removeAttribute("src"); v.poster = `clips/${id}.webp`; v.dataset.src = `clips/${id}.mp4`; v.setAttribute("aria-label", `A short animation of the task: ${TASK[id].name}`);
+  v.pause(); v.removeAttribute("src"); v.poster = `clips/${id}.webp?v=${TASK[id].clip_version}`; v.dataset.src = `clips/${id}.mp4?v=${TASK[id].clip_version}`; v.setAttribute("aria-label", `A short animation of the task: ${TASK[id].name}`);
   const caption = () => { const t = lines.findLast((c) => c.at <= v.currentTime + 0.05)?.say ?? lines[0].say; if (say.textContent !== t) say.textContent = t; };
   v.ontimeupdate = caption; v.onseeked = caption; say.textContent = lines[0].say;
   card.querySelectorAll("[data-clip]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.clip === id));
@@ -48,8 +48,9 @@ document.addEventListener("click", (e) => {
   if (a) show(document.querySelector(a.getAttribute("href")), a.dataset.show);
 });
 addEventListener("mobius-pause", (e) => { paused = e.detail; run(); });
-$("#object-cards").innerHTML = CATALOG.objects.map((o) => `<article class="card object" id="object-${o.id}"><img src="files/objects/${o.id}/object.svg" alt="Line drawing of the ${esc(o.name.toLowerCase())}" loading="lazy"><div class="top"><h3>${esc(o.name)}</h3></div><p>${esc(o.summary)}</p>` +
-  `<dl><dt>Size</dt><dd>${o.size.join(" × ")} mm</dd><dt>Weight</dt><dd>${o.grams} g if solid</dd><dt>Used by</dt><dd>${CATALOG.plates.filter((p) => p.objects.includes(o.id)).map((p) => esc(p.name)).join(", ")}</dd></dl><div class="get">${get("objects", o)}</div></article>`).join("");
+const tags = (t) => [[t.flat, "flat", "flat"], [t.capsule, "glass capsule", "glass capsules"]].filter((x) => x[0]).map(([n, one, many]) => `${n} ${n > 1 ? many : one}`).join(" and ");
+$("#object-cards").innerHTML = CATALOG.objects.map((o) => `<article class="card object" id="object-${o.id}"><div class="pair"><img src="files/objects/${o.id}/object.svg" alt="Line drawing of the ${esc(o.name.toLowerCase())}" loading="lazy">${o.files.includes("tags.webp") ? `<img src="files/objects/${o.id}/tags.webp" alt="The same part, see-through, with its tags: ${tags(o.tags)}" loading="lazy">` : ""}</div><div class="top"><h3>${esc(o.name)}</h3></div><p>${esc(o.summary)}</p>` +
+  `<dl><dt>Size</dt><dd>${o.size.join(" × ")} mm</dd><dt>Weight</dt><dd>${o.grams} g if solid</dd>${o.tags ? `<dt>NFC tags</dt><dd>${tags(o.tags)}</dd>` : ""}<dt>Used by</dt><dd>${CATALOG.plates.filter((p) => p.objects.includes(o.id)).map((p) => esc(p.name)).join(", ")}</dd></dl><div class="get">${get("objects", o)}</div></article>`).join("");
 const made = new Set(CATALOG.plates.flatMap((p) => p.tasks));
 $("#wanted").innerHTML = CATALOG.tasks.filter((t) => !made.has(t.id) && t.status.level === "sketch").map((t) => `<div class="want"><b>${esc(t.name)}</b><span>${esc(t.summary)}</span></div>`).join("");
 

@@ -49,7 +49,10 @@ def main():
         where = f"tasks/{t['id']}"
         if t["id"] in clips:                             # a clip is optional, and it needs its film, its still and its captions
             t["clip"] = [dict(at=c["at"], say=c["say"].rstrip(".") + ".") for c in clips[t["id"]]["captions"]]
-            bad += [f"{where}: site/clips/{t['id']}{x} does not exist" for x in (".mp4", ".webp") if not (ROOT / "site" / "clips" / f"{t['id']}{x}").exists()]
+            film = [ROOT / "site" / "clips" / f"{t['id']}{x}" for x in (".mp4", ".webp")]
+            bad += [f"{where}: {f.relative_to(ROOT)} does not exist" for f in film if not f.exists()]
+            if film[0].exists():                         # a new film gets a new address, so no browser keeps showing the old one
+                t["clip_version"] = hashlib.sha256(film[0].read_bytes()).hexdigest()[:8]
         for key in ("name", "order", "summary", "skill", "arms", "levers", "status"):
             if key not in t:
                 bad.append(f"{where}: {key} is missing")
@@ -99,13 +102,16 @@ def main():
         d, e = p.parent, load(p)
         where = f"objects/{d.name}"
         common(d, e, where, ("name", "by", "summary", "print", "license", "status"))
+        tags = e.get("tags")
+        if tags is not None and (set(tags) != {"flat", "capsule"} or not all(isinstance(v, int) and v >= 0 for v in tags.values()) or not sum(tags.values())):
+            bad.append(f"{where}: tags needs flat and capsule, with at least one tag")
         if e.get("status", {}).get("level") == "simulated":
             bad.append(f"{where}: an object can't be simulated by itself. Its task can.")
         c = checked(d, where, "object.step", "check_object.py")
         if c:
             if not c["ok"]:
                 bad.append(f"{where}: the object did not pass its check")
-            objects.append(e | dict(id=d.name, size=c["size"], grams=c["grams"], files=[f for f in ("object.step", "object_print.stl", "object.svg") if (d / f).exists()]))
+            objects.append(e | dict(id=d.name, size=c["size"], grams=c["grams"], files=[f for f in ("object.step", "object_print.stl", "object.svg", "tags.webp") if (d / f).exists()]))
     things = {o["id"] for o in objects}
     known, plates = {t["id"] for t in tasks}, []
     for p in sorted((ROOT / "catalog" / "plates").glob("*/entry.toml")):
