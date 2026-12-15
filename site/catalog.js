@@ -1245,7 +1245,21 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet-pack",
-   "picture": "img/task-cabinet-pack.webp?v=ece53ca3"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the empty cabinet."
+    },
+    {
+     "at": 3.0,
+     "say": "Put each object in, from the back."
+    },
+    {
+     "at": 10.8,
+     "say": "Shut the door. The score is how much it holds, and how many fell."
+    }
+   ],
+   "clip_version": "056ad298"
   },
   {
    "name": "Find an object in a packed cabinet",
@@ -1309,7 +1323,7 @@ const CATALOG = {
      "say": "Drop it down the chute."
     }
    ],
-   "clip_version": "d36d303a"
+   "clip_version": "f41f2660"
   },
   {
    "name": "Unpack a cabinet",
@@ -1351,7 +1365,29 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet-unpack",
-   "picture": "img/task-cabinet-unpack.webp?v=dd1805ba"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the cabinet."
+    },
+    {
+     "at": 3.0,
+     "say": "Take each object out."
+    },
+    {
+     "at": 4.35,
+     "say": "Scan it at the reader."
+    },
+    {
+     "at": 6.6,
+     "say": "Then drop it down the chute."
+    },
+    {
+     "at": 8.1,
+     "say": "An object that falls without a scan counts as a mistake."
+    }
+   ],
+   "clip_version": "b4cd799f"
   },
   {
    "name": "Steer through a 3D maze",
