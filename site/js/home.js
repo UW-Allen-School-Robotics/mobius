@@ -5,11 +5,11 @@ const was = location.hash.slice(1), kind = was.split("-")[0], moved = OLD[was] ?
 if (moved) location.replace(moved);
 
 $("#task-count").textContent = CATALOG.tasks.length;
-$("#mosaic").innerHTML = ["sprung-lid", "gears", "cabinet-pack", "maze-3d", "knob-hold", "set-a-dial"].map((id) => TASK[id]).map((t) =>
+$("#mosaic").innerHTML = ["sprung-lid", "gears", "cabinet-pack", "maze-3d", "knob-hold", "set-a-dial", "fmb-insertion", "squeeze", "take-apart"].map((id) => TASK[id]).map((t) =>
   `<a href="tasks.html#task-${t.id}"><span class="film"><video muted loop playsinline preload="none" width="640" height="480" poster="clips/${t.id}.webp?v=${t.clip_version}" data-src="clips/${t.id}.mp4?v=${t.clip_version}" aria-hidden="true"></video></span><b>${esc(t.name)}</b></a>`).join("");
-$("#drawings").innerHTML = ["fmb-quadrant", "knob-quadrant", "maze-quadrant", "drawer-quadrant", "lid-quadrant", "pegboard-quadrant"].map((id) => `<a href="catalog.html#plate-${id}"><img src="files/plates/${id}/plate.svg" alt="${esc(PLATE[id].name)}" loading="lazy"></a>`).join("");
+$("#drawings").innerHTML = ["fmb-quadrant", "knob-quadrant", "maze-quadrant", "drawer-quadrant"].map((id) => `<a href="catalog.html#plate-${id}"><img src="files/plates/${id}/plate.svg" alt="${esc(PLATE[id].name)}" loading="lazy"></a>`).join("");
 $("#catalog-say").textContent = `${CATALOG.plates.length} plates, ${CATALOG.inserts.length} inserts and ${CATALOG.objects.length} objects`;
 $("#home-map").src = `files/setups/${CATALOG.setups[0].id}.svg`;
-const levels = CATALOG.published.levels;
-$("#minicards").innerHTML = CATALOG.published.cards.slice(0, 3).map((c) => `<div><b>${esc(c.name)}</b><div class="lvbar" role="img" aria-label="${esc(levels.map((l) => `${l.name}: ${c.counts[l.id].likely}`).join(", "))}">${levels.filter((l) => c.counts[l.id].likely).map((l) => `<i class="lv-${l.id}" style="flex:${c.counts[l.id].likely}" title="${esc(`${l.name}: ${c.counts[l.id].likely}`)}">${c.counts[l.id].likely / c.total > 0.08 ? `<b>${c.counts[l.id].likely}</b>` : ""}</i>`).join("")}</div></div>`).join("") +
-  `<p>${CATALOG.published.cards.length - 3} more, from ${esc(CATALOG.published.cards[3].name)} to ${esc(CATALOG.published.cards.at(-1).name)}</p><div class="rskey">${levels.map((l) => `<span><i class="sw lv-${l.id}"></i>${esc(l.name)}</span>`).join("")}</div>`;
+$("#card-count").textContent = CATALOG.published.cards.length;
+$("#minicards").innerHTML = CATALOG.published.cards.map((c) => `<a href="report-cards.html#card-${c.id}">${badge(c.grade, "small")}${esc(c.name)}</a>`).join("");
+$("#gline").innerHTML = CATALOG.published.grades.map((g) => `<span><b>${g.id}</b> ${esc(g.name)}</span>`).join("");

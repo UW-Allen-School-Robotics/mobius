@@ -12,6 +12,13 @@ const get = (kind, x) => x.files.filter(FILE).map((f) => `<a class="chip" href="
 const FAMILY = Object.fromEntries(CATALOG.families.map((f) => [f.id, f])), CHAIN = Object.fromEntries(CATALOG.chains.map((c) => [c.id, c]));
 const INSERT = Object.fromEntries(CATALOG.inserts.map((x) => [x.id, x])), TOOL = Object.fromEntries(CATALOG.tools.map((x) => [x.id, x]));
 
+// A report card's letter, and how many of its tasks earn each one.
+const badge = (g, size = "") => `<b class="grade g${g[0]} ${size}" aria-label="Grade ${g}">${g}</b>`;
+function gradeStrip(c) {
+  const all = Object.entries(c.letters).filter((x) => x[1]);
+  return `<span class="strip" role="img" aria-label="${all.map(([g, n]) => `${g}: ${n}`).join(", ")}">${all.map(([g, n]) => `<i class="g${g}" style="flex:${n}" title="${g}: ${n} of ${c.total}">${n / c.total > 0.12 ? `${g} ${n}` : ""}</i>`).join("")}</span>`;
+}
+
 // A caption that changes with its animation keeps room for its longest line, so the page around it never moves.
 // It lays every line in the same place and shows one. The result is a function that takes the number of the line to show.
 function caption(el, lines) {

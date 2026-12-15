@@ -1,0 +1,85 @@
+name = "RoboTwin 2.0"
+kind = "Simulated tasks for two arms"
+by = "The RoboTwin authors"
+link = "https://robotwin-platform.github.io/"
+unit = ["task", "tasks"]
+order = 9
+graded = "2026-12-15"
+how = "names"
+counted = "All 50 tasks in the repository"
+basis = "We graded these from the tasks' names and typical sizes. Five tasks use plain blocks whose sizes are in the code, and tools/pack.py checked those."
+says = "Its bells and switches reset themselves, and its block tasks could ride the belts. The rest runs on any flat table."
+
+[[group]]
+items = ["Click alarmclock", "Click bell", "Turn switch", "Press stapler"]
+needs = []
+reset = ["digital"]
+why = "The object stays where it is, and the machine counts each press."
+
+[[group]]
+items = ["Open microwave"]
+needs = ["flat-top"]
+reset = ["driven"]
+fixture = true
+why = "A motor or a spring shuts the door."
+
+[[group]]
+items = ["Put object cabinet"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+fixture = true
+why = "A motor shuts the drawer, and the robot takes the object out."
+
+[[group]]
+items = ["Dump bin bigbin"]
+needs = ["flat-top"]
+reset = ["confederate"]
+start = "What is dumped lands somewhere new every time."
+why = "Somebody has to fill the small bin again."
+
+[[group]]
+items = ["Adjust bottle", "Beat block hammer", "Grab roller", "Handover mic", "Lift pot", "Move can pot", "Move pillbottle pad", "Move stapler pad", "Pick diverse bottles", "Pick dual bottles", "Place A to B left", "Place A to B right", "Place bread basket", "Place bread skillet", "Place burger fries", "Place can basket", "Place cans plasticbox", "Place container plate", "Place dual shoes", "Place empty cup", "Place fan", "Place mouse pad", "Place object basket", "Place object scale", "Place object stand", "Place phone stand", "Place shoe", "Put bottles dustbin", "Rotate qrcode", "Scan object", "Shake bottle", "Shake bottle horizontally", "Stack bowls three", "Stack bowls two", "Stamp seal"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Hanging mug"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Open laptop"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "motor", grade = "A" }
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Move playingcard away"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "It needs a table, and the robot puts the cards back."
+
+[[group]]
+items = ["Stack blocks two", "Stack blocks three", "Blocks ranking by color"]
+needs = []
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "The blocks are 36 to 66 mm, and the one that changes hands is 60 × 60 × 200 mm. They fit the turntable, packed closer than on RoboTwin's table. The robot moves them back."
+
+[[group]]
+items = ["Handover block"]
+needs = []
+reset = ["self"]
+why = "The blocks are 36 to 66 mm, and the one that changes hands is 60 × 60 × 200 mm. They fit the turntable, packed closer than on RoboTwin's table. The robot moves them back."
+
+[[group]]
+items = ["Blocks ranking size"]
+needs = []
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "The blocks are 36 to 66 mm, and the one that changes hands is 60 × 60 × 200 mm. They fit the turntable, packed closer than on RoboTwin's table. The robot moves them back."

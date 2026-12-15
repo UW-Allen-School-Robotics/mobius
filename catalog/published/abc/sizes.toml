@@ -1,0 +1,51 @@
+# What ABC's tasks need, and how big it is, for tools/pack.py. Sizes are in mm, seen from above.
+# They come from the scene files and the code that places the objects, in abc_sim of https://github.com/amazon-far/abc. Where ABC varies a size or a count,
+# this file has the largest. Tasks whose parts exist only as meshes aren't here.
+
+[size]
+bin = [245, 245]                                                 # 175 mm across at the rim, and up to 1.4 times that
+bottle = [186, 58]                                               # the longest of 19 and the widest, 10% larger
+counting_box = { size = [316, 252], fixed = true }
+counted_object = [76, 67]                                        # ABC has 12 on the table and asks for up to 8 of them
+chess_board = { size = [464, 464], fixed = true }
+letter_block = [30, 30]
+lego_bin = { size = [167, 155], fixed = true }
+lego_brick = [55, 28]
+nut_or_bolt_bin = { size = [200, 174], fixed = true }
+nut = [32, 27]
+bolt = [53, 24]
+cabinet = { size = [228, 309], fixed = true, opens = 216 }
+small_bin = [150, 140]
+tray_and_handles = { size = [324, 306], fixed = true }
+
+[[task]]
+items = ["Put plastic bottles in a bin"]
+uses = ["bin", "bottle * 6"]
+
+[[task]]
+items = ["Count objects into a box"]
+uses = ["counting_box", "counted_object * 8"]
+
+[[task]]
+items = ["Chess"]
+uses = ["chess_board"]
+
+[[task]]
+items = ["Spell with letter blocks"]
+uses = ["letter_block * 26"]
+
+[[task]]
+items = ["Sort LEGO bricks"]
+uses = ["lego_bin * 3", "lego_brick * 27"]
+
+[[task]]
+items = ["Sort nuts and bolts"]
+uses = ["nut_or_bolt_bin * 2", "nut * 20", "bolt * 20"]
+
+[[task]]
+items = ["Search through drawers"]
+uses = ["cabinet", "small_bin"]
+
+[[task]]
+items = ["Balance a ball on a tray"]
+uses = ["tray_and_handles"]

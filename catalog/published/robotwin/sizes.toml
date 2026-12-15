@@ -1,0 +1,27 @@
+# What RoboTwin's block tasks need, and how big it is, for tools/pack.py. Sizes are in mm, seen from above.
+# They come from each task's own code (envs/ in https://github.com/RoboTwin-Platform/RoboTwin). Where a size varies, this file has the largest.
+# The other tasks use models whose sizes the code doesn't give.
+
+[size]
+block = [50, 50]
+large_block = [66, 66]
+medium_block = [54, 54]
+small_block = [42, 42]
+long_block = [200, 60]                                           # it stands 200 mm tall, and it may fall over
+pad = { size = [100, 100], fixed = true }
+
+[[task]]
+items = ["Stack blocks two"]
+uses = ["block * 2"]
+
+[[task]]
+items = ["Stack blocks three", "Blocks ranking by color"]
+uses = ["block * 3"]
+
+[[task]]
+items = ["Blocks ranking size"]
+uses = ["large_block", "medium_block", "small_block"]
+
+[[task]]
+items = ["Handover block"]
+uses = ["long_block", "pad"]

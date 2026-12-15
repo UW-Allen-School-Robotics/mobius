@@ -6,64 +6,107 @@ scripts: home.js sketches.js clips.js
   <header class="hero">
     <div class="herotop">
       <div class="herotext">
-        <h1>Real Robots.<br>Real Parts.<br>No Manual Resets.</h1>
-        <p class="lede">Testing a policy on hardware usually means resetting the scene by hand after every try. MÖBIUS resets it, scores it and brings the next task
-          by itself.</p>
-        <p class="doors"><a class="door" href="how.html">See how it works</a><a class="door plain" href="report-cards.html">Can it run mine?</a></p>
+        <h1>Real Robots.<br>Real Parts.<br>No Manual Resets.<sup>*</sup></h1>
+        <p class="lede">MÖBIUS is an open robot benchmark that resets, scores and changes its own tasks. Bring your robot, and run our tasks or yours.</p>
+        <p class="doors"><a class="door" href="how.html">See how it works</a><a class="door plain" href="tabletop.html">Make it a tabletop</a></p>
+        <p class="fine">*For MÖBIUS's own tasks. The <a href="report-cards.html">report cards</a> show how other benchmarks reset.</p>
       </div>
       <figure class="film herofilm"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/run.webp" data-src="films/run.mp4" aria-label="An animation of MÖBIUS at work. The belts carry pegs round while two arms put a peg through a block. The table turns, one arm holds a sprung lid open and the other puts its peg in."></video>
         <button class="chip pause-all" type="button"></button></figure>
     </div>
   </header>
 
-  <div class="tiles">
-    <section class="tile tall">
-      <h2><a href="how.html">Every part comes back</a></h2>
-      <p>Four belts return each part. Light beams, tag readers and a camera score every try.</p>
-      <svg id="sk-loop" viewBox="-345 -462 690 1110" role="img" aria-label="MÖBIUS from above. Parts ride four belts round a square. Two arms pick each part and put it through the turntable, and a chute returns it to the belts."></svg>
-    </section>
-    <section class="tile wide">
-      <h2><a href="tasks.html"><span id="task-count"></span> tasks, from a loose drop to a 3D maze</a></h2>
-      <div class="mosaic" id="mosaic"></div>
-    </section>
-    <section class="tile wide">
-      <h2><a href="report-cards.html">Can it run somebody else's experiment?</a></h2>
-      <p>We grade published policies and objects by how much MÖBIUS has to change.</p>
-      <div class="minicards" id="minicards"></div>
-    </section>
-    <section class="tile">
-      <h2><a href="tasks.html">A quarter turn brings the next task</a></h2>
-      <svg id="sk-turn" viewBox="-290 -204 580 432" role="img" aria-label="The turntable from above. It makes a quarter turn, and a different task comes to the front."></svg>
-      <p class="say" id="sk-turn-say"></p>
-    </section>
-    <section class="tile">
-      <h2><a href="add.html">Swap in a plate of your own</a></h2>
-      <svg id="sk-swap" viewBox="-204 -204 640 408" role="img" aria-label="One quadrant of the turntable comes off, and a different one takes its place."></svg>
-      <p class="say" id="sk-swap-say"></p>
-    </section>
-    <section class="tile">
-      <h2><a href="catalog.html">Download it and print it</a></h2>
-      <div class="drawings" id="drawings"></div>
-      <p class="say" id="catalog-say"></p>
-    </section>
-    <section class="tile half">
-      <h2><a href="how.html#robots">Bring the robot you have</a></h2>
-      <div class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video></div>
-    </section>
-    <section class="tile half">
-      <h2><a href="tabletop.html">Make it a tabletop experiment</a></h2>
-      <div class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/table.webp" data-src="films/table.mp4" aria-label="An animation of a recovery. A robot arm drops a peg on the tabletop, picks it up again and puts it through its hole."></video></div>
-    </section>
-    <section class="tile">
-      <h2><a href="new-tasks.html">Try new kinds of test</a></h2>
-      <div class="film square"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-cross.webp" data-src="films/trapped-maze-cross.mp4" aria-label="An animation of the trapped maze with three shapes. Each peg follows its own way, and the ways cross."></video></div>
-    </section>
-    <section class="tile">
-      <h2><a href="experiment.html">Run the same test as another lab</a></h2>
-      <img class="map" id="home-map" alt="A map from above of two arms, the four belts and the turntable." loading="lazy">
-    </section>
-    <section class="tile">
-      <h2><a href="build.html">Build one</a></h2>
-      <img class="cover" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
-    </section>
-  </div>
+  <section class="band" aria-labelledby="others">
+    <header><h2 id="others">Run tabletop experiments, policies and benchmarks</h2><p>Keep the policy and the benchmark that you already use. The tabletop gives them a plain surface to work on.</p></header>
+    <div class="tiles">
+      <section class="tile full feature">
+        <h3><a href="tabletop.html">Make it a tabletop experiment</a></h3>
+        <div class="film"><video muted loop playsinline preload="none" width="1600" height="900" poster="films/assembly.webp" data-src="films/assembly.mp4" aria-label="An animation of MÖBIUS becoming a tabletop experiment. A white tabletop drops on, a wing with two robot arms slides in and the sides get wider. A hatch opens, and an arm takes a peg off the belt below. The other arm puts it through its hole. Then walls go up. The turntable turns through a door of soft strips. Then a second wing with two more arms joins on the far side."></video></div>
+      </section>
+      <section class="tile full">
+        <h3><a href="report-cards.html"><span id="card-count"></span> benchmarks, graded for MÖBIUS</a></h3>
+        <div class="minicards" id="minicards"></div>
+        <p class="gline" id="gline"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="resets">
+    <header><h2 id="resets">Native MÖBIUS tasks reset themselves</h2><p>Every part comes back, and every try is scored. A run keeps going after you leave.</p></header>
+    <div class="tiles">
+      <section class="tile tall">
+        <h3><a href="how.html">Four belts return each part</a></h3>
+        <p>Light beams, tag readers and a camera score every try.</p>
+        <svg id="sk-loop" viewBox="-345 -462 690 1110" role="img" aria-label="MÖBIUS from above. Parts ride four belts round a square. Two arms pick each part and put it through the turntable, and a chute returns it to the belts."></svg>
+      </section>
+      <section class="tile wide">
+        <h3><a href="tasks.html"><span id="task-count"></span> tasks, from a loose drop to a 3D maze</a></h3>
+        <div class="mosaic" id="mosaic"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="new">
+    <header><h2 id="new">Novel tasks with adaptable difficulty</h2><p>The belts, the turntable and motorized plates change the task during a run, so it can get harder as your policy gets better.</p></header>
+    <div class="tiles">
+      <section class="tile half">
+        <h3><a href="new-tasks.html#moving">Press a button that runs away</a></h3>
+        <div class="film square"><video muted loop playsinline preload="none" width="960" height="720" poster="films/runaway-button.webp" data-src="films/runaway-button.mp4" aria-label="An animation of a red button that slides in and out on a plate while the turntable swings it sideways. A hand chases it and presses it twice, and it turns green each time."></video></div>
+      </section>
+      <section class="tile half">
+        <h3><a href="new-tasks.html#moving">Follow a hole that moves</a></h3>
+        <div class="film square"><video muted loop playsinline preload="none" width="960" height="720" poster="films/moving-hole.webp" data-src="films/moving-hole.mp4" aria-label="An animation of a hole that slides from one end of a plate to the other. A hand with a peg follows it and drops the peg through."></video></div>
+      </section>
+      <section class="tile">
+        <h3><a href="tasks.html">A quarter turn brings a harder task</a></h3>
+        <svg id="sk-turn" viewBox="-290 -204 580 432" role="img" aria-label="The turntable from above. It makes a quarter turn, and a different task comes to the front."></svg>
+        <p class="say" id="sk-turn-say"></p>
+      </section>
+      <section class="tile">
+        <h3><a href="new-tasks.html">A maze that turns with the part inside</a></h3>
+        <div class="film square"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-cross.webp" data-src="films/trapped-maze-cross.mp4" aria-label="An animation of the trapped maze with three shapes. Each peg follows its own way, and the ways cross."></video></div>
+      </section>
+      <section class="tile">
+        <h3><a href="new-tasks.html">A script makes mazes as hard as you want</a></h3>
+        <div class="film square"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-single.webp" data-src="films/trapped-maze-single.mp4" aria-label="An animation of the trapped maze with one shape. A round peg slides along the lanes, the turntable turns twice, and the peg falls through the last hole."></video></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="robots">
+    <header><h2 id="robots">Works with any robot</h2><p>Bring one arm, two arms, a humanoid or a robot that drives. It keeps its own controller and cameras.</p></header>
+    <div class="tiles">
+      <section class="tile half">
+        <h3><a href="how.html#robots">One robot on each side</a></h3>
+        <div class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video></div>
+      </section>
+      <section class="tile half">
+        <h3><a href="how.html#robots">A robot that drives between the sides</a></h3>
+        <div class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp" data-src="films/mobile.mp4" aria-label="An animation of one mobile robot. It picks a peg on side A, carries it through a doorway, finds the table again on side B and puts the peg in its hole. On the next trial the peg falls on the way, and MÖBIUS sends a message that it hasn't come back."></video></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="open">
+    <header><h2 id="open">It's open</h2><p>The design files, the code and the tests are yours to use and change.</p></header>
+    <div class="tiles">
+      <section class="tile quarter">
+        <h3><a href="build.html">Build one</a></h3>
+        <img class="cover" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
+      </section>
+      <section class="tile quarter">
+        <h3><a href="catalog.html">Download it and print it</a></h3>
+        <div class="drawings" id="drawings"></div>
+        <p class="say" id="catalog-say"></p>
+      </section>
+      <section class="tile quarter">
+        <h3><a href="add.html">Swap in a plate of your own</a></h3>
+        <svg id="sk-swap" viewBox="-204 -204 640 408" role="img" aria-label="One quadrant of the turntable comes off, and a different one takes its place."></svg>
+        <p class="say" id="sk-swap-say"></p>
+      </section>
+      <section class="tile quarter">
+        <h3><a href="experiment.html">Run the same test as another lab</a></h3>
+        <img class="map" id="home-map" alt="A map from above of two arms, the four belts and the turntable." loading="lazy">
+      </section>
+    </div>
+  </section>

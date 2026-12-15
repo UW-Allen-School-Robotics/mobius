@@ -7,7 +7,7 @@ before others use it.
 
 ## Running a MÖBIUS
 
-Nobody has built a MÖBIUS yet, and the controller's software doesn't exist. The [API draft](docs/api.md) plans for these rules:
+The [API](docs/api.md) follows these rules:
 
 - **Keep it on a network that you trust.** The API moves motors, so don't put it on the public internet.
 - **Keep both keys secret.** The experiment key can do everything. The robot key can do only what the experiment allows.

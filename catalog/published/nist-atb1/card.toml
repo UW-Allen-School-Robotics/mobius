@@ -3,30 +3,59 @@ kind = "Small-parts assembly, on a real board"
 by = "NIST"
 link = "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
 unit = ["task", "tasks"]
-order = 12
+order = 15
 graded = "2026-12-15"
-how = "published"
+how = "measured"
 counted = "The 20 parts on NIST's score sheet"
-basis = "We took the parts from NIST's own score sheet. A plate would hold a few of them at a time and not NIST's whole board, so the scores wouldn't compare directly."
+basis = "We measured NIST's own 3D models. The board is 384 mm square, so it sits on the flat top in one piece. For the turntable, we split it into smaller fixtures, with openings beside them for parts that drop."
+says = "NIST scores taking each part off as well as putting it on, so the two take turns. Most of its parts are small, so one that drops rides the belts back."
+more = ["gears", "screw-through", "assemble"]
+adds = "MÖBIUS adds gears on a loose shaft, screws that drop through, and two parts that screw together."
 
 [[group]]
-items = ["Small gear", "Medium gear", "Large gear"]
+items = ["Small gear", "Medium gear"]
 needs = []
-reset = ["self"]
-why = "The gears go on their shafts. The robot takes them off again, and NIST scores that too."
+reset = ["recycled"]
+fixture = true
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
+
+[[group]]
+items = ["Large gear"]
+needs = []
+reset = ["recycled"]
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
 
 [[group]]
 items = ["M4 nut", "M8 nut", "M12 nut", "M16 nut"]
 needs = []
-reset = ["self"]
-why = "The robot threads each nut on and then takes it off."
+reset = ["recycled"]
+fixture = true
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
 
 [[group]]
-items = ["BNC connector", "Waterproof connector", "DSUB connector", "USB connector", "RJ45 connector"]
+items = ["BNC connector", "DSUB connector"]
+needs = []
+reset = ["recycled"]
+fixture = true
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
+
+[[group]]
+items = ["USB connector", "RJ45 connector"]
 needs = []
 reset = ["self"]
-why = "The robot plugs each one in and then pulls it out."
+fixture = true
+why = "The plug has a cable, so it stays off the belts. The robot pulls it out again."
+
+[[group]]
+items = ["Waterproof connector"]
+needs = []
+reset = ["recycled"]
+fixture = true
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
 
 [[group]]
 items = ["4 mm rod", "8 mm rod", "12 mm rod", "16 mm rod", "4 × 4 mm bar", "8 × 7 mm bar", "12 × 8 mm bar", "16 × 10 mm bar"]
-open = "The score sheet lists the bars as 300 mm long and gives no length for the rods. Pegs up to about 60 mm would run on the standard machine."
+needs = []
+reset = ["recycled"]
+fixture = true
+why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."

@@ -1,0 +1,10 @@
+# What AutoMate's pairs need, for tools/pack.py. Sizes are in mm, seen from above.
+# The authors scaled each pair so that its longest edge is 100 mm (https://arxiv.org/abs/2407.08028). So the plug and the socket are each 100 mm or less on a side.
+
+[size]
+socket = { size = [100, 100], fixed = true }
+plug = [100, 100]
+
+[[task]]
+items = ["*"]                                                    # every pair on the card
+uses = ["socket", "plug"]

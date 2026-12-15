@@ -1,28 +1,52 @@
 name = "DROID"
-kind = "Dataset, on a Franka arm in many rooms"
+kind = "Dataset and robot station, with one Franka arm"
 by = "Stanford, UC Berkeley, Toyota Research Institute and partners"
 link = "https://droid-dataset.github.io/"
 unit = ["task", "tasks"]
 order = 7
 graded = "2026-12-15"
 how = "names"
-counted = "The six tasks in DROID's own tests. Its 76,000 recordings come from 564 scenes and have no fixed list"
+counted = "The six tasks in DROID's own tests, and the six in PolaRiS, which tests policies on the same station. DROID's 76,000 recordings have no fixed list"
 basis = "The paper gives no sizes. Its robot is one Franka on a rolling desk, with two cameras on tripods and one on the wrist. MÖBIUS would need a Franka on a wing and those cameras."
+says = "It is a robot station more than a set of tasks. Most of what it was tested on runs on any flat table."
 
 [[group]]
-items = ["Close a waffle maker", "Place chips on a plate", "Put an apple in a pot"]
+items = ["Place chips on a plate", "Put an apple in a pot"]
 needs = ["flat-top"]
 reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Close a waffle maker"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "motor", grade = "A" }
 why = "They need a table, and the robot puts everything back with a script."
 
 [[group]]
 items = ["Toast something in an oven", "Clean up a desk"]
 needs = ["flat-top"]
 reset = ["driven", "self"]
+fixture = true
 why = "A motor opens the oven or the drawer again, and the robot takes the object out."
 
 [[group]]
+items = ["PolaRiS: put food in a bowl", "PolaRiS: scrub a pan", "PolaRiS: put a latte cup on a cutting board", "PolaRiS: put scissors in a container", "PolaRiS: put tape in a container"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["PolaRiS: stack blocks on a tray"]
+needs = ["flat-top"]
+reset = ["self"]
+better = { change = "belts-small", grade = "A" }
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
 items = ["Cook lentils"]
-needs = ["new-hardware"]
+needs = ["flat-top"]
 reset = ["confederate"]
-why = "The robot pours lentils, and somebody has to put them back."
+unsuited = "Loose food spills into the belts."
+why = "The table holds the stove and the pan. A person or a second robot puts the lentils back."

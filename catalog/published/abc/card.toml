@@ -7,84 +7,126 @@ order = 1
 graded = "2026-12-15"
 how = "published"
 counted = "20 scenes from ABC's simulator. Jenga and the sorting toy are scenes with no published task, and the rest are tasks"
-basis = "We compared each scene's objects and fixtures with what the machine can hold. The mugs, plates, blocks, markers, LEGO, nuts and bolts are typical sizes, and we haven't measured ABC's own."
+basis = "We compared each scene's objects and fixtures with what the machine can hold. tools/pack.py checked what fits the turntable, for the tasks whose sizes are in ABC's scene files. The mugs, plates, tower blocks and markers are typical sizes."
+says = "Most of its tasks move loose objects on a table. The ones with small parts gain the most, because the belts can bring small parts back."
 
 [[group]]
 items = ["Put plastic bottles in a bin"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "The bottles are up to 169 mm long, too long to get round the belts' corners. The robot takes them out of the bin again with a script, or a second robot does it behind the turntable."
+better = { change = "swap", grade = "B" }
+why = "The bottles are up to 169 mm long, too long for the chute. The robot takes them out of the bin again with a script, or a second robot does it behind the turntable."
 
 [[group]]
 items = ["Sweep paper scraps off the table"]
 needs = ["flat-top"]
 reset = ["confederate"]
+start = "Scraps and beads land somewhere new every time."
 why = "It needs a flat table, and something has to scatter the paper again."
 
 [[group]]
-items = ["Turn a mug right side up", "Hang a mug on a rack"]
+items = ["Turn a mug right side up"]
 needs = ["flat-top"]
 reset = ["self"]
+why = "The robot can put the mug back with a script."
+
+[[group]]
+items = ["Hang a mug on a rack"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
 why = "The robot can put the mug back with a script."
 
 [[group]]
 items = ["Chess"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "The board is 464 mm across, wider than a plate."
-
-[[group]]
-items = ["Put markers in a drawer"]
-open = "A marker is 140 mm long, longer than any part we have tried in a chute, and it rolls."
-
-[[group]]
-items = ["Put one object beside another", "Pick an object out of clutter"]
-open = "It depends on which household objects the task uses."
-
-[[group]]
-items = ["Search through drawers"]
-needs = ["flat-top"]
-reset = ["driven"]
-why = "The cabinet is 228 × 309 mm, bigger than a plate. A motor shuts its drawers."
-
-[[group]]
-items = ["Sort LEGO bricks"]
-needs = ["flat-top"]
-reset = ["recycled"]
-why = "Three bins of about 140 mm don't fit on one plate. Smaller bins with floors that open might."
-
-[[group]]
-items = ["Pour beads", "Balance a ball on a tray"]
-needs = ["new-hardware"]
-reset = ["confederate"]
-why = "The ball rolls away and the beads spill."
-
-[[group]]
-items = ["Pick from a conveyor"]
-open = "It draws from 27 kinds of food. Going by RoboCasa's sizes, 12 fit the wide chutes, 9 are too big, and 6 are longer than any part we have tried."
-
-[[group]]
-items = ["Fill a sorting toy"]
-open = "Its cylinders fit the standard chute. Nobody has measured the toy."
+why = "The board is 464 mm across, and the mast stands in the turntable's middle."
 
 [[group]]
 items = ["Load plates into a dish rack"]
 needs = ["flat-top"]
 reset = ["confederate"]
-why = "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small."
+fixture = true
+why = "The plates and the rack need a table. The rack can also ride the turntable, which then swaps a full one for an empty one."
 
 [[group]]
-items = ["Build a wood block tower", "Spell with letter blocks"]
-open = "The belts carry blocks up to 60 mm on a side. ABC's are about 50 to 80 mm, and nobody has measured them."
+items = ["Count objects into a box"]
+needs = ["flat-top"]
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "The box is 252 × 316 mm and fits the turntable by itself, but the objects don't fit beside it. The robot empties it again."
 
 [[group]]
 items = ["Jenga"]
-needs = ["flat-top"]
+needs = []
 reset = ["self"]
-why = "The tower needs a table. The robot rebuilds it with a long script."
+why = "The tower's foot is about 75 mm across and fits on the turntable. The robot rebuilds it with a long script."
 
 [[group]]
-items = ["Count objects into a box", "Sort nuts and bolts"]
+items = ["Put markers in a drawer"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+fixture = true
+why = "A motor opens the drawer again, and the robot takes the markers out."
+
+[[group]]
+items = ["Put one object beside another", "Pick an object out of clutter"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "The box is 252 × 316 mm and the bins are 174 × 200 mm, bigger than a plate. The robot empties them again."
+why = "The objects need a table, and the robot puts them back with a script."
+
+[[group]]
+items = ["Build a wood block tower"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The objects need a table, and the robot puts them back with a script."
+
+[[group]]
+items = ["Fill a sorting toy"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "belts", grade = "A" }
+why = "The objects need a table, and the robot puts them back with a script."
+
+[[group]]
+items = ["Balance a ball on a tray"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The table holds the task. A second robot or a person picks up the beads and the ball."
+
+[[group]]
+items = ["Pour beads"]
+needs = ["flat-top"]
+reset = ["confederate"]
+start = "Scraps and beads land somewhere new every time."
+why = "The table holds the task. A second robot or a person picks up the beads and the ball."
+
+[[group]]
+items = ["Sort LEGO bricks", "Sort nuts and bolts"]
+needs = ["flat-top"]
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "The bins fit the turntable side by side, but the loose parts don't fit beside them: up to 27 bricks, or up to 40 nuts and bolts. Every part is 55 mm or less, so the belts can carry it. Today the robot empties the bins again."
+
+[[group]]
+items = ["Spell with letter blocks"]
+needs = []
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "All 26 blocks are 30 mm cubes and fit the turntable, packed closer than on ABC's table. The belts can carry them, and they would ride back mixed up. Today the robot mixes them up again."
+
+[[group]]
+items = ["Search through drawers"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+fixture = true
+why = "The cabinet is 228 × 309 mm, and its drawers come out 216 mm. It fits the turntable by itself, but not with the bin for the found cube. A motor shuts the drawers. The 30 mm cube could ride the belts, but the robot still has to hide it in a drawer again."
+
+[[group]]
+items = ["Pick from a conveyor"]
+needs = []
+reset = ["self"]
+fixture = true
+why = "It draws from 27 kinds of food, and 9 of them are too big for our belts. It runs with the other 18, and the robot puts them back on the belt."

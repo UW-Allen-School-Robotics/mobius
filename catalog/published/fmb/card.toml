@@ -3,20 +3,26 @@ kind = "Insertion and assembly, on a real robot"
 by = "UC Berkeley"
 link = "https://functional-manipulation-benchmark.github.io/"
 unit = ["task", "tasks"]
-order = 11
+order = 14
 graded = "2026-12-15"
 how = "measured"
 counted = "Six tasks: one for each size of peg, and one for each assembly"
 basis = "We measured the pegs and their boards from the published files. The assemblies' sizes are not published."
-
-[[group]]
-items = ["Insert the small pegs", "Insert the medium pegs", "Insert the large pegs"]
-needs = ["flat-top"]
-reset = ["self"]
-why = "The boards are 230 × 230 mm, bigger than a plate, and the pegs are 100 and 150 mm long. Our own FMB plate keeps the small pegs' shapes and fit at 60 mm, and it runs on the standard machine."
+says = "The turntable holds its boards, and the robot pulls the pegs out again."
+more = ["sprung-lid", "maze"]
+adds = "MÖBIUS adds lids to hold open and mazes to steer a peg through."
 
 [[group]]
 items = ["Assembly 1", "Assembly 2", "Assembly 3"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "Four blocks lock together on a board. The robot takes them apart again in reverse order."
+fixture = true
+why = "The table holds these boards. The robot takes the blocks apart again in reverse order."
+
+[[group]]
+items = ["Insert the small pegs", "Insert the medium pegs", "Insert the large pegs"]
+needs = []
+reset = ["self"]
+fixture = true
+better = { change = "eject", grade = "A" }
+why = "The board is 230 mm square. It bolts to a plate and reaches past its edge, with the pegs beside it. The robot pulls each peg out again."

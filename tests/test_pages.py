@@ -23,9 +23,17 @@ def test_links_lead_somewhere(page):
         if link.startswith("http"):
             continue
         name, _, anchor = link.partition("#")
+        name = name.partition("?")[0]
         target = SITE / (name or f"{page.stem}.html")
         assert target.exists() or name.startswith("files/"), link
         assert not anchor or MADE.match(anchor) or f'id="{anchor}"' in target.read_text(), link
+
+
+def test_a_changed_file_gets_a_new_address():
+    assert pages.address("catalog.js", "a") != pages.address("catalog.js", "b")
+    for p in PAGES:
+        text = pages.render(p)
+        assert not re.findall(r'(?:src|href)="[^"?]+\.(?:js|css)"', text), p.name
 
 
 def test_every_page_has_one_heading_and_a_way_in():

@@ -18,7 +18,8 @@ import cadquery as cq
 
 ROOT = Path(__file__).resolve().parent.parent
 STANDARD = 1
-S = dict(radius=195.0, thick=10.0, inner=120.0, high=100.0, ring=188.0, hole_x=-154.0, hole_y=(48.0, 0.0, -48.0), slot=44.0, sleeve_y=(-70.0, 22.0), sleeve=14.0, bed=256.0, part=60.0)
+# The standard sets no height limit. high only closes the shape that the check compares against.
+S = dict(radius=195.0, thick=10.0, inner=120.0, high=2000.0, ring=188.0, hole_x=-154.0, hole_y=(48.0, 0.0, -48.0), slot=44.0, sleeve_y=(-70.0, 22.0), sleeve=14.0, bed=256.0, part=60.0)
 HUB = dict(top=4.0, reach=126.5, mast=21.5, pin=(100.0, 40.0), pin_d=6.0, pin_up=3.5, screw=45.0, screw_d=4.0, screw_up=5.0)    # what a deck meets when it replaces the raised middle
 SLIP = 5.0                                                        # mm³: what two CAD kernels may disagree about
 

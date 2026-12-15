@@ -233,7 +233,7 @@ def main():
     if bad:
         sys.exit("\n".join(bad))
     text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, families=families, chains=chains, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts, published=cards), ensure_ascii=False, indent=1) + ";\n"
-    written = {OUT: text} | {ROOT / "site" / p.name: pages.render(p) for p in sorted((ROOT / "pages").glob("*.html"))}
+    written = {OUT: text} | {ROOT / "site" / p.name: pages.render(p, text) for p in sorted((ROOT / "pages").glob("*.html"))}
     if "--check" in sys.argv:
         old = [f"site/{p.name}" for p, t in written.items() if not p.exists() or p.read_text() != t]
         if old:

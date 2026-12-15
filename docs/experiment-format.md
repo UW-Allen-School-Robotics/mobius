@@ -3,8 +3,7 @@
 One file describes a whole experiment: the quadrants, the objects, the task order, the robot, its cameras and where everything stands. Another lab can read
 it and set up the same test.
 
-[Our own two-arm setup](../experiments/two-yam-arms/experiment.toml) is a full example. It describes the setup as designed, and nothing in it has been
-measured yet.
+[Our own two-arm setup](../experiments/two-yam-arms/experiment.toml) is a full example. It describes the setup as designed.
 
 ```sh
 uv run --python 3.12 python tools/experiment.py check experiments/two-yam-arms   # says what is wrong or missing
@@ -93,7 +92,7 @@ known = "design"
 ```
 
 - **A wrist camera** names its arm in `on`. Its `at` and `look_at` are in the frame of that arm's last link, so they stay true when the arm moves.
-- **`known` says how you know a position.** The checker lists every position that nobody has measured.
+- **`known` says how you know a position.** The checker lists every position that still needs a measurement.
 - **MÖBIUS's own camera isn't in the file,** because it stands in the same place on every MÖBIUS.
 
 ## Messages and missing parts

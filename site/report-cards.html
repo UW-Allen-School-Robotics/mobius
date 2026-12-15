@@ -4,35 +4,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can MÖBIUS run it? · MÖBIUS</title>
-<meta name="description" content="How much MÖBIUS has to change to run other people&#x27;s policies, datasets and objects.">
+<title>Report cards · MÖBIUS</title>
+<meta name="description" content="One letter for each published benchmark, dataset and policy says how much MÖBIUS adds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=e645a470">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="report-cards.html" aria-current="page">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html" aria-current="page">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
   <section class="panel" id="published" aria-labelledby="pub-h">
     <header class="sechead">
-      <h1 id="pub-h">Can MÖBIUS run it?</h1>
-      <p class="muted">A new policy or dataset comes with its own table, objects and tasks. Each report card says how much MÖBIUS has to change to run them, and
-        how the scene would return to its start. The grades are estimates from sizes and scenes. Open a row to see every task. A task gets a mark once a robot has done it, in simulation or for real.</p>
+      <h1 id="pub-h">Report cards</h1>
     </header>
-    <div class="rskey" id="levels"></div>
+    <dl class="gkey" id="grade-key"></dl>
+    <p class="muted">Each card takes the grade that at least half of its tasks earn.</p>
     <div id="cards-list" class="rcards"></div>
-    <h2 class="subhead">What each change unlocks</h2>
-    <p class="muted">Some changes open up many tasks at once. Each number counts the tasks or objects that need that change. Some need two.</p>
-    <div class="tablewrap" id="changes-table"></div>
+    <h2 class="subhead">What would raise the most grades</h2>
+    <div class="tablewrap" id="lifts"></div>
     <h2 class="subhead">Five ways a scene returns to its start</h2>
-    <p class="muted">They run from the cheapest to the dearest. Our own tasks aim to reset without a person. MÖBIUS also runs experiments that need one, and the log counts
-      those resets.</p>
+    <p class="muted">They run from the cheapest to the dearest. The first three need only MÖBIUS. Self spends your robot's own time, and a confederate is another robot or a person.</p>
     <dl class="rways" id="reset-ways"></dl>
+    <h2 class="subhead">What fits</h2>
+    <p class="muted">We may pack a task's
+      parts closer together than its authors did, and a policy trained on their layout may notice.</p>
+    <div class="tablewrap" id="limits"></div>
     <p class="next">Is yours missing? <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/report-cards.md" rel="noopener">Grade it yourself</a>, and open a pull request with the card.</p>
   </section>
 
@@ -42,8 +43,8 @@
   </footer>
 </main>
 
-<script src="catalog.js"></script>
-<script src="js/common.js"></script>
-<script src="js/report-cards.js"></script>
+<script src="catalog.js?v=74f6bdff"></script>
+<script src="js/common.js?v=ffb7be01"></script>
+<script src="js/report-cards.js?v=a87ee5d5"></script>
 </body>
 </html>

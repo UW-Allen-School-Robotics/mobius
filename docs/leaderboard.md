@@ -1,6 +1,6 @@
 # A leaderboard for MÖBIUS
 
-**This is a draft to discuss.** No robot has run on a MÖBIUS yet, so there are no scores. The site shows the board
+The site shows the board
 with its first three tests, and [the experiment file](experiment-format.md) describes each entry.
 
 ## What MÖBIUS makes possible
@@ -71,7 +71,7 @@ range is above 70%.
 | A tool leaves its socket and comes back | The overhead camera |
 | A trapped peg goes into its maze and moves along it | The overhead camera. No beam or reader can see it there. |
 
-The camera steps need software that finds parts in the picture. Nobody has written it yet.
+The camera steps need software that finds parts in the picture.
 
 ## Simulated runs have their own board
 
