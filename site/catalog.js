@@ -2808,8 +2808,14 @@ const CATALOG = {
     },
     {
      "qty": 8,
-     "name": "Upright end plate",
-     "detail": "6 mm aluminium, laser cut"
+     "name": "goBILDA steel bracket",
+     "detail": "1142 Series. Two hold each upright to the shelf.",
+     "link": "https://www.servocity.com/1142-series-steel-angle-pattern-bracket-1-1-/"
+    },
+    {
+     "qty": 8,
+     "name": "M8 threaded insert for wood",
+     "detail": "With an M8 × 16 bolt and a 25 mm washer for each bracket"
     },
     {
      "qty": 16,
@@ -2880,7 +2886,7 @@ const CATALOG = {
     },
     {
      "qty": 1,
-     "name": "USB 3 cable, USB-C to USB-A, 2 m",
+     "name": "USB 3 cable, right-angle USB-C to USB-A, 2 m",
      "detail": "It runs from the camera down the post to the Raspberry Pi."
     },
     {
