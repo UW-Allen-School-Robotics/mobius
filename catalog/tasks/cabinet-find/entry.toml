@@ -1,6 +1,6 @@
 name = "Find an object in a packed cabinet"
 order = 19
-summary = "The cabinet is full, and the robot looks for the object that the task names. It scans the object to say that it has the right one, and then drops it into the chute."
+summary = "Several objects stand in the cabinet, and the robot looks for the one that the task names. It scans the object to say that it has the right one, and then drops it into the chute."
 skill = "Searching in clutter"
 arms = 1
 levers = { path = "drop", release = "none" }

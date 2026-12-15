@@ -1250,7 +1250,7 @@ const CATALOG = {
   {
    "name": "Find an object in a packed cabinet",
    "order": 19,
-   "summary": "The cabinet is full, and the robot looks for the object that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
+   "summary": "Several objects stand in the cabinet, and the robot looks for the one that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
    "skill": "Searching in clutter",
    "arms": 1,
    "levers": {
@@ -1283,7 +1283,33 @@ const CATALOG = {
     "link": "https://ai.stanford.edu/mech-search/multistep"
    },
    "id": "cabinet-find",
-   "picture": "img/task-cabinet-find.webp?v=c285fea3"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the cabinet. One object is red, hidden at the back."
+    },
+    {
+     "at": 3.0,
+     "say": "Set aside what stands in the way."
+    },
+    {
+     "at": 6.0,
+     "say": "This one slips and falls down the chute. It counts as a mistake."
+    },
+    {
+     "at": 7.9,
+     "say": "Take the red object."
+    },
+    {
+     "at": 10.4,
+     "say": "Scan it at the reader. Now the robot has said that it has the right one."
+    },
+    {
+     "at": 12.3,
+     "say": "Drop it down the chute."
+    }
+   ],
+   "clip_version": "d36d303a"
   },
   {
    "name": "Unpack a cabinet",
