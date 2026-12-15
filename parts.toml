@@ -24,7 +24,8 @@ parts = [
   { qty = 4, name = "Step-down caster", detail = "A foot on each lever lifts the table to roll.", link = "https://rockler.com/rockler-workbench-caster-kit-4-pack" },
   { qty = 4, name = "goBILDA U-channel, 264 mm", detail = "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.", link = "https://www.servocity.com/1120-series-u-channel-10-hole-264mm-length/" },
   { qty = 8, name = "goBILDA quad block", detail = "1201 Series, 43-2, for the uprights", link = "https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/" },
-  { qty = 8, name = "Upright end plate", detail = "6 mm aluminium, laser cut" },
+  { qty = 8, name = "goBILDA steel bracket", detail = "1142 Series. Two hold each upright to the shelf.", link = "https://www.servocity.com/1142-series-steel-angle-pattern-bracket-1-1-/" },
+  { qty = 8, name = "M8 threaded insert for wood", detail = "With an M8 × 16 bolt and a 25 mm washer for each bracket" },
   { qty = 16, name = "M10 nutsert", detail = "For a 14 mm hole" },
   { qty = 6, name = "M8 × 140 bolt", detail = "They clamp the wall between the legs." },
 ]
@@ -45,7 +46,7 @@ name = "Sensors"
 parts = [
   { qty = 1, name = "Arducam B0495 USB camera", detail = "Colour, with a global shutter. It films every run from above.", link = "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html" },
   { qty = 1, name = "goRAIL camera post, 912 mm", detail = "It stands still while the deck turns.", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
-  { qty = 1, name = "USB 3 cable, USB-C to USB-A, 2 m", detail = "It runs from the camera down the post to the Raspberry Pi." },
+  { qty = 1, name = "USB 3 cable, right-angle USB-C to USB-A, 2 m", detail = "It runs from the camera down the post to the Raspberry Pi." },
   { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },

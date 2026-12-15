@@ -12,17 +12,17 @@ Z points up. All four sides are the same, apart from the bolts' height.
 
 | What the table has | Where |
 |---|---|
-| Two uprights, with flat aluminium faces 48 wide | X = 0, Y = ±361, from Z = 6 to Z = 270 |
-| Four M10 threads, at the table's two ends | Y = ±361, Z = 54 and 246 |
-| Four M10 threads, at its two long sides | Y = ±361, Z = 30 and 222 |
-| Two 14 mm holes for pins | Y = ±361, Z = 150 |
+| Two uprights, with flat aluminium faces 48 wide | X = 0, Y = ±361, from Z = 0 to Z = 264 |
+| Four M10 threads, at the table's two ends | Y = ±361, Z = 48 and 240 |
+| Four M10 threads, at its two long sides | Y = ±361, Z = 24 and 216 |
+| Two 14 mm holes for pins | Y = ±361, Z = 144 |
 | A raised rim round each thread | 18 across, up to 1.5 proud of the face |
 
 | What a wing brings | Size |
 |---|---|
 | Two pins | 13.8 across, reaching 2.3 into the table. One is round. The other is only 10 wide along Y, so the two never fight. |
 | Four M10 bolts | They reach 12 to 18 past the table's face |
-| Bolt slots | From Z = 30 to 54 and from Z = 222 to 246. A wing with slots fits all four sides. |
+| Bolt slots | From Z = 24 to 48 and from Z = 216 to 240. A wing with slots fits all four sides. |
 | A gap | 2 between the wing and the uprights, for the raised rims. A printed plate fills it and carries the pin. |
 
 **The pins set the place, and the bolts clamp it.** So a wing goes back to the same spot every time, and a robot keeps its calibration from the table.

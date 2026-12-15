@@ -470,5 +470,47 @@
     "say": "Then the first one drops the object down the chute"
    }
   ]
+ },
+ "gears": {
+  "seconds": 13.0,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Slide the shaft in under the gear's edge, and let it drop onto five ledges"
+   },
+   {
+    "at": 3.5,
+    "say": "Slide the gear down the shaft until it meshes"
+   },
+   {
+    "at": 6.9,
+    "say": "Turn the crank. Its knob spins, so the hand doesn't have to"
+   },
+   {
+    "at": 10.8,
+    "say": "At one place in the turn, the shaft and its gear fall through together"
+   }
+  ]
+ },
+ "maze-3d": {
+  "seconds": 12.4,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Lower the ball into the start"
+   },
+   {
+    "at": 1.7,
+    "say": "Lead it by its handle, up a ramp and over a bridge"
+   },
+   {
+    "at": 6.4,
+    "say": "The deck turns, and the robot carries on"
+   },
+   {
+    "at": 9.9,
+    "say": "At the way out, the whole part falls through"
+   }
+  ]
  }
 }

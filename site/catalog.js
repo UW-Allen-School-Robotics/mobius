@@ -1174,7 +1174,7 @@ const CATALOG = {
   {
    "name": "Mesh a gear on a shaft",
    "order": 17,
-   "summary": "The robot stands a loose shaft and slides a gear onto it. A handle or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
+   "summary": "The robot stands a loose shaft and slides a gear onto it. The robot slides the shaft in under the crank's gear until it drops into place. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
    "skill": "Assembly with gears",
    "arms": 1,
    "levers": {
@@ -1183,7 +1183,7 @@ const CATALOG = {
    },
    "steps": [
     {
-     "do": "Stand the shaft in its hole",
+     "do": "Slide the shaft in under the gear, and let it drop into its hole",
      "seen_by": "camera"
     },
     {
@@ -1207,7 +1207,25 @@ const CATALOG = {
     "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
    },
    "id": "gears",
-   "picture": "img/task-gears.webp?v=bad842fd"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Slide the shaft in under the gear's edge, and let it drop onto five ledges."
+    },
+    {
+     "at": 3.5,
+     "say": "Slide the gear down the shaft until it meshes."
+    },
+    {
+     "at": 6.9,
+     "say": "Turn the crank. Its knob spins, so the hand doesn't have to."
+    },
+    {
+     "at": 10.8,
+     "say": "At one place in the turn, the shaft and its gear fall through together."
+    }
+   ],
+   "clip_version": "e900904f"
   },
   {
    "name": "Pack a cabinet",
@@ -1483,7 +1501,25 @@ const CATALOG = {
     "proof": "site/img/maze-3d-cad.webp"
    },
    "id": "maze-3d",
-   "picture": "img/task-maze-3d.webp?v=1d182288"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Lower the ball into the start."
+    },
+    {
+     "at": 1.7,
+     "say": "Lead it by its handle, up a ramp and over a bridge."
+    },
+    {
+     "at": 6.4,
+     "say": "The deck turns, and the robot carries on."
+    },
+    {
+     "at": 9.9,
+     "say": "At the way out, the whole part falls through."
+    }
+   ],
+   "clip_version": "177faeab"
   }
  ],
  "plates": [
@@ -2808,8 +2844,14 @@ const CATALOG = {
     },
     {
      "qty": 8,
-     "name": "Upright end plate",
-     "detail": "6 mm aluminium, laser cut"
+     "name": "goBILDA steel bracket",
+     "detail": "1142 Series. Two hold each upright to the shelf.",
+     "link": "https://www.servocity.com/1142-series-steel-angle-pattern-bracket-1-1-/"
+    },
+    {
+     "qty": 8,
+     "name": "M8 threaded insert for wood",
+     "detail": "With an M8 × 16 bolt and a 25 mm washer for each bracket"
     },
     {
      "qty": 16,
@@ -2880,7 +2922,7 @@ const CATALOG = {
     },
     {
      "qty": 1,
-     "name": "USB 3 cable, USB-C to USB-A, 2 m",
+     "name": "USB 3 cable, right-angle USB-C to USB-A, 2 m",
      "detail": "It runs from the camera down the post to the Raspberry Pi."
     },
     {
