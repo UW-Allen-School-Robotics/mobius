@@ -1,0 +1,23 @@
+name = "Unpack a cabinet"
+order = 20
+summary = "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen."
+skill = "Steps in order"
+arms = 1
+levers = { path = "drop", release = "none" }
+steps = [
+  { do = "Open the door", seen_by = "camera" },
+  { do = "Take out an object and scan it", seen_by = "the robot's reader" },
+  { do = "Drop it into the chute", seen_by = "gate and tag" },
+  { do = "Empty the cabinet", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/cabinet-kit.webp"
+
+[match]
+benchmark = "RLBench"
+task = "Take a cup out of a cabinet"
+kind = "skill"
+differs = "Their task is in simulation, and the robot takes out one cup."
+link = "https://github.com/stepjam/RLBench"

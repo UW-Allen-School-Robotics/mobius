@@ -188,6 +188,7 @@ The stream is a WebSocket at `/events`. Each event has a number, so `/events?aft
 | `table` | The table unlocks, turns or locks | The quadrant in front |
 | `belts` | The loop changes speed or stops | The new speed in mm/s, and who asked |
 | `asked` | The robot asks about a part | The object, and the facts that it got |
+| `scanned` | The robot holds an object against its own reader to say that it has it | The part and the object |
 | `fault`, `fault_cleared`, `warning` | Something needs a person, has been fixed, or needs a look | The code, the place, the part if known, and what to do |
 | `question`, `answered` | MÖBIUS asks a person before it goes on, and someone answers | [The question, the answers it takes](parts-api.md#you-can-answer-from-your-phone), and who answered |
 | `state` | The run starts, pauses, stops or ends | The new state, and who asked |
@@ -270,6 +271,34 @@ Then the robot has 5 seconds to take back or let go of a part that it still hold
 a fault.
 
 `trial_ended` also carries `steps_done` and `steps`, so a failed trial still shows how far the robot got. [The leaderboard](leaderboard.md) uses it.
+
+### Tasks with a scan
+
+Some tasks put many objects in front of the robot, such as a packed cabinet. One object in the chute can't show whether the robot chose it. So the robot scans
+each object that it means to deliver. It holds the object against its own reader, the reader quadrant or the reader insert, and then drops it into the chute.
+
+| What MÖBIUS saw | How it counts |
+|---|---|
+| A scan, and then the same object's tag in the chute | `delivered` |
+| An object in the chute with no scan before it in this trial | `fallen` |
+
+| Task | What the result shows |
+|---|---|
+| Pack | `density`, which is the volume of the objects inside divided by the space inside, and `fallen` |
+| Find | Whether the named object was `delivered`, and `fallen` |
+| Unpack | `delivered` out of all the objects, and `fallen` |
+
+```json
+{ "task": "cabinet-find", "outcome": "success", "delivered": 1, "fallen": 2, "wanted": "square-block-04" }
+```
+
+- **A scan gives no answer.** The robot learns facts about the object only if `may_use` has `ask`.
+- **A scanned object that isn't the named one** makes the outcome `wrong_object` once it goes down the chute.
+- **`fallen` never hides.** The result shows it beside the outcome, so a robot that finds its object by emptying the shelf doesn't look as good as one that reaches past the others.
+- **A packing list sets the start.** It holds each object's shape, size and place, and the object to find. The same seed gives the same list, so every lab packs the same cabinet.
+- **You scan each object as you pack it,** in the list's order. That ties each tag to its place on the list.
+
+The example's numbers are invented. The cabinet is in CAD, and nobody has built one.
 
 **The log is one file with one event on each line.** It holds every event above, so anyone can work out the score again. It also records the
 experiment file, the API's version and everything the robot used.

@@ -1,0 +1,22 @@
+name = "Find an object in a packed cabinet"
+order = 19
+summary = "The cabinet is full, and the robot looks for the object that the task names. It scans the object to say that it has the right one, and then drops it into the chute."
+skill = "Searching in clutter"
+arms = 1
+levers = { path = "drop", release = "none" }
+steps = [
+  { do = "Open the door", seen_by = "camera" },
+  { do = "Take out the named object and scan it", seen_by = "the robot's reader" },
+  { do = "Drop it into the chute", seen_by = "gate and tag" },
+]
+
+[status]
+level = "cad"
+proof = "site/img/cabinet-kit.webp"
+
+[match]
+benchmark = "Mechanical Search"
+task = "Find a known object under clutter"
+kind = "skill"
+differs = "Their objects lie in a heap in a bin. Ours stand packed in a cabinet, and an NFC scan confirms the find."
+link = "https://ai.stanford.edu/mech-search/multistep"
