@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 import mobius_sim
-from mobius_sim import InsertionEnv, SimCell, yam
+from mobius_sim import AbcObservation, InsertionEnv, SimCell, TwoArmEnv, yam
 from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery, script
 
 
@@ -228,3 +228,52 @@ def test_gymnasium_accepts_the_environment(name):
     from gymnasium.utils.env_checker import check_env
     env = gym.make(name, robot=mobius_sim.yam(), image_size=(96, 128))
     check_env(env.unwrapped, skip_render_check=True)
+
+
+@pytest.mark.parametrize("name", ["mobius/fmb-insertion-two-arms-v0", "mobius/drop-through-two-arms-v0", "mobius/maze-two-arms-v0"])
+def test_gymnasium_accepts_two_arms(name):
+    from gymnasium.utils.env_checker import check_env
+    check_env(gym.make(name, image_size=(96, 128)).unwrapped, skip_render_check=True)
+
+
+def test_two_arms_use_abcs_layout():
+    """[left joints 1-6, left gripper, right joints 1-6, right gripper], each gripper 1 when open, and ABC's camera names."""
+    env = TwoArmEnv(image_size=(48, 64))
+    obs, _ = env.reset(seed=0)
+    assert env.action_space.shape == obs["agent_pos"].shape == (14,)
+    assert list(obs["pixels"]) == ["top", "left", "right"]
+    assert obs["agent_pos"][[6, 13]] == pytest.approx([1, 1], abs=0.01)             # home, with both hands open
+    left = env.m.jnt_qposadr[env.m.joint("left/left_finger").id]
+    right = env.m.jnt_qposadr[env.m.joint("right/left_finger").id]
+    home = np.r_[env.arms["left"].home, 0.0, env.arms["right"].home, 1.0]           # close the left hand only
+    for _ in range(30):
+        obs, *_ = env.step(home)
+    assert env.d.qpos[left] < 0.005 and env.d.qpos[right] > 0.045
+    assert obs["agent_pos"][6] < 0.1 and obs["agent_pos"][13] > 0.95
+
+
+def test_abcs_observation():
+    obs, _ = AbcObservation(TwoArmEnv(image_size=(48, 64))).reset(seed=0)
+    assert obs["state"].shape == (14,) and obs["prompt"].startswith("Put the")
+    assert {c: v.shape for c, v in obs["images"].items()} == {c: (3, 48, 64) for c in ("top", "left", "right")}
+    assert all(obs["masks"].values())
+
+
+@pytest.mark.parametrize("plate", ["fmb-quadrant", "maze-quadrant"])
+def test_the_left_arm_does_the_task_beside_the_right(plate):
+    """The scripted arm drives the left arm, and the right arm holds still."""
+    env = TwoArmEnv(plate=plate, cameras=False)
+    obs, _ = env.reset(seed=0)
+    still = obs["agent_pos"][7:13].copy()
+    policy = script(env)
+    policy.reset()
+    while env.judge.outcome is None:
+        obs, *_ = env.step(env.both(policy.act()))
+        assert np.abs(obs["agent_pos"][7:13] - still).max() < 0.005
+    assert env.judge.outcome == "success"
+
+
+def test_abcs_spacing():
+    env = TwoArmEnv(spacing=mobius_sim.env.ABC_SPACING, cameras=False)
+    env.reset(seed=0)
+    assert [round(a.base[1], 3) for a in env.arms.values()] == [0.31, -0.31]
