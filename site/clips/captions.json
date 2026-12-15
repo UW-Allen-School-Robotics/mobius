@@ -512,5 +512,26 @@
     "say": "At the way out, the whole part falls through"
    }
   ]
+ },
+ "set-a-dial": {
+  "seconds": 10.4,
+  "captions": [
+   {
+    "at": 0,
+    "say": "The goal: set the dial to 3"
+   },
+   {
+    "at": 3.4,
+    "say": "The dial reads its own angle, so it scores itself"
+   },
+   {
+    "at": 4.7,
+    "say": "Then its motor turns it to a new start, with no person"
+   },
+   {
+    "at": 6.6,
+    "say": "The next goal: set it to 1. The same motor can also push back, like a spring"
+   }
+  ]
  }
 }

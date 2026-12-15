@@ -1,0 +1,15 @@
+name = "Pegboard quadrant"
+kind = "quadrant"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "A plate of 4 mm holes on goBILDA's 8 mm grid takes M5Stack's knobs, keys, switches and sliders anywhere. The first example is a dial on a motor, which reads its own angle and turns itself to a new start."
+tasks = ["set-a-dial"]
+objects = []
+hardware = ["One M5Stack RollerCAN, with a short lead from its power socket to a plain XT30 plug", "Two M4 × 12 flat-head screws and two M4 nuts", "Four M3 × 8 screws for the scale ring", "Two M3 × 8 flat-head screws for the dial"]
+print = "PETG. The plate prints flat with supports under the hub's step, the sleeve upside down and the dial face down. Push an M4 nut into each pocket under a holder."
+license = "CC-BY-4.0"
+extra_files = ["sleeve.step", "sleeve_print.stl", "scale.step", "scale_print.stl", "dial.step", "dial_print.stl"]
+
+[status]
+level = "cad"
+proof = "check.json"

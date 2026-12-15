@@ -25,7 +25,7 @@ def failed(shape, kind, tmp_path):
 @pytest.mark.parametrize("plate", sorted(p.parent.name for p in PLATES.glob("*/plate.step")))
 def test_our_plates_fit(plate):
     entry = tomllib.loads((PLATES / plate / "entry.toml").read_text())
-    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", entry.get("kind", "quadrant"), entry.get("way_in"), entry.get("passive"), entry.get("replaces"))[0])
+    assert all(r["ok"] for r in c.check(PLATES / plate / "plate.step", entry.get("kind", "quadrant"), entry.get("way_in"), entry.get("passive"), entry.get("replaces"), c.through(entry))[0])
 
 
 @pytest.mark.parametrize("kind", ["quadrant", "deck"])
@@ -37,6 +37,12 @@ def test_a_passive_plate_is_closed():
     say = "It holds the tools."
     assert all(r["ok"] for r in c.check(FILES / "blank-quadrant.step", "quadrant", passive=say)[0])
     assert [r["rule"] for r in c.check(PLATES / "shapes-quadrant" / "plate.step", "quadrant", passive=say)[0] if not r["ok"]] == ["It is closed over the chute"]
+
+
+def test_a_plate_whose_tasks_need_no_drop_may_be_closed():
+    assert all(r["ok"] for r in c.check(FILES / "blank-quadrant.step", "quadrant", through=False)[0])
+    assert c.through({"tasks": ["set-a-dial"]}) is False
+    assert c.through({"tasks": ["set-a-dial", "drop-through"]}) is True
 
 
 def test_a_deck_can_replace_the_raised_middle(tmp_path):
