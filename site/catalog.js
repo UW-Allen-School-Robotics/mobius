@@ -2869,8 +2869,8 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "Emergency stop button",
-     "detail": "Schneider XB5AS8445, with a 24 V relay",
-     "link": "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501"
+     "detail": "Latching, 22 mm hole, one closed and one open contact. It works with a 24 V relay.",
+     "link": "https://a.co/d/06LlECZF"
     },
     {
      "qty": 5,

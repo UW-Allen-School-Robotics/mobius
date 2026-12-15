@@ -64,7 +64,7 @@ parts = [
   { qty = 1, name = "Status light", detail = "M5Stack Unit NeoHEX. It shows ready, moving and fault.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" },
   { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
   { qty = 1, name = "7-inch touch screen", detail = "Raspberry Pi Touch Display 2", link = "https://www.raspberrypi.com/products/touch-display-2/" },
-  { qty = 1, name = "Emergency stop button", detail = "Schneider XB5AS8445, with a 24 V relay", link = "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501" },
+  { qty = 1, name = "Emergency stop button", detail = "Latching, 22 mm hole, one closed and one open contact. It works with a 24 V relay.", link = "https://a.co/d/06LlECZF" },
   { qty = 5, name = "Terminal strip", detail = "Phoenix Contact PTFIX 18X2,5", link = "https://www.phoenixcontact.com/us/products/3273308/pdf" },
   { qty = 1, name = "Raspberry Pi power supply", detail = "27 W, USB-C", link = "https://www.raspberrypi.com/products/27w-power-supply/" },
   { qty = 1, name = "24 V power supply", detail = "Sealed desktop supply of about 150 W" },
