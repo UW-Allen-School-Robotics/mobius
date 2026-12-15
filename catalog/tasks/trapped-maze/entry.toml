@@ -2,6 +2,8 @@ name = "Slide a trapped peg"
 order = 13
 summary = "The peg has a groove, and the maze holds it by the groove. The robot slides it to the hole where it falls through, and the turntable turns on the way."
 skill = "Moving along a path"
+family = "paths"
+chain = { id = "peg", step = 3 }
 arms = 1
 levers = { path = "trapped", cover = "open", release = "none" }
 steps = [

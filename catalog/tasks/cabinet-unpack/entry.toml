@@ -2,6 +2,8 @@ name = "Unpack a cabinet"
 order = 21
 summary = "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen."
 skill = "Steps in order"
+family = "search"
+chain = { id = "cabinet", step = 3 }
 arms = 1
 levers = { path = "drop", release = "none" }
 steps = [

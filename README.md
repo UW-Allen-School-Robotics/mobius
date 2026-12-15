@@ -74,9 +74,11 @@ on their own.
 
 1. Copy a similar folder in `catalog/tasks/` and rename it after your task.
 2. Fill in its name, summary, skill and lever settings. `arms` is the fewest arms that can do the task. Use the setting names from `levers.toml`.
-3. Name the closest task in another benchmark, if there is one. Say what differs.
-4. Set its status. Every status above `sketch` needs a proof.
-5. Run `build.py`, then open a pull request.
+3. Give it a `family` from `catalog/families.toml`, so the site can group it. If it belongs with other tasks, add `chain = { id = "...", step = n }` with a chain from
+   `catalog/chains.toml`. A ladder runs from easy to hard, and a sequence is one job split into tasks.
+4. Name the closest task in another benchmark, if there is one. Say what differs.
+5. Set its status. Every status above `sketch` needs a proof.
+6. Run `build.py`, then open a pull request.
 
 | Status | What it means | Proof |
 |---|---|---|

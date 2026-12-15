@@ -2,6 +2,7 @@ name = "Find an object in a drawer"
 order = 20
 summary = "Two small drawers hold several objects. One hand pulls a drawer open, takes the named object and scans it. The other hand shuts the drawer, and the first drops the object into the chute."
 skill = "Searching in clutter"
+family = "search"
 arms = 2
 levers = { path = "drop", release = "none" }
 steps = [

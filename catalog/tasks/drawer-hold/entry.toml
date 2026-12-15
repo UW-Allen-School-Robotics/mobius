@@ -2,6 +2,7 @@ name = "Hold a drawer open"
 order = 12
 summary = "One arm holds a sprung drawer open while the other puts the part in. The drawer shuts by itself."
 skill = "Two arms at once"
+family = "mechanisms"
 arms = 2
 levers = { path = "drop", drawer = "spring", release = "none" }
 steps = [

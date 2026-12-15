@@ -1,7 +1,8 @@
 name = "Mesh a gear on a shaft"
 order = 17
-summary = "The robot stands a loose shaft and slides a gear onto it. The robot slides the shaft in under the crank's gear until it drops into place. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through."
+summary = "The robot slides a loose shaft in under the crank's gear until it drops into place, and then slides a gear onto it. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through."
 skill = "Assembly with gears"
+family = "threads"
 arms = 1
 levers = { path = "drop", release = "turn" }
 steps = [

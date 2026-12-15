@@ -2,6 +2,7 @@ name = "Squeeze a soft part through"
 order = 15
 summary = "A soft part is too wide for its hole. The robot lines it up and squeezes it by the right amount, and it goes through."
 skill = "Handling soft parts"
+family = "place"
 arms = 1
 levers = { path = "drop", release = "none" }
 steps = [

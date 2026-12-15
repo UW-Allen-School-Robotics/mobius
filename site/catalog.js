@@ -246,6 +246,68 @@ const CATALOG = {
    ]
   }
  ],
+ "families": [
+  {
+   "id": "place",
+   "name": "Place and insert",
+   "summary": "Put a part into a hole, from a loose drop to a tight fit."
+  },
+  {
+   "id": "threads",
+   "name": "Threads and tools",
+   "summary": "Turn things: screws, a driver, threaded parts and gears."
+  },
+  {
+   "id": "mechanisms",
+   "name": "Mechanisms",
+   "summary": "Lids, drawers and knobs that move, latch and spring back."
+  },
+  {
+   "id": "paths",
+   "name": "Paths and mazes",
+   "summary": "Lead a part along a way that holds it, by sight or by touch."
+  },
+  {
+   "id": "search",
+   "name": "Search and pack",
+   "summary": "Find one object among many, and pack or empty a space."
+  },
+  {
+   "id": "controls",
+   "name": "Controls",
+   "summary": "Buttons, switches, knobs and sliders that show their own goal and reset themselves."
+  }
+ ],
+ "chains": [
+  {
+   "id": "peg",
+   "short": "Pegs",
+   "name": "From dropping a peg to steering it",
+   "kind": "ladder",
+   "summary": "The same pegs, from letting one drop through a loose hole, to a tight insertion, to sliding one along a maze that holds it."
+  },
+  {
+   "id": "assembly",
+   "short": "Assembly",
+   "name": "Build it, then take it apart",
+   "kind": "sequence",
+   "summary": "One robot screws two parts together. Then a robot takes them apart again, so the parts can ride round once more."
+  },
+  {
+   "id": "cabinet",
+   "short": "Cabinet",
+   "name": "Pack, find, unpack",
+   "kind": "sequence",
+   "summary": "The robot packs the cabinet, then finds one object in it, then empties it. Each task starts where the last one left the cabinet."
+  },
+  {
+   "id": "knob",
+   "short": "Knob",
+   "name": "Turn a knob, then hold it",
+   "kind": "ladder",
+   "summary": "First the robot turns a knob to release a part. Then it has to hold the knob open with one hand while the other hand works."
+  }
+ ],
  "tasks": [
   {
    "name": "Drop a part through",
@@ -253,6 +315,11 @@ const CATALOG = {
    "summary": "The robot matches a part to its hole and lets go. The holes are 10 or 24 mm deep, so it doesn't have to hold the part as straight.",
    "easier_than": "fmb-insertion",
    "skill": "Pick and place",
+   "family": "place",
+   "chain": {
+    "id": "peg",
+    "step": 1
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -299,6 +366,11 @@ const CATALOG = {
    "order": 2,
    "summary": "The holes are 50 mm deep, so the robot has to hold the peg straight.",
    "skill": "Precise insertion",
+   "family": "place",
+   "chain": {
+    "id": "peg",
+    "step": 2
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -356,6 +428,7 @@ const CATALOG = {
    "order": 3,
    "summary": "The robot turns a screw 1½ turns. The screw drops when its thread runs out.",
    "skill": "Turning and regrasping",
+   "family": "threads",
    "arms": 1,
    "levers": {
     "path": "screw",
@@ -410,6 +483,7 @@ const CATALOG = {
    "order": 4,
    "summary": "The robot drops a short screw into a ring, turns it through with a driver and puts the driver back.",
    "skill": "Tool use",
+   "family": "threads",
    "arms": 1,
    "levers": {
     "path": "screw",
@@ -472,6 +546,7 @@ const CATALOG = {
    "order": 5,
    "summary": "One arm holds a sprung lid while the other puts the part in.",
    "skill": "Two arms at once",
+   "family": "mechanisms",
    "arms": 2,
    "levers": {
     "path": "drop",
@@ -525,6 +600,7 @@ const CATALOG = {
    "order": 6,
    "summary": "The robot pulls a drawer all the way open, drops the part through, and shuts the drawer for the next trial.",
    "skill": "Steps in order",
+   "family": "mechanisms",
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -578,6 +654,7 @@ const CATALOG = {
    "order": 7,
    "summary": "The robot lowers, turns and lifts a part until a hidden pin has been through its maze. A program makes new mazes.",
    "skill": "Moving by touch",
+   "family": "paths",
    "arms": 1,
    "levers": {
     "path": "maze",
@@ -632,6 +709,11 @@ const CATALOG = {
    "order": 8,
    "summary": "The part waits on a shutter until the robot turns a knob.",
    "skill": "Steps in order",
+   "family": "mechanisms",
+   "chain": {
+    "id": "knob",
+    "step": 1
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -681,6 +763,11 @@ const CATALOG = {
    "order": 9,
    "summary": "One arm holds the knob open while the other puts the part in. The shutter shuts by itself.",
    "skill": "Two arms at once",
+   "family": "mechanisms",
+   "chain": {
+    "id": "knob",
+    "step": 2
+   },
    "arms": 2,
    "levers": {
     "path": "drop",
@@ -734,6 +821,11 @@ const CATALOG = {
    "order": 10,
    "summary": "The robot screws a headless screw into a block. Only a finished piece reaches the hole.",
    "skill": "Assembly with threads",
+   "family": "threads",
+   "chain": {
+    "id": "assembly",
+    "step": 1
+   },
    "arms": 2,
    "levers": {
     "path": "drop",
@@ -788,6 +880,11 @@ const CATALOG = {
    "order": 11,
    "summary": "The robot unscrews the piece and puts each part through its own hole.",
    "skill": "Disassembly",
+   "family": "threads",
+   "chain": {
+    "id": "assembly",
+    "step": 2
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -843,6 +940,7 @@ const CATALOG = {
    "order": 12,
    "summary": "One arm holds a sprung drawer open while the other puts the part in. The drawer shuts by itself.",
    "skill": "Two arms at once",
+   "family": "mechanisms",
    "arms": 2,
    "levers": {
     "path": "drop",
@@ -896,6 +994,11 @@ const CATALOG = {
    "order": 13,
    "summary": "The peg has a groove, and the maze holds it by the groove. The robot slides it to the hole where it falls through, and the turntable turns on the way.",
    "skill": "Moving along a path",
+   "family": "paths",
+   "chain": {
+    "id": "peg",
+    "step": 3
+   },
    "arms": 1,
    "levers": {
     "path": "trapped",
@@ -978,6 +1081,7 @@ const CATALOG = {
    "order": 14,
    "summary": "Three shapes share one maze, and their paths cross. Each peg goes in and comes out only through a hole of its own shape.",
    "skill": "Moving along a path",
+   "family": "paths",
    "arms": 1,
    "levers": {
     "path": "trapped",
@@ -1076,6 +1180,7 @@ const CATALOG = {
    "order": 15,
    "summary": "A soft part is too wide for its hole. The robot lines it up and squeezes it by the right amount, and it goes through.",
    "skill": "Handling soft parts",
+   "family": "place",
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1137,6 +1242,7 @@ const CATALOG = {
    "order": 16,
    "summary": "The robot pulls a drawer out by its handle, lays the part in and pushes it shut. Shutting it drops the part into the chute.",
    "skill": "Steps in order",
+   "family": "mechanisms",
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1174,8 +1280,9 @@ const CATALOG = {
   {
    "name": "Mesh a gear on a shaft",
    "order": 17,
-   "summary": "The robot stands a loose shaft and slides a gear onto it. The robot slides the shaft in under the crank's gear until it drops into place. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
+   "summary": "The robot slides a loose shaft in under the crank's gear until it drops into place, and then slides a gear onto it. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
    "skill": "Assembly with gears",
+   "family": "threads",
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1232,6 +1339,11 @@ const CATALOG = {
    "order": 18,
    "summary": "The robot puts every object into a small acrylic cabinet and shuts the door. MÖBIUS measures how full the cabinet is and counts the objects that fell down the chute.",
    "skill": "Packing",
+   "family": "search",
+   "chain": {
+    "id": "cabinet",
+    "step": 1
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1284,6 +1396,11 @@ const CATALOG = {
    "order": 19,
    "summary": "Several objects stand in the cabinet, and the robot looks for the one that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
    "skill": "Searching in clutter",
+   "family": "search",
+   "chain": {
+    "id": "cabinet",
+    "step": 2
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1348,6 +1465,7 @@ const CATALOG = {
    "order": 20,
    "summary": "Two small drawers hold several objects. One hand pulls a drawer open, takes the named object and scans it. The other hand shuts the drawer, and the first drops the object into the chute.",
    "skill": "Searching in clutter",
+   "family": "search",
    "arms": 2,
    "levers": {
     "path": "drop",
@@ -1412,6 +1530,11 @@ const CATALOG = {
    "order": 21,
    "summary": "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen.",
    "skill": "Steps in order",
+   "family": "search",
+   "chain": {
+    "id": "cabinet",
+    "step": 3
+   },
    "arms": 1,
    "levers": {
     "path": "drop",
@@ -1476,6 +1599,7 @@ const CATALOG = {
    "order": 22,
    "summary": "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through.",
    "skill": "Moving along a path",
+   "family": "paths",
    "arms": 1,
    "levers": {
     "path": "trapped",

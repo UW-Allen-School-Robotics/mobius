@@ -2,6 +2,7 @@ name = "Put a part away in a drawer"
 order = 16
 summary = "The robot pulls a drawer out by its handle, lays the part in and pushes it shut. Shutting it drops the part into the chute."
 skill = "Steps in order"
+family = "mechanisms"
 arms = 1
 levers = { path = "drop", drawer = "first", release = "none" }
 steps = [

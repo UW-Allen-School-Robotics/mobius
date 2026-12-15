@@ -2,6 +2,7 @@ name = "Open and shut a drawer"
 order = 6
 summary = "The robot pulls a drawer all the way open, drops the part through, and shuts the drawer for the next trial."
 skill = "Steps in order"
+family = "mechanisms"
 arms = 1
 levers = { path = "drop", drawer = "shut", release = "none" }
 steps = [
