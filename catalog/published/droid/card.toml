@@ -1,0 +1,28 @@
+name = "DROID"
+kind = "Dataset, on a Franka arm in many rooms"
+by = "Stanford, UC Berkeley, Toyota Research Institute and partners"
+link = "https://droid-dataset.github.io/"
+unit = ["task", "tasks"]
+order = 7
+graded = "2026-12-15"
+how = "names"
+counted = "The six tasks in DROID's own tests. Its 76,000 recordings come from 564 scenes and have no fixed list"
+basis = "The paper gives no sizes. Its robot is one Franka on a rolling desk, with two cameras on tripods and one on the wrist. MÖBIUS would need a Franka on a wing and those cameras."
+
+[[group]]
+items = ["Close a waffle maker", "Place chips on a plate", "Put an apple in a pot"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Toast something in an oven", "Clean up a desk"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+why = "A motor opens the oven or the drawer again, and the robot takes the object out."
+
+[[group]]
+items = ["Cook lentils"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "The robot pours lentils, and somebody has to put them back."

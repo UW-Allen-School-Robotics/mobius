@@ -1,0 +1,17 @@
+<!--
+title: Scoreboard
+about: Every recorded run, on the tests that every lab shares.
+scripts: scoreboard.js
+-->
+  <section class="panel" id="scores" aria-labelledby="sc-h">
+    <header class="sechead">
+      <h1 id="sc-h">Scoreboard</h1>
+      <p class="muted">Each test has its own table and its own code. Two scores share a table only when the tasks, the objects and every
+        condition match. The robot and its cameras can differ.</p>
+    </header>
+    <div class="chips" role="group" aria-label="Which runs to show" id="score-kind"></div>
+    <div class="boards" id="boards"></div>
+    <p class="fine">MÖBIUS computes every score from the run's log, and nobody types one in. Progress is the average share of
+      a task's steps that the robot completes. The range under each success rate is a 95% confidence interval. Robots share a place when their
+      intervals overlap.</p>
+  </section>

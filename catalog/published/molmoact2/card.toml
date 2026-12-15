@@ -1,0 +1,46 @@
+name = "MolmoAct2"
+kind = "Policy and dataset, on two YAM arms"
+by = "Ai2, the University of Washington and partners"
+link = "https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset"
+unit = ["task", "tasks"]
+order = 2
+graded = "2026-12-15"
+how = "names"
+counted = "The 16 different tasks in the released dataset, and the eight in the paper's tests"
+basis = "The dataset's own list has 34 entries. We joined the repeats, such as the same block task with three, four or five blocks. The authors give no sizes."
+
+[[group]]
+items = ["Spell a word with blocks", "Line blocks up", "Form a circle of blocks", "Build a tower of blocks", "Lift blocks", "Rotate blocks", "Flip blocks"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The blocks spread over a whole table, and the robot can mix them up again."
+
+[[group]]
+items = ["Pack a container", "Plug a charger into a phone", "Fold clothes", "Fold a cloth", "Stack plates on a tray", "Scan a barcode", "Untangle cables"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Sort waste and load a dishwasher rack"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "It uses many objects and a rack, so a second robot is quicker. The turntable can swap a full rack for an empty one."
+
+[[group]]
+items = ["Test: stack cups", "Test: store test tubes", "Test: store candy", "Test: hang tools", "Test: store toys", "Test: shelf cups", "Test: prepare a pipette"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Test: make popcorn"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "A person has to bring new popcorn for each trial."
+
+[[group]]
+items = ["Scoop food and weigh it"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "Loose food spills, and somebody has to put it back."

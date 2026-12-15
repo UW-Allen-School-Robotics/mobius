@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Written by build.py from pages/tabletop.html. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make it a tabletop experiment · MÖBIUS</title>
+<meta name="description" content="The optional tabletop gives your robot a surface to work on, so a mistake doesn&#x27;t have to end the trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="how.html" aria-current="true">How it works</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+</nav>
+
+<main class="page">
+  <section class="panel" aria-labelledby="tab-h">
+    <header class="sechead"><h1 id="tab-h">Make it a tabletop experiment</h1>
+      <p class="muted">Add the optional tabletop, and MÖBIUS becomes a classic tabletop workspace that still resets itself. Your robot gets a surface to work on, so a
+      mistake doesn't have to end the trial.</p></header>
+    <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/table.webp" data-src="films/table.mp4" aria-label="An animation of a recovery. A robot arm drops a peg on the tabletop, picks it up again and puts it through its hole. The other arm holds its peg against a tag reader and then puts it through too."></video><figcaption><b>A recovery.</b> The peg slips, and the robot picks it up from the table and tries again. A low fence keeps dropped parts in reach. The other arm asks the tag reader where its peg goes.</figcaption></figure>
+    <div class="tablewrap"><table class="spec">
+      <thead><tr><th></th><th>MÖBIUS alone</th><th>With the tabletop</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A dropped part</th><td>It slides back to a belt, and the robot waits for it.</td><td>It can land on the table, where the robot can pick it up and try again.</td></tr>
+        <tr><th scope="row">A bad grip</th><td>The robot fixes it in the air or with its other hand.</td><td>The robot can set the part down and take a better hold.</td></tr>
+        <tr><th scope="row">Longer tasks</th><td>The parts come one at a time from the belts.</td><td>The robot can lay parts out, sort them and put them together.</td></tr>
+        <tr><th scope="row">Extra functions</th><td>They take up a place on the turntable.</td><td>Inserts add them beside it: a parts kit, a tool holder, a screw bench, a tag reader and a motor that can act as a valve or a door handle.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="next">Inserts drop into the tabletop and add a function each. <a href="catalog.html#inserts">See the inserts</a></p>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/clips.js"></script>
+</body>
+</html>

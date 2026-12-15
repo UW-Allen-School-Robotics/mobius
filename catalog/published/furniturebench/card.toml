@@ -1,0 +1,22 @@
+name = "FurnitureBench"
+kind = "Furniture assembly, real and simulated"
+by = "KAIST and UC Berkeley"
+link = "https://clvrai.github.io/furniture-bench/"
+unit = ["task", "tasks"]
+order = 10
+graded = "2026-12-15"
+how = "published"
+counted = "The eight pieces of furniture, and the one-leg task"
+basis = "The authors keep every part under 210 mm. They publish the exact sizes only as drawings, and we haven't measured them."
+
+[[group]]
+items = ["One leg"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The robot screws the leg in, and then it can unscrew it. Our own screw task has the same 540° turn and runs on the standard machine."
+
+[[group]]
+items = ["Lamp", "Square table", "Desk", "Drawer", "Cabinet", "Round table", "Stool", "Chair"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The parts need a table to lie on. Taking one apart is as long as building it, so a second robot does that."

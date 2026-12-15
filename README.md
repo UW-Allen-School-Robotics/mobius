@@ -20,7 +20,7 @@ We are designing the first unit and have not built it yet.
 
 | Part | State |
 |---|---|
-| Catalog | Seventeen plates, nine inserts and eleven objects are in CAD. You can download and print them. |
+| Catalog | Nineteen plates, nine inserts and twelve objects are in CAD. You can download and print them. |
 | Simulation | Three tasks run in MuJoCo with one arm. |
 | Experiment file and scoring | They work, and nobody has recorded a run yet. |
 | API | It is a draft. The controller's software doesn't exist yet. |
@@ -51,12 +51,14 @@ on their own.
 | `catalog/inserts/` | One folder for each insert that drops into the optional tabletop |
 | `catalog/tools/` | One folder for each tool that the robot uses and puts back |
 | `catalog/objects/` | One folder for each object that the robot handles, with STEP and STL files |
+| `catalog/published/` | One report card for each outside policy or dataset that we graded. [docs/report-cards.md](docs/report-cards.md) has the format. |
 | `catalog/tests/` | The tests on the scoreboard, with one file for each |
 | `experiments/` | Setups, each described by one `experiment.toml` |
 | `results/` | Recorded runs. It is empty until the first run. |
 | `docs/experiment-format.md` | How one file describes a whole experiment |
 | `tools/experiment.py` | It checks an experiment file, records the exact designs and draws the setup. |
 | `tools/score.py` | It works out a run's score from its log. |
+| `pages/` | The site's pages. `build.py` puts each one in the shared frame and writes it to `site/`. |
 | `levers.toml` | The levers that make a task easier or harder |
 | `parts.toml` | The main parts for one MÖBIUS |
 | `docs/maze.md` | How to make a maze of any complexity |

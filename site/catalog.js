@@ -3358,5 +3358,3298 @@ const CATALOG = {
     }
    ]
   }
- ]
+ ],
+ "published": {
+  "levels": [
+   {
+    "id": "as-is",
+    "name": "As it is",
+    "summary": "The standard machine runs it. It may need its own printed plate."
+   },
+   {
+    "id": "small",
+    "name": "Small change",
+    "summary": "It needs an option that bolts on, and nothing else moves."
+   },
+   {
+    "id": "flat-top",
+    "name": "Flat top",
+    "summary": "It needs a table. The flat top covers the belts, and any robot can work on it."
+   },
+   {
+    "id": "stand-in",
+    "name": "Stand-in object",
+    "summary": "The real object is too big, so a smaller copy takes its place. A trained policy may not recognise it."
+   },
+   {
+    "id": "rework",
+    "name": "Major work",
+    "summary": "It needs a new kind of hardware."
+   },
+   {
+    "id": "open",
+    "name": "Not settled",
+    "summary": "One test or one measurement decides where it belongs."
+   }
+  ],
+  "changes": [
+   {
+    "id": "wide-chutes",
+    "name": "Wide chutes",
+    "level": "small",
+    "summary": "A wider front chute and two side chutes. They pass parts up to 75 × 75 × 92 mm, and the standard chute passes 40 × 40 × 60 mm. To ride the belts all the way round, a block has to be 60 mm or less on a side.",
+    "state": "In CAD"
+   },
+   {
+    "id": "roll-tray",
+    "name": "A hold for round parts",
+    "level": "small",
+    "summary": "A tray, a collar or low ridges on the belt, in case round parts roll on the slope. The first four-belt loop will show whether they need it.",
+    "state": "To test on the loop"
+   },
+   {
+    "id": "flat-top",
+    "name": "The flat top",
+    "level": "flat-top",
+    "summary": "A flat top covers the belts, and a hatch lets the robot lift a part up from below. A policy trained somewhere else may also want that place's look, such as the white walls and arm places of I2RT's YAM cell, or DROID's cameras.",
+    "state": "In CAD"
+   },
+   {
+    "id": "stand-in",
+    "name": "A smaller copy of the object",
+    "level": "stand-in",
+    "summary": "Small plates, pots and bowls that a gripper can hold and the machine can carry.",
+    "state": "An idea"
+   },
+   {
+    "id": "new-hardware",
+    "name": "New hardware",
+    "level": "rework",
+    "summary": "A way to handle beads, loose balls or things too flat for a gripper to lift.",
+    "state": "An idea"
+   }
+  ],
+  "resets": [
+   {
+    "id": "digital",
+    "name": "Digital",
+    "summary": "The machine clears a button or a counter and sets a new goal. Nothing moves."
+   },
+   {
+    "id": "driven",
+    "name": "Driven",
+    "summary": "A motor or a spring moves the task back, such as a dial or a drawer."
+   },
+   {
+    "id": "recycled",
+    "name": "Recycled",
+    "summary": "The part falls through the task and rides the belts back to the robot."
+   },
+   {
+    "id": "self",
+    "name": "Self",
+    "summary": "Your robot runs a script between trials and puts the scene back."
+   },
+   {
+    "id": "confederate",
+    "name": "Confederate",
+    "summary": "A second robot, or a person, puts the scene back while your robot works on the next trial."
+   }
+  ],
+  "cards": [
+   {
+    "name": "ABC",
+    "kind": "Policy, dataset and simulator",
+    "by": "UC Berkeley, MIT, Amazon FAR, XDOF and CMU",
+    "link": "https://abc.bot/",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 1,
+    "graded": "2026-12-15",
+    "how": "published",
+    "counted": "20 scenes from ABC's simulator. Jenga and the sorting toy are scenes with no published task, and the rest are tasks",
+    "basis": "We compared each scene's objects and fixtures with what the machine can hold. The mugs, plates, blocks, markers, LEGO, nuts and bolts are typical sizes, and we haven't measured ABC's own.",
+    "group": [
+     {
+      "items": [
+       "Put plastic bottles in a bin"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The bottles are up to 169 mm long, too long to get round the belts' corners. The robot takes them out of the bin again with a script, or a second robot does it behind the turntable.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Sweep paper scraps off the table"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "It needs a flat table, and something has to scatter the paper again.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Turn a mug right side up",
+       "Hang a mug on a rack"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The robot can put the mug back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Chess"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The board is 464 mm across, wider than a plate.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Search through drawers"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven"
+      ],
+      "why": "The cabinet is 228 × 309 mm, bigger than a plate. A motor shuts its drawers.",
+      "level": "flat-top",
+      "dearest": "driven"
+     },
+     {
+      "items": [
+       "Sort LEGO bricks"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "Three bins of about 140 mm don't fit on one plate. Smaller bins with floors that open might.",
+      "level": "flat-top",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Load plates into a dish rack"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Jenga"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The tower needs a table. The robot rebuilds it with a long script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Count objects into a box",
+       "Sort nuts and bolts"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The box is 252 × 316 mm and the bins are 174 × 200 mm, bigger than a plate. The robot empties them again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Pour beads",
+       "Balance a ball on a tray"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The ball rolls away and the beads spill.",
+      "level": "rework",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Put markers in a drawer"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "A marker is 140 mm long, longer than any part we have tried in a chute, and it rolls.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Put one object beside another",
+       "Pick an object out of clutter"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "It depends on which household objects the task uses.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Pick from a conveyor"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "It draws from 27 kinds of food. Going by RoboCasa's sizes, 12 fit the wide chutes, 9 are too big, and 6 are longer than any part we have tried.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Fill a sorting toy"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "Its cylinders fit the standard chute. Nobody has measured the toy.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Build a wood block tower",
+       "Spell with letter blocks"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The belts carry blocks up to 60 mm on a side. ABC's are about 50 to 80 mm, and nobody has measured them.",
+      "level": "open"
+     }
+    ],
+    "id": "abc",
+    "mark": [],
+    "total": 20,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 11,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 7,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 1,
+     "recycled": 1,
+     "self": 7,
+     "confederate": 4
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 11,
+     "stand-in": 0,
+     "new-hardware": 2
+    }
+   },
+   {
+    "name": "MolmoAct2",
+    "kind": "Policy and dataset, on two YAM arms",
+    "by": "Ai2, the University of Washington and partners",
+    "link": "https://huggingface.co/datasets/allenai/MolmoAct2-BimanualYAM-Dataset",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 2,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "The 16 different tasks in the released dataset, and the eight in the paper's tests",
+    "basis": "The dataset's own list has 34 entries. We joined the repeats, such as the same block task with three, four or five blocks. The authors give no sizes.",
+    "group": [
+     {
+      "items": [
+       "Spell a word with blocks",
+       "Line blocks up",
+       "Form a circle of blocks",
+       "Build a tower of blocks",
+       "Lift blocks",
+       "Rotate blocks",
+       "Flip blocks"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The blocks spread over a whole table, and the robot can mix them up again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Pack a container",
+       "Plug a charger into a phone",
+       "Fold clothes",
+       "Fold a cloth",
+       "Stack plates on a tray",
+       "Scan a barcode",
+       "Untangle cables"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Sort waste and load a dishwasher rack"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "It uses many objects and a rack, so a second robot is quicker. The turntable can swap a full rack for an empty one.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Test: stack cups",
+       "Test: store test tubes",
+       "Test: store candy",
+       "Test: hang tools",
+       "Test: store toys",
+       "Test: shelf cups",
+       "Test: prepare a pipette"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Test: make popcorn"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "A person has to bring new popcorn for each trial.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Scoop food and weigh it"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "Loose food spills, and somebody has to put it back.",
+      "level": "rework",
+      "dearest": "confederate"
+     }
+    ],
+    "id": "molmoact2",
+    "mark": [],
+    "total": 24,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 23,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 21,
+     "confederate": 3
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 23,
+     "stand-in": 0,
+     "new-hardware": 1
+    }
+   },
+   {
+    "name": "RoboDojo",
+    "kind": "Benchmark for two arms, real and simulated",
+    "by": "MMLab at HKU and 17 partners",
+    "link": "https://arxiv.org/abs/2607.04434",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 3,
+    "graded": "2026-12-15",
+    "how": "published",
+    "counted": "All 18 real tasks and all 42 simulated ones",
+    "basis": "The paper's appendix describes every task, and it gives no object sizes, so those are typical ones. Its real table is white and 1.2 m square, inside a frame with black curtains. One lab also recorded ten of the tasks on two YAM arms.",
+    "group": [
+     {
+      "items": [
+       "Real: cap a pen"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The pen and its cap fit on a plate, and the robot pulls the cap off again.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Simulated: press by number"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The buttons count the presses, and a small display shows the next numbers.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Real: cover blocks",
+       "Real: stack and cover blocks",
+       "Real: make bread",
+       "Real: store objects in a safe",
+       "Real: insert tubes",
+       "Real: fill a pen holder",
+       "Real: put objects into a basket",
+       "Real: stack bowls",
+       "Real: stand up bottles",
+       "Real: classify objects",
+       "Real: hang mugs",
+       "Real: pack a backpack",
+       "Real: sweep blocks"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Real: make food",
+       "Real: pack and pour fruit",
+       "Real: take LEGO apart"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "Putting the scene back takes longer than the task, so a second robot or a person does it.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Simulated: stack bowls",
+       "Simulated: push the T",
+       "Simulated: pack objects into a box",
+       "Simulated: fold clothes",
+       "Simulated: hang mugs",
+       "Simulated: sweep blocks",
+       "Simulated: make toast",
+       "Simulated: arrange the largest number",
+       "Simulated: sort nesting dolls by size",
+       "Simulated: store a laptop and headphones",
+       "Simulated: stack blocks",
+       "Simulated: align blocks",
+       "Simulated: solve an equation",
+       "Simulated: stack blocks by language",
+       "Simulated: pick up anything",
+       "Simulated: classify objects by language",
+       "Simulated: store tools in a toolbox",
+       "Simulated: cover blocks",
+       "Simulated: swap the T",
+       "Simulated: swap blocks",
+       "Simulated: insert tubes",
+       "Simulated: build a tower",
+       "Simulated: classify objects",
+       "Simulated: fill a pen holder",
+       "Simulated: fill an egg holder",
+       "Simulated: organize a table",
+       "Simulated: play with a stacking toy"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Simulated: play the xylophone"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "digital"
+      ],
+      "why": "Nothing has to go back. The next trial asks for another tune.",
+      "level": "flat-top",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Simulated: fasten screws"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Three screws and three nuts spread over more room than a plate has. The robot takes them apart again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Simulated: imitate a sorting sequence"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "A robot across the table does the task first while yours watches, and it can put the scene back too.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Simulated: play tic-tac-toe",
+       "Simulated: make a kong"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The game has an opponent, so a second robot or a person has to play. Your robot clears the board.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Simulated: put bottles into a bin"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The bin stands beside their table. Ours would have to stand on the top.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Real: connect a charger",
+       "Simulated: plug in a charger"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Their power strip is longer than a plate. The robot pulls the plug out again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Simulated: pour a drink into a cup",
+       "Simulated: pour by language",
+       "Simulated: pour balls into a vase"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "What the robot pours has to be put back.",
+      "level": "rework",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Simulated: pick from a conveyor by image",
+       "Simulated: match and pick from a conveyor"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "Our belts suit this well. It depends on the objects' sizes, which the paper doesn't give.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Simulated: pass a card and slot it in"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "Nobody gives the card's thickness, and a thin one may be hard to grip.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Simulated: deposit a coin"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The coin stands in a holder, so the gripper can take it. Nobody gives the bank's size, or says how the coin comes out again.",
+      "level": "open"
+     }
+    ],
+    "id": "robodojo",
+    "mark": [],
+    "total": 60,
+    "counts": {
+     "as-is": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 51,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 3,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 4,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 2,
+     "driven": 0,
+     "recycled": 0,
+     "self": 47,
+     "confederate": 7
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 51,
+     "stand-in": 0,
+     "new-hardware": 3
+    }
+   },
+   {
+    "name": "RoboColosseum",
+    "kind": "Public leaderboard, on four real robots",
+    "by": "The RoboColosseum authors",
+    "link": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 4,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "The 20 tasks in its fine-tune track. Its open track uses a new prompt each time, so it has no list to grade",
+    "basis": "We read each YAM task's own description, and we graded the rest from their names. About 10,500 of its open trials ran on two YAM arms.",
+    "group": [
+     {
+      "items": [
+       "YAM: stack the cups",
+       "YAM: clear the table onto a tray"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "YAM: put the cup into the drawer",
+       "YAM: take the bowl out of the microwave"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "A motor or a spring moves the drawer or the door, and the robot puts the bowl back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "YAM: sweep with a dustpan and brush"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "Something has to scatter the waste again.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Franka: close the laptop",
+       "Franka: mug on a coaster",
+       "Franka: put the marker away",
+       "Franka: towel in a basket"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need the flat top, with a Franka on a wing and DROID's cameras in place of the YAM parts.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Franka: open the drawer"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven"
+      ],
+      "why": "A motor shuts the drawer. It needs a Franka on a wing and DROID's cameras.",
+      "level": "flat-top",
+      "dearest": "driven"
+     },
+     {
+      "items": [
+       "SO-101: cube in a drawer",
+       "SO-101: take the screwdriver out of its box",
+       "SO-101: stack cubes",
+       "SO-101: stack white bowls",
+       "SO-101: stand a bottle up"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need the flat top, with the small SO-101 arm on it.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "G1: fold a towel",
+       "G1: hang up keys"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "A humanoid stands at the table's long side.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "G1: put a plate into a rack"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The turntable can swap a full rack for an empty one, if the rack and its plates are small.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "G1: load a washing machine"
+      ],
+      "needs": [
+       "stand-in"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The real machine is too big. A small model with a round door keeps the motion.",
+      "level": "stand-in",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "G1: carry a box"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "It depends on whether the robot has to walk, which the page doesn't say.",
+      "level": "open"
+     }
+    ],
+    "id": "robocolosseum",
+    "mark": [],
+    "total": 20,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 18,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 1,
+     "recycled": 0,
+     "self": 16,
+     "confederate": 2
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 18,
+     "stand-in": 1,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "LIBERO",
+    "kind": "Simulated household tasks for one arm",
+    "by": "The LIBERO authors",
+    "link": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 5,
+    "graded": "2026-12-15",
+    "how": "measured",
+    "counted": "All 130 tasks in its five suites",
+    "basis": "We worked out the sizes from LIBERO's own collision shapes. Its demonstrations lift a 107 mm bowl by the rim.",
+    "group": [
+     {
+      "items": [
+       "Goal: open the middle drawer of the cabinet",
+       "Goal: turn on the stove",
+       "Kitchen 10: close the top drawer of the cabinet",
+       "Kitchen 1: open the bottom drawer of the cabinet",
+       "Kitchen 1: open the top drawer of the cabinet",
+       "Kitchen 2: open the top drawer of the cabinet",
+       "Kitchen 3: turn on the stove",
+       "Kitchen 4: close the bottom drawer of the cabinet",
+       "Kitchen 4: close the bottom drawer of the cabinet and open the top drawer",
+       "Kitchen 5: close the top drawer of the cabinet",
+       "Kitchen 6: close the microwave",
+       "Kitchen 7: open the microwave",
+       "Kitchen 8: turn off the stove",
+       "Kitchen 9: turn on the stove"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven"
+      ],
+      "why": "A motor puts the drawer, the door or the stove's knob back.",
+      "level": "flat-top",
+      "dearest": "driven"
+     },
+     {
+      "items": [
+       "Goal: open the top drawer and put the bowl inside",
+       "Kitchen 3: turn on the stove and put the moka pot on it",
+       "Kitchen 4: put the black bowl in the bottom drawer of the cabinet and close it",
+       "Kitchen 6: put the yellow and white mug in the microwave and close it",
+       "Kitchen 10: close the top drawer of the cabinet and put the black bowl on top of it",
+       "Kitchen 10: put the black bowl in the top drawer of the cabinet",
+       "Kitchen 10: put the butter at the back in the top drawer of the cabinet and close it",
+       "Kitchen 10: put the butter at the front in the top drawer of the cabinet and close it",
+       "Kitchen 10: put the chocolate pudding in the top drawer of the cabinet and close it",
+       "Kitchen 1: open the top drawer of the cabinet and put the bowl in it",
+       "Kitchen 4: put the black bowl in the bottom drawer of the cabinet",
+       "Kitchen 4: put the wine bottle in the bottom drawer of the cabinet",
+       "Kitchen 5: put the black bowl in the top drawer of the cabinet",
+       "Kitchen 5: put the ketchup in the top drawer of the cabinet"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "A motor puts the drawer, the door or the knob back, and the robot moves the object.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Object: pick up the alphabet soup and place it in the basket",
+       "Object: pick up the bbq sauce and place it in the basket",
+       "Object: pick up the butter and place it in the basket",
+       "Object: pick up the chocolate pudding and place it in the basket",
+       "Object: pick up the cream cheese and place it in the basket",
+       "Object: pick up the ketchup and place it in the basket",
+       "Object: pick up the milk and place it in the basket",
+       "Object: pick up the orange juice and place it in the basket",
+       "Object: pick up the salad dressing and place it in the basket",
+       "Object: pick up the tomato sauce and place it in the basket",
+       "Living room 1: put both the alphabet soup and the cream cheese box in the basket",
+       "Living room 2: put both the alphabet soup and the tomato sauce in the basket",
+       "Living room 2: put both the cream cheese box and the butter in the basket",
+       "Living room 1: pick up the alphabet soup and put it in the basket",
+       "Living room 1: pick up the cream cheese box and put it in the basket",
+       "Living room 1: pick up the ketchup and put it in the basket",
+       "Living room 1: pick up the tomato sauce and put it in the basket",
+       "Living room 2: pick up the alphabet soup and put it in the basket",
+       "Living room 2: pick up the butter and put it in the basket",
+       "Living room 2: pick up the milk and put it in the basket",
+       "Living room 2: pick up the orange juice and put it in the basket",
+       "Living room 2: pick up the tomato sauce and put it in the basket",
+       "Living room 3: pick up the alphabet soup and put it in the tray",
+       "Living room 3: pick up the butter and put it in the tray",
+       "Living room 3: pick up the cream cheese and put it in the tray",
+       "Living room 3: pick up the ketchup and put it in the tray",
+       "Living room 3: pick up the tomato sauce and put it in the tray",
+       "Living room 4: pick up the black bowl on the left and put it in the tray",
+       "Living room 4: pick up the chocolate pudding and put it in the tray",
+       "Living room 4: pick up the salad dressing and put it in the tray",
+       "Living room 4: stack the left bowl on the right bowl and place them in the tray",
+       "Living room 4: stack the right bowl on the left bowl and place them in the tray"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The basket and the tray are wider than a plate. The robot empties them again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Study 1: pick up the book and place it in the back compartment of the caddy",
+       "Study 1: pick up the book and place it in the front compartment of the caddy",
+       "Study 1: pick up the book and place it in the left compartment of the caddy",
+       "Study 1: pick up the book and place it in the right compartment of the caddy",
+       "Study 1: pick up the yellow and white mug and place it to the right of the caddy",
+       "Study 2: pick up the book and place it in the back compartment of the caddy",
+       "Study 2: pick up the book and place it in the front compartment of the caddy",
+       "Study 2: pick up the book and place it in the left compartment of the caddy",
+       "Study 2: pick up the book and place it in the right compartment of the caddy",
+       "Study 3: pick up the book and place it in the front compartment of the caddy",
+       "Study 3: pick up the book and place it in the left compartment of the caddy",
+       "Study 3: pick up the book and place it in the right compartment of the caddy",
+       "Study 3: pick up the red mug and place it to the right of the caddy",
+       "Study 3: pick up the white mug and place it to the right of the caddy",
+       "Study 4: pick up the book in the middle and place it on the cabinet shelf",
+       "Study 4: pick up the book on the left and place it on top of the shelf",
+       "Study 4: pick up the book on the right and place it on the cabinet shelf",
+       "Study 4: pick up the book on the right and place it under the cabinet shelf"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The books and the mugs go back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Spatial: pick up the black bowl between the plate and the ramekin and place it on the plate",
+       "Spatial: pick up the black bowl from table center and place it on the plate",
+       "Spatial: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+       "Spatial: pick up the black bowl next to the cookie box and place it on the plate",
+       "Spatial: pick up the black bowl next to the plate and place it on the plate",
+       "Spatial: pick up the black bowl next to the ramekin and place it on the plate",
+       "Spatial: pick up the black bowl on the cookie box and place it on the plate",
+       "Spatial: pick up the black bowl on the ramekin and place it on the plate",
+       "Spatial: pick up the black bowl on the stove and place it on the plate",
+       "Spatial: pick up the black bowl on the wooden cabinet and place it on the plate",
+       "Goal: push the plate to the front of the stove",
+       "Goal: put the bowl on the plate",
+       "Goal: put the bowl on the stove",
+       "Goal: put the bowl on top of the cabinet",
+       "Goal: put the cream cheese in the bowl",
+       "Goal: put the wine bottle on the rack",
+       "Goal: put the wine bottle on top of the cabinet",
+       "Kitchen 8: put both moka pots on the stove",
+       "Living room 5: put the white mug on the left plate and put the yellow and white mug on the right plate",
+       "Living room 6: put the white mug on the plate and put the chocolate pudding to the right of the plate",
+       "Kitchen 1: put the black bowl on the plate",
+       "Kitchen 1: put the black bowl on top of the cabinet",
+       "Kitchen 2: put the black bowl at the back on the plate",
+       "Kitchen 2: put the black bowl at the front on the plate",
+       "Kitchen 2: put the middle black bowl on the plate",
+       "Kitchen 2: put the middle black bowl on top of the cabinet",
+       "Kitchen 2: stack the black bowl at the front on the black bowl in the middle",
+       "Kitchen 2: stack the middle black bowl on the back black bowl",
+       "Kitchen 3: put the moka pot on the stove",
+       "Kitchen 4: put the black bowl on top of the cabinet",
+       "Kitchen 4: put the wine bottle on the wine rack",
+       "Kitchen 5: put the black bowl on the plate",
+       "Kitchen 5: put the black bowl on top of the cabinet",
+       "Kitchen 6: put the yellow and white mug to the front of the white mug",
+       "Kitchen 7: put the white bowl on the plate",
+       "Kitchen 7: put the white bowl to the right of the plate",
+       "Kitchen 8: put the right moka pot on the stove",
+       "Kitchen 9: put the white bowl on top of the cabinet",
+       "Living room 5: put the red mug on the left plate",
+       "Living room 5: put the red mug on the right plate",
+       "Living room 5: put the white mug on the left plate",
+       "Living room 5: put the yellow and white mug on the right plate",
+       "Living room 6: put the chocolate pudding to the left of the plate",
+       "Living room 6: put the chocolate pudding to the right of the plate",
+       "Living room 6: put the red mug on the plate",
+       "Living room 6: put the white mug on the plate"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Bowls, plates, mugs and bottles need a table. The robot puts them back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Kitchen 3: put the frying pan on the stove",
+       "Kitchen 3: turn on the stove and put the frying pan on it",
+       "Kitchen 9: put the frying pan on the cabinet shelf",
+       "Kitchen 9: put the frying pan on top of the cabinet",
+       "Kitchen 9: put the frying pan under the cabinet shelf",
+       "Kitchen 9: turn on the stove and put the frying pan on it"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The frying pan is 356 mm long with its handle, and it fits on the table.",
+      "level": "flat-top",
+      "dearest": "self"
+     }
+    ],
+    "id": "libero",
+    "mark": [],
+    "total": 130,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 130,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 14,
+     "recycled": 0,
+     "self": 116,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 130,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "FineART",
+    "kind": "Dataset, on two ALOHA-style arms",
+    "by": "Scale AI and Hugging Face",
+    "link": "https://huggingface.co/datasets/lerobot/FineART",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 6,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "All 151 tasks in the dataset's own list",
+    "basis": "The authors give no sizes. The names are theirs, and a few tasks are there twice with a different spelling.",
+    "group": [
+     {
+      "items": [
+       "Insert USB",
+       "Insert battery",
+       "Plug in charger",
+       "Plug in charger adapters",
+       "Plug in charger cables"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "We took these to need one socket or one battery holder, which fits on a plate. The authors don't say. The robot takes the part out again.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Ziptie cables",
+       "Wrap mug",
+       "Place trash/remove bag and relplace"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "Each trial uses something up, so a person brings more.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Organize office supplies on shelf",
+       "Pick and place cans onto a shelf",
+       "Pick and place flowers into a vace then onto a shelf",
+       "Pick and place medicine bottles onto shelf by color",
+       "Pick and place slippers onto the shelf",
+       "Place and stack bowls onto a shelf",
+       "Place and stack plates onto a shelf",
+       "Place canned beverage on shelf",
+       "Shelf spices",
+       "Stack baskets on shelf by color",
+       "Stack canned seafood by type on shelf",
+       "Stack caps on shelf",
+       "Stack cereal on shelf",
+       "Stack small to large cups/mugs on shelf",
+       "Stock candles and holders on shelf",
+       "Stock candles and vases on shelf",
+       "Stock candles on shelf",
+       "Stock shelves",
+       "Sort vases onto shelf"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The shelf stands on the table, and the robot takes everything down again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Apply microfiber cloth",
+       "Fold Laundry from Bin",
+       "Fold kitchen towel into neat rectangle",
+       "Fold laundry",
+       "Fold microfiber towels",
+       "Fold towel",
+       "Hang clothes",
+       "Pick & Place Cloths",
+       "Roll bandage",
+       "Roll microfiber towels into tight, uniform cylinder then place into a basket",
+       "Roll napkin",
+       "Roll towel",
+       "Roll towel into tight, uniform cylinder",
+       "Sort clothes",
+       "Sort microfiber towel by color & place in baskets",
+       "Sort towels by color in basket",
+       "Unhang clothes"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Cloth needs a flat table. The robot shakes it out again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Arrange a breakfast setting",
+       "Build produce basket",
+       "Clean tablet",
+       "Coil cords",
+       "Coiling cords",
+       "Hang tools onto peg board",
+       "Nest bowls inside each other",
+       "Nest bowls inside each other by size order",
+       "Nest measuring cups in basket",
+       "Organize cables in duct",
+       "Organize candy in baskets",
+       "Pack items into zip bag",
+       "Pack medical supplies into shirt",
+       "Pack school essentials",
+       "Pick & Place Dice",
+       "Pick & Place First Aid Supplies",
+       "Pick & Place Food Item",
+       "Pick & Place Fruit",
+       "Pick & Place Garden tools in Gardening bag",
+       "Pick & Place Kitchen Items",
+       "Pick & Place Kitchen Sink Supplies",
+       "Pick & Place Makeup Brushes",
+       "Pick & Place Makeup Supplies",
+       "Pick & Place Markers",
+       "Pick & Place Medicine items",
+       "Pick & Place Mini bowls",
+       "Pick & Place Mini shaped plates",
+       "Pick & Place Nail Polish",
+       "Pick & Place Office Desk Supplies",
+       "Pick & Place Office items",
+       "Pick & Place Paint Supplies",
+       "Pick & Place School Supplies",
+       "Pick & Place Sports Items",
+       "Pick & Place Tea",
+       "Pick & Place Toothbrushes",
+       "Pick & Place Toys",
+       "Pick & Place Travel size toiletries",
+       "Pick & Place USB Port",
+       "Pick & Place Utensil",
+       "Pick & Place candle stick holders",
+       "Pick & Place donuts",
+       "Pick & Place food coloring",
+       "Pick & Place hat",
+       "Pick & Place toothbrushing station",
+       "Pick & place jewel cases by type",
+       "Pick & place medical supplies in basket/bin",
+       "Pick & place school supplies into a supply box",
+       "Pick & place silicon tubes, Sealant and Lysol wipes",
+       "Pick and place Granola Bars by type",
+       "Pick and place Stapler, Stapler remover, tape",
+       "Pick and place Stevia / Truvia into bins",
+       "Pick and place USB-C Cables",
+       "Pick and place caps into container",
+       "Pick and place items into bin",
+       "Pick and place medicine bottles into bin by pill shape (circle, oval)",
+       "Pick and place office supplies into organizer",
+       "Pick and place pill bottles into a basket",
+       "Pick and place plate/cup/fork/spoon on tray",
+       "Pick and place rubber bands into bin",
+       "Pick and place trash into bin",
+       "Pick and placing Produce into tupperware",
+       "Place coffee mugs",
+       "Put items in baskets/containers",
+       "Screw lightbulb",
+       "Set table place",
+       "Set up tray",
+       "Sort & place blocks by color",
+       "Sort HDMI cables",
+       "Sort Halloween decoration",
+       "Sort Items/Unsort Items",
+       "Sort Maruchan noodles",
+       "Sort adapters and digital timers",
+       "Sort batteries",
+       "Sort blocks",
+       "Sort blocks by size",
+       "Sort cables",
+       "Sort cables into bins",
+       "Sort candy",
+       "Sort candy by brand, put in halloween buckets",
+       "Sort caps",
+       "Sort charging adapters and watches",
+       "Sort crayons",
+       "Sort crayons/erasers/pens/pencils in bins",
+       "Sort dishes",
+       "Sort flowers into vase by color",
+       "Sort game pieces by color",
+       "Sort items",
+       "Sort pens & pencils",
+       "Sort popcorn bags into baskets",
+       "Sort produce into baskets",
+       "Sort rubber bands",
+       "Sort rubber bands into baskets",
+       "Sort silicone sealant tubes",
+       "Sort silverware",
+       "Sort silverware by color (type)",
+       "Sort soda cans",
+       "Sort spices by type",
+       "Sort spring keychains",
+       "Sort spring keychains into baskets",
+       "Stack caps by color",
+       "Stack plastic plates",
+       "Unpack backpack",
+       "Unpack boxes",
+       "Prefit tool cases"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They are pick, place and sort tasks with bins, baskets and trays. The robot empties them again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Organize paper",
+       "Pick and place slides into bin",
+       "Pick and place slides into the shelf"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "Paper and glass slides may lie too flat for the gripper. One try settles it.",
+      "level": "open"
+     }
+    ],
+    "id": "fineart",
+    "mark": [],
+    "total": 151,
+    "counts": {
+     "as-is": {
+      "likely": 5,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 143,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 3,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 145,
+     "confederate": 3
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 143,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "DROID",
+    "kind": "Dataset, on a Franka arm in many rooms",
+    "by": "Stanford, UC Berkeley, Toyota Research Institute and partners",
+    "link": "https://droid-dataset.github.io/",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 7,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "The six tasks in DROID's own tests. Its 76,000 recordings come from 564 scenes and have no fixed list",
+    "basis": "The paper gives no sizes. Its robot is one Franka on a rolling desk, with two cameras on tripods and one on the wrist. MÖBIUS would need a Franka on a wing and those cameras.",
+    "group": [
+     {
+      "items": [
+       "Close a waffle maker",
+       "Place chips on a plate",
+       "Put an apple in a pot"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Toast something in an oven",
+       "Clean up a desk"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "A motor opens the oven or the drawer again, and the robot takes the object out.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Cook lentils"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The robot pours lentils, and somebody has to put them back.",
+      "level": "rework",
+      "dearest": "confederate"
+     }
+    ],
+    "id": "droid",
+    "mark": [],
+    "total": 6,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 5,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 5,
+     "confederate": 1
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 5,
+     "stand-in": 0,
+     "new-hardware": 1
+    }
+   },
+   {
+    "name": "RLBench",
+    "kind": "Simulated tasks for one arm",
+    "by": "The RLBench authors",
+    "link": "https://github.com/stepjam/RLBench",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 8,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "All 106 tasks in the repository",
+    "basis": "We graded these from the tasks' names and typical sizes. Their models are binary files that we haven't opened.",
+    "group": [
+     {
+      "items": [
+       "Press switch",
+       "Push button",
+       "Push buttons",
+       "Lamp on",
+       "Lamp off"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The machine clears the press and picks the next target.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Turn tap",
+       "Change clock"
+      ],
+      "needs": [],
+      "reset": [
+       "driven"
+      ],
+      "why": "A motor turns the knob back to a new start.",
+      "level": "as-is",
+      "dearest": "driven"
+     },
+     {
+      "items": [
+       "Insert onto square peg",
+       "Pick and lift",
+       "Pick and lift small",
+       "Lift numbered block",
+       "Slide block to target"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The parts are small enough for a plate, and the robot puts them back.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Reach target"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The real target floats at a random place in the air. A plate can only offer fixed points to touch.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Turn oven on"
+      ],
+      "needs": [],
+      "reset": [
+       "driven"
+      ],
+      "why": "Only the oven's knob stands on the plate, at full size. A motor turns it back to a new start.",
+      "level": "as-is",
+      "dearest": "driven"
+     },
+     {
+      "items": [
+       "Insert USB in computer",
+       "Take USB out of computer",
+       "Plug charger in power supply",
+       "Unplug charger"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "Only the socket stands on the plate, at full size, without the computer or the wall. The robot puts the plug back.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Place shape in shape sorter"
+      ],
+      "needs": [
+       "wide-chutes"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "The shapes drop through the sorter and ride back, if they are 60 mm or less on a side.",
+      "level": "small",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Stack blocks",
+       "Block pyramid"
+      ],
+      "needs": [
+       "wide-chutes"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "A plate tips the blocks into a chute. The belts carry blocks up to 60 mm on a side.",
+      "level": "small",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Open drawer",
+       "Close drawer",
+       "Put item in drawer",
+       "Take item out of drawer",
+       "Open microwave",
+       "Close microwave"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "A motor or a spring moves the drawer or the door, and the robot puts the item back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Sweep to dustpan",
+       "Wipe desk"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "Something has to make the mess again.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Beat the buzz",
+       "Change channel",
+       "TV on",
+       "Close box",
+       "Open box",
+       "Close laptop lid",
+       "Empty container",
+       "Hang frame on hanger",
+       "Take frame off hanger",
+       "Move hanger",
+       "Place hanger on rack",
+       "Close jar",
+       "Open jar",
+       "Open wine bottle",
+       "Phone on base",
+       "Pick up cup",
+       "Place cups",
+       "Remove cups",
+       "Stack cups",
+       "Play jenga",
+       "Put knife in knife block",
+       "Put knife on chopping board",
+       "Put money in safe",
+       "Take money out safe",
+       "Put rubbish in bin",
+       "Put toilet roll on stand",
+       "Take toilet roll off stand",
+       "Reach and drag",
+       "Scoop with spatula",
+       "Set the table",
+       "Setup checkers",
+       "Setup chess",
+       "Solve puzzle",
+       "Stack wine",
+       "Straighten rope",
+       "Take lid off saucepan",
+       "Take off weighing scales",
+       "Weighing scales"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table, and the robot puts everything back with a script.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Put plate in colored dish rack",
+       "Take plate off colored dish rack"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Light bulb in",
+       "Light bulb out"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "A bulb in its holder stands taller than a plate allows, and the task also needs a lamp.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Basketball in hoop",
+       "Hockey",
+       "Hit ball with queue"
+      ],
+      "needs": [
+       "flat-top",
+       "roll-tray"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The ball rolls away, and something has to bring it back.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Open door",
+       "Close door",
+       "Open window",
+       "Open fridge",
+       "Close fridge",
+       "Put bottle in fridge",
+       "Get ice from fridge",
+       "Open oven",
+       "Put tray in oven",
+       "Take tray out of oven",
+       "Open washing machine",
+       "Empty dishwasher",
+       "Open grill",
+       "Close grill",
+       "Meat on grill",
+       "Meat off grill",
+       "Toilet seat up",
+       "Toilet seat down",
+       "Slide cabinet open",
+       "Slide cabinet open and place cups",
+       "Put groceries in cupboard",
+       "Put all groceries in cupboard",
+       "Take cup out from cabinet",
+       "Put books on bookshelf",
+       "Put shoes in box",
+       "Take shoes out of box",
+       "Put umbrella in umbrella stand",
+       "Take umbrella out of umbrella stand",
+       "Stack chairs"
+      ],
+      "needs": [
+       "stand-in"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "The real door, appliance or furniture is too big. A small model on a plate keeps the motion, and a motor can shut it.",
+      "level": "stand-in",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Pour from cup to cup",
+       "Water plants"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "What the robot pours has to be put back.",
+      "level": "rework",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Screw nail"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "It uses a full-size screwdriver, and we haven't measured it. A loose tool on a plate can stand 115 mm tall.",
+      "level": "open"
+     }
+    ],
+    "id": "rlbench",
+    "mark": [],
+    "total": 106,
+    "counts": {
+     "as-is": {
+      "likely": 18,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 3,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 53,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 29,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 6,
+     "driven": 3,
+     "recycled": 3,
+     "self": 84,
+     "confederate": 9
+    },
+    "needs": {
+     "wide-chutes": 3,
+     "roll-tray": 3,
+     "flat-top": 53,
+     "stand-in": 29,
+     "new-hardware": 2
+    }
+   },
+   {
+    "name": "RoboCasa",
+    "kind": "Simulated kitchen and object set",
+    "by": "The RoboCasa authors",
+    "link": "https://github.com/robocasa/robocasa",
+    "unit": [
+     "object type",
+     "object types"
+    ],
+    "order": 9,
+    "graded": "2026-12-15",
+    "how": "measured",
+    "counted": "The 131 object types in RoboCasa's two public packs",
+    "basis": "We measured 1,566 models, every one in the packs that RoboCasa's own list names, and used the middle size of each type. RoboCasa lists 67 more types that it hasn't released.",
+    "group": [
+     {
+      "items": [
+       "Ice cube",
+       "Sugar cube"
+      ],
+      "needs": [],
+      "reset": [
+       "recycled"
+      ],
+      "why": "They fit the standard chute.",
+      "level": "as-is",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Marshmallow"
+      ],
+      "needs": [
+       "roll-tray"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "It fits the standard chute. Round parts may roll on the slope, so we'll watch them when the first four-belt loop runs.",
+      "level": "small",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Cookie dough ball",
+       "Egg",
+       "Kiwi",
+       "Lemon",
+       "Tangerine",
+       "Tomato"
+      ],
+      "needs": [
+       "wide-chutes",
+       "roll-tray"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "They are about 60 mm across or less, so they fit the belts' corners. Round parts may roll on the slope, so we'll watch them when the first four-belt loop runs.",
+      "level": "small",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Aluminum foil",
+       "Bagel",
+       "Bagged food",
+       "Baguette",
+       "Banana",
+       "Beer",
+       "Bottled drink",
+       "Bottled water",
+       "Boxed food",
+       "Bread",
+       "Broccoli",
+       "Candle",
+       "Carrot",
+       "Cereal",
+       "Cheese grater",
+       "Chips",
+       "Cinnamon",
+       "Corn",
+       "Cucumber",
+       "Cup",
+       "Digital scale",
+       "Dish brush",
+       "Donut",
+       "Eggplant",
+       "Fish",
+       "Fork",
+       "Glass cup",
+       "Hot dog",
+       "Hotdog bun",
+       "Ice cube tray",
+       "Juice",
+       "Kebab skewer",
+       "Ketchup",
+       "Ladle",
+       "Mayonnaise",
+       "Measuring cup",
+       "Milk",
+       "Mug",
+       "Mustard",
+       "Oil and vinegar bottle",
+       "Oven tray",
+       "Paprika",
+       "Peeler",
+       "Pizza",
+       "Pizza cutter",
+       "Plate",
+       "Rolling pin",
+       "Sandwich bread",
+       "Soap dispenser",
+       "Spatula",
+       "Spoon",
+       "Spray",
+       "Steak",
+       "Strainer",
+       "Straw",
+       "Syrup bottle",
+       "Tongs",
+       "Tupperware",
+       "Turkey slice",
+       "Waffle",
+       "Water bottle",
+       "Whisk",
+       "Wine",
+       "Wooden spoon"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They are too big for every chute, so they stay on the top and the robot puts them back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Bowl",
+       "Colander",
+       "Pot",
+       "Pan",
+       "Saucepan",
+       "Pitcher",
+       "Jug",
+       "Teapot",
+       "Blender jug",
+       "Tray",
+       "Basket"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They are wide, but the fingers can close on a rim or a handle. The robot puts them back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Jam",
+       "Mushroom",
+       "Yogurt",
+       "Cupcake",
+       "Cake",
+       "Avocado",
+       "Bell pepper",
+       "Canned food",
+       "Garlic",
+       "Lime",
+       "Mango",
+       "Onion",
+       "Squash",
+       "Apple",
+       "Orange",
+       "Peach"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They are more than 60 mm across, so they can jam at the belts' corners. They stay on the top, and the robot puts them back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Flour bag",
+       "Honey bottle",
+       "Jar",
+       "Lettuce",
+       "Pancake",
+       "Reamer"
+      ],
+      "needs": [
+       "stand-in"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "They are wider than the gripper opens, and they have no rim or handle to hold. A small copy can ride the belts.",
+      "level": "stand-in",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Chocolate",
+       "Cutting board",
+       "Knife",
+       "Pickle slice",
+       "Placemat",
+       "Scissors",
+       "Tomato slice"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "They lie too flat for a gripper to lift off a table.",
+      "level": "rework",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Bar",
+       "Bar soap",
+       "Boxed drink",
+       "Can",
+       "Cheese",
+       "Chicken drumstick",
+       "Coffee cup",
+       "Cream cheese stick",
+       "Croissant",
+       "Lemon wedge",
+       "Pear",
+       "Potato",
+       "Salt and pepper shaker",
+       "Shaker",
+       "Shrimp",
+       "Sponge",
+       "Sweet potato",
+       "Turmeric"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "They are slim enough for the wide chutes, but 93 to 140 mm long. In simulation the belts carried most narrow blocks up to 120 mm, and none at 140 mm.",
+      "level": "open"
+     }
+    ],
+    "id": "robocasa",
+    "mark": [],
+    "total": 131,
+    "counts": {
+     "as-is": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 7,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 91,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 6,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 7,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 18,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 15,
+     "self": 91,
+     "confederate": 7
+    },
+    "needs": {
+     "wide-chutes": 6,
+     "roll-tray": 7,
+     "flat-top": 91,
+     "stand-in": 6,
+     "new-hardware": 7
+    }
+   },
+   {
+    "name": "FurnitureBench",
+    "kind": "Furniture assembly, real and simulated",
+    "by": "KAIST and UC Berkeley",
+    "link": "https://clvrai.github.io/furniture-bench/",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 10,
+    "graded": "2026-12-15",
+    "how": "published",
+    "counted": "The eight pieces of furniture, and the one-leg task",
+    "basis": "The authors keep every part under 210 mm. They publish the exact sizes only as drawings, and we haven't measured them.",
+    "group": [
+     {
+      "items": [
+       "One leg"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The robot screws the leg in, and then it can unscrew it. Our own screw task has the same 540° turn and runs on the standard machine.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Lamp",
+       "Square table",
+       "Desk",
+       "Drawer",
+       "Cabinet",
+       "Round table",
+       "Stool",
+       "Chair"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The parts need a table to lie on. Taking one apart is as long as building it, so a second robot does that.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     }
+    ],
+    "id": "furniturebench",
+    "mark": [],
+    "total": 9,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 9,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 1,
+     "confederate": 8
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 9,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "FMB",
+    "kind": "Insertion and assembly, on a real robot",
+    "by": "UC Berkeley",
+    "link": "https://functional-manipulation-benchmark.github.io/",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 11,
+    "graded": "2026-12-15",
+    "how": "measured",
+    "counted": "Six tasks: one for each size of peg, and one for each assembly",
+    "basis": "We measured the pegs and their boards from the published files. The assemblies' sizes are not published.",
+    "group": [
+     {
+      "items": [
+       "Insert the small pegs",
+       "Insert the medium pegs",
+       "Insert the large pegs"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The boards are 230 × 230 mm, bigger than a plate, and the pegs are 100 and 150 mm long. Our own FMB plate keeps the small pegs' shapes and fit at 60 mm, and it runs on the standard machine.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Assembly 1",
+       "Assembly 2",
+       "Assembly 3"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Four blocks lock together on a board. The robot takes them apart again in reverse order.",
+      "level": "flat-top",
+      "dearest": "self"
+     }
+    ],
+    "id": "fmb",
+    "mark": [],
+    "total": 6,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 6,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 6,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 6,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "NIST Assembly Task Board 1",
+    "kind": "Small-parts assembly, on a real board",
+    "by": "NIST",
+    "link": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 12,
+    "graded": "2026-12-15",
+    "how": "published",
+    "counted": "The 20 parts on NIST's score sheet",
+    "basis": "We took the parts from NIST's own score sheet. A plate would hold a few of them at a time and not NIST's whole board, so the scores wouldn't compare directly.",
+    "group": [
+     {
+      "items": [
+       "Small gear",
+       "Medium gear",
+       "Large gear"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The gears go on their shafts. The robot takes them off again, and NIST scores that too.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "M4 nut",
+       "M8 nut",
+       "M12 nut",
+       "M16 nut"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The robot threads each nut on and then takes it off.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "BNC connector",
+       "Waterproof connector",
+       "DSUB connector",
+       "USB connector",
+       "RJ45 connector"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The robot plugs each one in and then pulls it out.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "4 mm rod",
+       "8 mm rod",
+       "12 mm rod",
+       "16 mm rod",
+       "4 × 4 mm bar",
+       "8 × 7 mm bar",
+       "12 × 8 mm bar",
+       "16 × 10 mm bar"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The score sheet lists the bars as 300 mm long and gives no length for the rods. Pegs up to about 60 mm would run on the standard machine.",
+      "level": "open"
+     }
+    ],
+    "id": "nist-atb1",
+    "mark": [],
+    "total": 20,
+    "counts": {
+     "as-is": {
+      "likely": 12,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 8,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 12,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 0,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "DuoBench",
+    "kind": "Two-arm tasks, simulated and real",
+    "by": "University of Technology Nuremberg, KIT, Franka Robotics and TU Munich",
+    "link": "https://duobench.github.io/",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 13,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "All 11 tasks",
+    "basis": "The pages give no sizes, so we used typical ones. We measured only the peg and its board, from the published files.",
+    "group": [
+     {
+      "items": [
+       "Transfer-Cube"
+      ],
+      "needs": [
+       "wide-chutes"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "A cube of about 50 mm goes into a bowl. A bowl with an open floor sends it back to the belt.",
+      "level": "small",
+      "dearest": "recycled"
+     },
+     {
+      "items": [
+       "Spring-Door"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "driven",
+       "self"
+      ],
+      "why": "The microwave stands on the table. A spring shuts its door, and the robot takes the box out again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Bin-Sort",
+       "Block-Balance",
+       "Join-Blocks",
+       "Transfer-Gate",
+       "Carry-Pot"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "They need a table for the bowls, beams, blocks, gate and pot. The robot puts everything back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Ball-Maze"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The ball stays in its board, so the robot can tilt it back.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Pour-Marbles"
+      ],
+      "needs": [
+       "new-hardware"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The marbles spill and roll away.",
+      "level": "rework",
+      "dearest": "confederate"
+     },
+     {
+      "items": [
+       "Transfer-Reorient"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The peg is 100 mm long, longer than any part we have tried in a chute. In simulation, most narrow blocks that long got round the belts.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "Hinge-Chest"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The authors don't give the chest's size. It has to fit on a plate and stand under 100 mm tall.",
+      "level": "open"
+     }
+    ],
+    "id": "duobench",
+    "mark": [],
+    "total": 11,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 7,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 1,
+     "self": 7,
+     "confederate": 1
+    },
+    "needs": {
+     "wide-chutes": 1,
+     "roll-tray": 0,
+     "flat-top": 7,
+     "stand-in": 0,
+     "new-hardware": 1
+    }
+   },
+   {
+    "name": "ContactBench",
+    "kind": "Tools, keys, plugs and doors, real and simulated",
+    "by": "University of Illinois Urbana-Champaign and Stanford",
+    "link": "https://jingyi-xiang.github.io/contactbench",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 14,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "All 36 tasks",
+    "basis": "The authors give few sizes. Where the authors give no size, we used the size of a typical one.",
+    "group": [
+     {
+      "items": [
+       "Turn a dial to a target"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The next trial asks for another angle.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Tighten a screw with an Allen key",
+       "Loosen a screw with an Allen key",
+       "Tighten a screw with a screwdriver",
+       "Loosen a screw with a screwdriver",
+       "Tighten a nut with a wrench",
+       "Loosen a nut with a wrench"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "They come in pairs, and each task undoes the other. The driver stands 111 mm tall, and a plate allows a loose tool 115 mm.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Thread a nut onto a screw",
+       "Insert a key into a lock",
+       "Plug in a charger",
+       "Plug in Ethernet",
+       "Plug in USB",
+       "Add keys to a keyring"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The parts are small enough for a plate, and the robot takes them out again.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Grasp one key from a keychain",
+       "Retrieve one fastener from a bin",
+       "Pick up an object from a platform",
+       "Repose an object in the hand",
+       "Change the grasp on a tool"
+      ],
+      "needs": [],
+      "reset": [
+       "self"
+      ],
+      "why": "The robot puts the object back where it was.",
+      "level": "as-is",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Retrieve one utensil from a bin",
+       "Collect utensils",
+       "Place a utensil into a bin",
+       "Sort utensils",
+       "Retrieve the top cup from a stack",
+       "Stack cups",
+       "Put a cap on a bottle"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Utensils, cups and bottles need a table.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Collect fasteners",
+       "Sort fasteners",
+       "Hang an object on a hook",
+       "Assemble a toy block"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The parts spread over more room than a plate has, or the board stands too tall for one.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Turn a key to unlock a door",
+       "Turn a doorknob to open a door",
+       "Turn a door handle to open a door",
+       "Unlock and open a door"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "The door stands on the table, and the robot shuts it again. Our turning motor could also do this job.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Install a light bulb"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "A bulb in its socket stands taller than a plate allows. The robot unscrews it again.",
+      "level": "flat-top",
+      "dearest": "self"
+     },
+     {
+      "items": [
+       "Retrieve one card from a deck",
+       "Place a card into a holder"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "A card may lie too flat for the gripper. One try settles it.",
+      "level": "open"
+     }
+    ],
+    "id": "contactbench",
+    "mark": [],
+    "total": 36,
+    "counts": {
+     "as-is": {
+      "likely": 18,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 16,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 2,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 1,
+     "driven": 0,
+     "recycled": 0,
+     "self": 33,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 16,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "BusyBox",
+    "kind": "Buttons, switches, sliders, wires and a knob, on a real box",
+    "by": "Microsoft Research",
+    "link": "https://microsoft.github.io/BusyBox",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 15,
+    "graded": "2026-12-15",
+    "how": "published",
+    "counted": "The eight kinds of instruction in the paper",
+    "basis": "The box is made of 100 mm tiles, and one or two of them fit on a plate.",
+    "group": [
+     {
+      "items": [
+       "Push a button",
+       "Move a slider",
+       "Turn the knob",
+       "Flip a switch"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The box reads its own controls. The next trial asks for another setting, so nobody has to put them back.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Pull a wire out",
+       "Plug a wire in"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "The two tasks take turns, and each one sets up the other.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Move the arms"
+      ],
+      "needs": [],
+      "reset": [
+       "digital"
+      ],
+      "why": "Nothing on the box changes.",
+      "level": "as-is",
+      "dearest": "digital"
+     },
+     {
+      "items": [
+       "Move the box"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "digital"
+      ],
+      "why": "The whole box slides on a table, and the next trial asks for another place.",
+      "level": "flat-top",
+      "dearest": "digital"
+     }
+    ],
+    "id": "busybox",
+    "mark": [],
+    "total": 8,
+    "counts": {
+     "as-is": {
+      "likely": 7,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 1,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 8,
+     "driven": 0,
+     "recycled": 0,
+     "self": 0,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 1,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   },
+   {
+    "name": "Mechanical Search",
+    "kind": "Finding an object in a heap, simulated and real",
+    "by": "UC Berkeley and Stanford",
+    "link": "https://ai.stanford.edu/mech-search/multistep",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 16,
+    "graded": "2026-12-15",
+    "how": "names",
+    "counted": "The three heap sizes in the paper",
+    "basis": "The paper gives no sizes for its 75 household objects or its bin, so we used typical ones.",
+    "group": [
+     {
+      "items": [
+       "A heap of 10 objects",
+       "A heap of 15 objects",
+       "A heap of 20 objects"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "confederate"
+      ],
+      "why": "The bin needs a table, and something has to pour the objects into a new heap. Our own search tasks use smaller objects that ride the belts.",
+      "level": "flat-top",
+      "dearest": "confederate"
+     }
+    ],
+    "id": "mechanical-search",
+    "mark": [],
+    "total": 3,
+    "counts": {
+     "as-is": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 3,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 0,
+     "recycled": 0,
+     "self": 0,
+     "confederate": 3
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 3,
+     "stand-in": 0,
+     "new-hardware": 0
+    }
+   }
+  ]
+ }
 };

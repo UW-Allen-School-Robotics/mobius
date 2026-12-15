@@ -1,0 +1,94 @@
+name = "RoboDojo"
+kind = "Benchmark for two arms, real and simulated"
+by = "MMLab at HKU and 17 partners"
+link = "https://arxiv.org/abs/2607.04434"
+unit = ["task", "tasks"]
+order = 3
+graded = "2026-12-15"
+how = "published"
+counted = "All 18 real tasks and all 42 simulated ones"
+basis = "The paper's appendix describes every task, and it gives no object sizes, so those are typical ones. Its real table is white and 1.2 m square, inside a frame with black curtains. One lab also recorded ten of the tasks on two YAM arms."
+
+[[group]]
+items = ["Real: cover blocks", "Real: stack and cover blocks", "Real: make bread", "Real: store objects in a safe", "Real: insert tubes", "Real: fill a pen holder", "Real: put objects into a basket", "Real: stack bowls", "Real: stand up bottles", "Real: classify objects", "Real: hang mugs", "Real: pack a backpack", "Real: sweep blocks"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Real: make food", "Real: pack and pour fruit", "Real: take LEGO apart"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "Putting the scene back takes longer than the task, so a second robot or a person does it."
+
+[[group]]
+items = ["Real: cap a pen"]
+needs = []
+reset = ["self"]
+why = "The pen and its cap fit on a plate, and the robot pulls the cap off again."
+
+[[group]]
+items = ["Simulated: stack bowls", "Simulated: push the T", "Simulated: pack objects into a box", "Simulated: fold clothes", "Simulated: hang mugs", "Simulated: sweep blocks", "Simulated: make toast", "Simulated: arrange the largest number", "Simulated: sort nesting dolls by size", "Simulated: store a laptop and headphones", "Simulated: stack blocks", "Simulated: align blocks", "Simulated: solve an equation", "Simulated: stack blocks by language", "Simulated: pick up anything", "Simulated: classify objects by language", "Simulated: store tools in a toolbox", "Simulated: cover blocks", "Simulated: swap the T", "Simulated: swap blocks", "Simulated: insert tubes", "Simulated: build a tower", "Simulated: classify objects", "Simulated: fill a pen holder", "Simulated: fill an egg holder", "Simulated: organize a table", "Simulated: play with a stacking toy"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Simulated: play the xylophone"]
+needs = ["flat-top"]
+reset = ["digital"]
+why = "Nothing has to go back. The next trial asks for another tune."
+
+[[group]]
+items = ["Simulated: pour a drink into a cup", "Simulated: pour by language", "Simulated: pour balls into a vase"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "What the robot pours has to be put back."
+
+[[group]]
+items = ["Simulated: pick from a conveyor by image", "Simulated: match and pick from a conveyor"]
+open = "Our belts suit this well. It depends on the objects' sizes, which the paper doesn't give."
+
+[[group]]
+items = ["Simulated: pass a card and slot it in"]
+open = "Nobody gives the card's thickness, and a thin one may be hard to grip."
+
+[[group]]
+items = ["Simulated: deposit a coin"]
+open = "The coin stands in a holder, so the gripper can take it. Nobody gives the bank's size, or says how the coin comes out again."
+
+[[group]]
+items = ["Simulated: fasten screws"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Three screws and three nuts spread over more room than a plate has. The robot takes them apart again."
+
+[[group]]
+items = ["Simulated: imitate a sorting sequence"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "A robot across the table does the task first while yours watches, and it can put the scene back too."
+
+[[group]]
+items = ["Simulated: play tic-tac-toe", "Simulated: make a kong"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The game has an opponent, so a second robot or a person has to play. Your robot clears the board."
+
+[[group]]
+items = ["Simulated: put bottles into a bin"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The bin stands beside their table. Ours would have to stand on the top."
+
+[[group]]
+items = ["Simulated: press by number"]
+needs = []
+reset = ["digital"]
+why = "The buttons count the presses, and a small display shows the next numbers."
+
+[[group]]
+items = ["Real: connect a charger", "Simulated: plug in a charger"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Their power strip is longer than a plate. The robot pulls the plug out again."

@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Written by build.py from pages/how.html. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · MÖBIUS</title>
+<meta name="description" content="How MÖBIUS returns every part, scores every trial and works with the robot you have.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="how.html" aria-current="page">How it works</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+</nav>
+
+<main class="page">
+  <section class="panel" id="how" aria-labelledby="how-h">
+    <header class="sechead"><h1 id="how-h">How it works</h1>
+      <p class="muted">The belts bring each part to your robot and take it away again. The turntable brings the next task.
+        A person sets it up, chooses the tasks and clears any jams. It works with any robot that can reach the belt and the turntable and can grasp the parts.</p></header>
+    <div class="split loopsplit">
+      <figure class="sketch">
+        <svg id="sk-loop" viewBox="-345 -462 690 1110" role="img" aria-label="MÖBIUS from above. Parts ride four belts round a square. Two arms pick each part and put it through the turntable, and a chute returns it to the belts. Light beams, tag readers and a camera watch them."></svg>
+      </figure>
+        <div class="senses">
+          <h3>Automated scoring and jam detection</h3>
+          <ol>
+            <li class="b1"><b>Break-beam sensors</b> detect each part as it drops through a hole and passes a corner.</li>
+            <li class="b2"><b>NFC readers</b> identify the part by its embedded tag. A success counts only when the beam and the tag agree.</li>
+            <li class="b3"><b>An overhead camera</b> records every trial and locates each part.</li>
+          </ol>
+          <p>A blocked beam, or a part that misses its next beam, signals a jam. MÖBIUS stops the belts and logs the
+            location.</p>
+        </div>
+    </div>
+    <div class="paths">
+      <article class="pathcard">
+        <img class="shot" src="img/insert.webp" width="1000" height="625" loading="lazy" alt="A gripper holds a rectangular peg above its hole. Two more pegs already stand in theirs.">
+        <span class="pathtag">The record</span>
+        <h3>Every trial leaves a record</h3>
+        <p>MÖBIUS saves the time, the part, the hole and the video of every trial. You can look up any score and watch what
+          happened.</p>
+        <div class="flow"><span>Trial</span><i></i><span>Time, part and hole</span><i></i><span>Video</span><i></i><span class="me">Run log</span></div>
+      </article>
+      <article class="pathcard">
+        <img class="shot" src="img/robot.webp" width="1000" height="625" loading="lazy" alt="Two robot arms reach over the clear fence to the belt and the turntable.">
+        <span class="pathtag b">Your robot</span>
+        <h3>Your robot keeps its own controller and cameras</h3>
+        <p>MÖBIUS sends your robot the next task over the network and records what happens. Your robot decides how to do it.</p>
+        <div class="flow"><span class="me">MÖBIUS</span><i></i><span>Next task</span><i></i><span>Your robot</span><i></i><span>Run log</span></div>
+      </article>
+    </div>
+    <div class="catbar"><h2 class="subhead" id="robots">Bring the robot you have</h2><button class="chip pause-all" type="button"></button></div>
+    <p class="muted">MÖBIUS works the same from both sides. Two robots can share it, or a robot that drives can pick on one side and do its task on the other.
+      The films on this page are animations of the design.</p>
+    <div class="films">
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp" data-src="films/sides.mp4" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> The peg that one drops rides round to the other.</figcaption></figure>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp" data-src="films/mobile.mp4" aria-label="An animation of one mobile robot. It picks a peg on side A, carries it through a doorway, finds the table again on side B and puts the peg in its hole. On the next trial the peg falls on the way, and MÖBIUS sends a message that it hasn't come back."></video><figcaption><b>One robot that drives between the sides.</b> It picks a part, drives through a door, localizes and does the task on the far side. If the part never comes back to the belts, MÖBIUS infers that the robot dropped it on the way and alerts you.</figcaption></figure>
+    </div>
+    <p class="next">Want a surface to work on? <a href="tabletop.html">Make it a tabletop experiment</a></p>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/sketches.js"></script>
+<script src="js/clips.js"></script>
+</body>
+</html>

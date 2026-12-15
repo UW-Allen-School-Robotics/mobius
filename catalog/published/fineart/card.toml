@@ -1,0 +1,44 @@
+name = "FineART"
+kind = "Dataset, on two ALOHA-style arms"
+by = "Scale AI and Hugging Face"
+link = "https://huggingface.co/datasets/lerobot/FineART"
+unit = ["task", "tasks"]
+order = 6
+graded = "2026-12-15"
+how = "names"
+counted = "All 151 tasks in the dataset's own list"
+basis = "The authors give no sizes. The names are theirs, and a few tasks are there twice with a different spelling."
+
+[[group]]
+items = ["Insert USB", "Insert battery", "Plug in charger", "Plug in charger adapters", "Plug in charger cables"]
+needs = []
+reset = ["self"]
+why = "We took these to need one socket or one battery holder, which fits on a plate. The authors don't say. The robot takes the part out again."
+
+[[group]]
+items = ["Ziptie cables", "Wrap mug", "Place trash/remove bag and relplace"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "Each trial uses something up, so a person brings more."
+
+[[group]]
+items = ["Organize paper", "Pick and place slides into bin", "Pick and place slides into the shelf"]
+open = "Paper and glass slides may lie too flat for the gripper. One try settles it."
+
+[[group]]
+items = ["Organize office supplies on shelf", "Pick and place cans onto a shelf", "Pick and place flowers into a vace then onto a shelf", "Pick and place medicine bottles onto shelf by color", "Pick and place slippers onto the shelf", "Place and stack bowls onto a shelf", "Place and stack plates onto a shelf", "Place canned beverage on shelf", "Shelf spices", "Stack baskets on shelf by color", "Stack canned seafood by type on shelf", "Stack caps on shelf", "Stack cereal on shelf", "Stack small to large cups/mugs on shelf", "Stock candles and holders on shelf", "Stock candles and vases on shelf", "Stock candles on shelf", "Stock shelves", "Sort vases onto shelf"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The shelf stands on the table, and the robot takes everything down again."
+
+[[group]]
+items = ["Apply microfiber cloth", "Fold Laundry from Bin", "Fold kitchen towel into neat rectangle", "Fold laundry", "Fold microfiber towels", "Fold towel", "Hang clothes", "Pick & Place Cloths", "Roll bandage", "Roll microfiber towels into tight, uniform cylinder then place into a basket", "Roll napkin", "Roll towel", "Roll towel into tight, uniform cylinder", "Sort clothes", "Sort microfiber towel by color & place in baskets", "Sort towels by color in basket", "Unhang clothes"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Cloth needs a flat table. The robot shakes it out again."
+
+[[group]]
+items = ["Arrange a breakfast setting", "Build produce basket", "Clean tablet", "Coil cords", "Coiling cords", "Hang tools onto peg board", "Nest bowls inside each other", "Nest bowls inside each other by size order", "Nest measuring cups in basket", "Organize cables in duct", "Organize candy in baskets", "Pack items into zip bag", "Pack medical supplies into shirt", "Pack school essentials", "Pick & Place Dice", "Pick & Place First Aid Supplies", "Pick & Place Food Item", "Pick & Place Fruit", "Pick & Place Garden tools in Gardening bag", "Pick & Place Kitchen Items", "Pick & Place Kitchen Sink Supplies", "Pick & Place Makeup Brushes", "Pick & Place Makeup Supplies", "Pick & Place Markers", "Pick & Place Medicine items", "Pick & Place Mini bowls", "Pick & Place Mini shaped plates", "Pick & Place Nail Polish", "Pick & Place Office Desk Supplies", "Pick & Place Office items", "Pick & Place Paint Supplies", "Pick & Place School Supplies", "Pick & Place Sports Items", "Pick & Place Tea", "Pick & Place Toothbrushes", "Pick & Place Toys", "Pick & Place Travel size toiletries", "Pick & Place USB Port", "Pick & Place Utensil", "Pick & Place candle stick holders", "Pick & Place donuts", "Pick & Place food coloring", "Pick & Place hat", "Pick & Place toothbrushing station", "Pick & place jewel cases by type", "Pick & place medical supplies in basket/bin", "Pick & place school supplies into a supply box", "Pick & place silicon tubes, Sealant and Lysol wipes", "Pick and place Granola Bars by type", "Pick and place Stapler, Stapler remover, tape", "Pick and place Stevia / Truvia into bins", "Pick and place USB-C Cables", "Pick and place caps into container", "Pick and place items into bin", "Pick and place medicine bottles into bin by pill shape (circle, oval)", "Pick and place office supplies into organizer", "Pick and place pill bottles into a basket", "Pick and place plate/cup/fork/spoon on tray", "Pick and place rubber bands into bin", "Pick and place trash into bin", "Pick and placing Produce into tupperware", "Place coffee mugs", "Put items in baskets/containers", "Screw lightbulb", "Set table place", "Set up tray", "Sort & place blocks by color", "Sort HDMI cables", "Sort Halloween decoration", "Sort Items/Unsort Items", "Sort Maruchan noodles", "Sort adapters and digital timers", "Sort batteries", "Sort blocks", "Sort blocks by size", "Sort cables", "Sort cables into bins", "Sort candy", "Sort candy by brand, put in halloween buckets", "Sort caps", "Sort charging adapters and watches", "Sort crayons", "Sort crayons/erasers/pens/pencils in bins", "Sort dishes", "Sort flowers into vase by color", "Sort game pieces by color", "Sort items", "Sort pens & pencils", "Sort popcorn bags into baskets", "Sort produce into baskets", "Sort rubber bands", "Sort rubber bands into baskets", "Sort silicone sealant tubes", "Sort silverware", "Sort silverware by color (type)", "Sort soda cans", "Sort spices by type", "Sort spring keychains", "Sort spring keychains into baskets", "Stack caps by color", "Stack plastic plates", "Unpack backpack", "Unpack boxes", "Prefit tool cases"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They are pick, place and sort tasks with bins, baskets and trays. The robot empties them again."

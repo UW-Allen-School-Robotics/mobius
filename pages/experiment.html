@@ -1,0 +1,72 @@
+<!--
+title: Set up an experiment
+about: Choose the tasks, fix the conditions and start a run that another lab can repeat.
+scripts: experiment.js clips.js
+-->
+  <section class="panel" id="experiment" aria-labelledby="exp-h">
+    <header class="sechead">
+      <h1 id="exp-h">Set up an experiment</h1>
+      <p class="muted">An experiment is a set of tasks, a set of fixed conditions and a number of trials.</p>
+    </header>
+    <div class="split">
+      <ol class="steps">
+        <li><b>Choose the tasks.</b> Fit four quadrants. Use the same task four times, or mix them.</li>
+        <li><b>Load the objects.</b> Print the objects that each quadrant lists, add their NFC tags and place them on the belts.</li>
+        <li><b>Fix the conditions.</b> Use the same settings for every policy that you compare.</li>
+        <li><b>Connect your robot.</b> It receives each task over the network and runs your policy on its own controller.</li>
+        <li><b>Start the run.</b> MÖBIUS presents each task, scores the trial and returns the part.</li>
+        <li><b>Compare the results.</b> The run log holds the outcome, time and video of every trial.</li>
+      </ol>
+      <div class="tablewrap"><table class="spec">
+        <thead><tr><th>Condition</th><th>Your choice</th></tr></thead>
+        <tbody>
+          <tr><td>Tasks</td><td>One quadrant for each quarter of the turntable</td></tr>
+          <tr><td>Objects</td><td>The parts on the belts, and the number of each</td></tr>
+          <tr><td>Task order</td><td>One task throughout, a fixed order, a random order, or the robot's choice</td></tr>
+          <tr><td>Belt speed</td><td>Stopped during each pick, or any speed in mm/s</td></tr>
+          <tr><td>Trials</td><td>The number of trials, and the time limit for each one</td></tr>
+          <tr><td>Robot's inputs</td><td>The task alone, or also the overhead camera and the sensor events</td></tr>
+          <tr><td>Robot's controls</td><td>None, or the turntable, the belts or both</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h3 class="subhead">Choose who controls the belts and the table</h3>
+    <div class="split wide-left">
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/control.webp" data-src="films/control.mp4" aria-label="An animation in two parts. First MÖBIUS runs the belts at a steady speed. Then the robot slows the belts, stops them for a pick, speeds them up and turns the table with API calls."></video><figcaption><b>The same trial twice.</b> MÖBIUS runs it first, and then the robot does.</figcaption></figure>
+      <div class="filetext">
+        <p><b>MÖBIUS runs the program.</b> The belts keep one speed, and the table turns after each trial. Every robot gets the same conditions.</p>
+        <p><b>Your robot gives the orders.</b> It can slow the belts, stop them for a pick and ask for the next task. The experiment has to allow it.</p>
+        <pre class="code"><code>cell.belts.speed(25)
+cell.belts.stop()
+cell.belts.speed(50)
+cell.table.turn_to("lid")</code></pre>
+      </div>
+    </div>
+    <h3 class="subhead">One file describes all of it</h3>
+    <div class="split">
+      <div class="filetext">
+        <p>The experiment file names every quadrant, object, arm and camera. It gives every position in one coordinate system. MÖBIUS
+          checks the file, records the exact version of each design and gives the test a short code. Two labs with the same code ran the
+          same test.</p>
+        <pre class="code"><code>[test]
+quadrants = ["fmb-quadrant", "blank", "blank", "blank"]
+objects   = { round-peg = 2, hexagon-peg = 2, rectangle-peg = 2 }
+trials    = 400
+
+[[robot.arm]]
+id    = "left"
+model = "I2RT YAM"
+base  = { x = -490, y = 150, z = 250, yaw = 0 }
+
+[[robot.camera]]
+id      = "top"
+model   = "Intel RealSense D405"
+on      = "scene"
+at      = { x = -656, y = 0, z = 1204 }
+look_at = { x = -105, y = 0, z = 250 }</code></pre>
+        <p class="muted">Every position is in millimetres. The origin is the centre of the four belts, on top of the table's shelf.</p>
+        <div class="get" id="setup-files"></div>
+      </div>
+      <figure class="setup"><img id="setup-map" alt="" loading="lazy"><figcaption class="muted" id="setup-note"></figcaption></figure>
+    </div>
+  </section>
