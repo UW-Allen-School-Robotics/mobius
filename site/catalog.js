@@ -1245,12 +1245,26 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet-pack",
-   "picture": "img/task-cabinet-pack.webp?v=ece53ca3"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the empty cabinet."
+    },
+    {
+     "at": 3.0,
+     "say": "Put each object in, from the back."
+    },
+    {
+     "at": 10.8,
+     "say": "Shut the door. The score is how much it holds, and how many fell."
+    }
+   ],
+   "clip_version": "056ad298"
   },
   {
    "name": "Find an object in a packed cabinet",
    "order": 19,
-   "summary": "The cabinet is full, and the robot looks for the object that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
+   "summary": "Several objects stand in the cabinet, and the robot looks for the one that the task names. It scans the object to say that it has the right one, and then drops it into the chute.",
    "skill": "Searching in clutter",
    "arms": 1,
    "levers": {
@@ -1283,7 +1297,33 @@ const CATALOG = {
     "link": "https://ai.stanford.edu/mech-search/multistep"
    },
    "id": "cabinet-find",
-   "picture": "img/task-cabinet-find.webp?v=c285fea3"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the cabinet. One object is red, hidden at the back."
+    },
+    {
+     "at": 3.0,
+     "say": "Set aside what stands in the way."
+    },
+    {
+     "at": 6.0,
+     "say": "This one slips and falls down the chute. It counts as a mistake."
+    },
+    {
+     "at": 7.9,
+     "say": "Take the red object."
+    },
+    {
+     "at": 10.4,
+     "say": "Scan it at the reader. Now the robot has said that it has the right one."
+    },
+    {
+     "at": 12.3,
+     "say": "Drop it down the chute."
+    }
+   ],
+   "clip_version": "f41f2660"
   },
   {
    "name": "Unpack a cabinet",
@@ -1325,7 +1365,29 @@ const CATALOG = {
     "link": "https://github.com/stepjam/RLBench"
    },
    "id": "cabinet-unpack",
-   "picture": "img/task-cabinet-unpack.webp?v=dd1805ba"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Open the cabinet."
+    },
+    {
+     "at": 3.0,
+     "say": "Take each object out."
+    },
+    {
+     "at": 4.35,
+     "say": "Scan it at the reader."
+    },
+    {
+     "at": 6.6,
+     "say": "Then drop it down the chute."
+    },
+    {
+     "at": 8.1,
+     "say": "An object that falls without a scan counts as a mistake."
+    }
+   ],
+   "clip_version": "b4cd799f"
   },
   {
    "name": "Steer through a 3D maze",
@@ -2742,9 +2804,9 @@ const CATALOG = {
    "parts": [
     {
      "qty": 1,
-     "name": "Raspberry Pi Camera Module 3",
-     "detail": "It films every run from above.",
-     "link": "https://www.raspberrypi.com/products/camera-module-3/"
+     "name": "Arducam B0495 USB camera",
+     "detail": "Colour, with a global shutter. It films every run from above.",
+     "link": "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html"
     },
     {
      "qty": 1,
@@ -2754,9 +2816,8 @@ const CATALOG = {
     },
     {
      "qty": 1,
-     "name": "Camera extension kit",
-     "detail": "Arducam, for a long cable to the camera",
-     "link": "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/"
+     "name": "USB 3 cable, USB-C to USB-A, 2 m",
+     "detail": "It runs from the camera down the post to the Raspberry Pi."
     },
     {
      "qty": 8,
@@ -2843,8 +2904,8 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "Emergency stop button",
-     "detail": "Schneider XB5AS8445, with a 24 V relay",
-     "link": "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501"
+     "detail": "Latching, 22 mm hole, one closed and one open contact. It works with a 24 V relay.",
+     "link": "https://a.co/d/06LlECZF"
     },
     {
      "qty": 5,

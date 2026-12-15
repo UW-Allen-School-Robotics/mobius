@@ -43,9 +43,9 @@ parts = [
 [[group]]
 name = "Sensors"
 parts = [
-  { qty = 1, name = "Raspberry Pi Camera Module 3", detail = "It films every run from above.", link = "https://www.raspberrypi.com/products/camera-module-3/" },
+  { qty = 1, name = "Arducam B0495 USB camera", detail = "Colour, with a global shutter. It films every run from above.", link = "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html" },
   { qty = 1, name = "goRAIL camera post, 912 mm", detail = "It stands still while the deck turns.", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
-  { qty = 1, name = "Camera extension kit", detail = "Arducam, for a long cable to the camera", link = "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/" },
+  { qty = 1, name = "USB 3 cable, USB-C to USB-A, 2 m", detail = "It runs from the camera down the post to the Raspberry Pi." },
   { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },
@@ -64,7 +64,7 @@ parts = [
   { qty = 1, name = "Status light", detail = "M5Stack Unit NeoHEX. It shows ready, moving and fault.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" },
   { qty = 1, name = "Raspberry Pi 5", detail = "It runs the experiment and keeps the video.", link = "https://www.raspberrypi.com/products/raspberry-pi-5/" },
   { qty = 1, name = "7-inch touch screen", detail = "Raspberry Pi Touch Display 2", link = "https://www.raspberrypi.com/products/touch-display-2/" },
-  { qty = 1, name = "Emergency stop button", detail = "Schneider XB5AS8445, with a 24 V relay", link = "https://www.buerklin.com/en/p/schneider-electric/emergency-stop/xb5as8445/06N4501" },
+  { qty = 1, name = "Emergency stop button", detail = "Latching, 22 mm hole, one closed and one open contact. It works with a 24 V relay.", link = "https://a.co/d/06LlECZF" },
   { qty = 5, name = "Terminal strip", detail = "Phoenix Contact PTFIX 18X2,5", link = "https://www.phoenixcontact.com/us/products/3273308/pdf" },
   { qty = 1, name = "Raspberry Pi power supply", detail = "27 W, USB-C", link = "https://www.raspberrypi.com/products/27w-power-supply/" },
   { qty = 1, name = "24 V power supply", detail = "Sealed desktop supply of about 150 W" },
