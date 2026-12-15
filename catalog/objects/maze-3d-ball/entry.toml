@@ -1,0 +1,10 @@
+name = "Ball on a stem"
+by = "The MÖBIUS Authors"
+summary = "A 16 mm ball on a 6 mm stem, with a 15 mm handle on top, 60 mm long in all. The 3D maze's slotted roofs hold it by the ball, and the robot leads it by the handle."
+print = "PETG, lying down, with supports"
+license = "CC-BY-4.0"
+tags = { flat = 0, capsule = 3 }            # glass capsules across the handle, 60° apart, so one faces the reader however the part lies
+
+[status]
+level = "cad"
+proof = "check.json"
