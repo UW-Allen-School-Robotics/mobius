@@ -1,0 +1,23 @@
+name = "Set a dial"
+order = 23
+summary = "The robot turns a dial on a motor to the number it is given. The dial reads its own angle, so it scores itself. Then its motor turns it to a new start, so no two trials begin alike."
+skill = "Fine, continuous turning"
+family = "controls"
+arms = 1
+levers = {}
+steps = [
+  { do = "Read the goal", seen_by = "camera" },
+  { do = "Turn the dial to it", seen_by = "the dial" },
+  { do = "Let go on the number", seen_by = "the dial" },
+]
+
+[status]
+level = "cad"
+proof = "site/clips/set-a-dial.webp"
+
+[match]
+benchmark = "BusyBox"
+task = "Knob"
+kind = "skill"
+differs = "Their board's controls are put back by a person between trials."
+link = "https://microsoft.github.io/BusyBox"

@@ -13,6 +13,7 @@ and Z points up. A quadrant sits in front of the robot, over the blank.
 | Longest part | 60 mm |
 | Roof | A fixed roof may cover a hole if the space under it is open to 70 mm above the underside, so the longest part can stand there. The entry's `way_in` says how a part gets in. |
 | Passive plate | A plate that only holds things stays closed over the chute, so no part can fall through. The entry's `passive` says what the plate is for. |
+| Plate with no drop | A plate whose tasks all score without a part going through it may stay closed over the chute. A dial that reads its own angle is one. Such a task has no `path` lever. |
 | Space above | From 120 mm out to the edge, up to 100 mm above the underside. A loose tool may stand up to 115 mm above it. |
 | Space below | Down to 14 mm below the underside, around the holes at Y = 0 and −48. Nothing may hang down anywhere else. |
 | Flat ring | The underside stays whole from 188 mm out to the edge. |

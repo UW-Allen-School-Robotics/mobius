@@ -85,9 +85,17 @@ def on_the_hub(s):
     return {k: v for k, v in hits.items() if v > SLIP}, vol(meet(tube(0, HUB["reach"] - .5, -50, HUB["top"] - .05), s))
 
 
-def check(path, kind, way_in=None, passive=None, replaces=None):
+def through(entry):
+    """Whether any of a plate's tasks succeeds by a part going through it. A task like that has a path lever. A plate whose tasks all score
+    some other way, such as a dial that reads its own angle, may stay closed over the chute."""
+    tasks = [tomllib.loads((ROOT / "catalog" / "tasks" / t / "entry.toml").read_text()) for t in entry.get("tasks", [])]
+    return not tasks or any("path" in t.get("levers", {}) for t in tasks)
+
+
+def check(path, kind, way_in=None, passive=None, replaces=None, through=True):
     """way_in says how a part gets to a hole that the plate covers. Without it, a hole has to be open from above.
     passive says what a plate is for when no part goes through it. Such a plate must be closed over the chute.
+    through is False when none of the plate's tasks needs a part to go through it. Then the chute may be open or closed.
     replaces is "raised middle" for a deck that fills the middle and bolts to the hub itself."""
     blank = one(solids(ROOT / "site" / "files" / f"blank-{kind}.step"))
     bodies = solids(path)
@@ -139,7 +147,9 @@ def check(path, kind, way_in=None, passive=None, replaces=None):
         say = f"{len(open_)} of {3 * len(turns)} hole positions are open under the roof. {way_in}" if open_ else f"No hole position is open from below up to {reach:.0f} mm, so the longest part can't stand in it."
     else:
         say = f"{len(open_)} of {3 * len(turns)} hole positions are open from top to bottom." if open_ else "No hole position is open from top to bottom. A cover that the robot moves belongs in its own file. A plate with a fixed roof needs way_in in its entry.toml, and a plate that only holds things needs passive."
-    if not passive:
+    if not passive and not through:
+        rule("Its tasks need no part to go through", True, f"Its tasks score without a part going through. {len(open_)} of {3 * len(turns)} hole positions are open.")
+    elif not passive:
         rule("A part can drop into the chute", open_, say)
     b = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 45).BoundingBox()           # a quadrant prints with its straight sides along the bed
     if quarter:
@@ -171,7 +181,7 @@ def main():
     step = folder / "plate.step" if folder else a.plate
     entry = tomllib.loads((folder / "entry.toml").read_text()) if folder else {}
     kind = a.kind or entry.get("kind", "quadrant")
-    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"), a.replaces or entry.get("replaces"))
+    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"), a.replaces or entry.get("replaces"), through(entry))
     ok = all(r["ok"] for r in rows)
     for r in rows:
         print("pass" if r["ok"] else "FAIL", "|", r["rule"], "|", r["say"])

@@ -1644,6 +1644,60 @@ const CATALOG = {
     }
    ],
    "clip_version": "177faeab"
+  },
+  {
+   "name": "Set a dial",
+   "order": 23,
+   "summary": "The robot turns a dial on a motor to the number it is given. The dial reads its own angle, so it scores itself. Then its motor turns it to a new start, so no two trials begin alike.",
+   "skill": "Fine, continuous turning",
+   "family": "controls",
+   "arms": 1,
+   "levers": {},
+   "steps": [
+    {
+     "do": "Read the goal",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Turn the dial to it",
+     "seen_by": "the dial"
+    },
+    {
+     "do": "Let go on the number",
+     "seen_by": "the dial"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/clips/set-a-dial.webp"
+   },
+   "match": {
+    "benchmark": "BusyBox",
+    "task": "Knob",
+    "kind": "skill",
+    "differs": "Their board's controls are put back by a person between trials.",
+    "link": "https://microsoft.github.io/BusyBox"
+   },
+   "id": "set-a-dial",
+   "clip": [
+    {
+     "at": 0,
+     "say": "The goal: set the dial to 3."
+    },
+    {
+     "at": 3.4,
+     "say": "The dial reads its own angle, so it scores itself."
+    },
+    {
+     "at": 4.7,
+     "say": "Then its motor turns it to a new start, with no person."
+    },
+    {
+     "at": 6.6,
+     "say": "The next goal: set it to 1. The same motor can also push back, like a spring."
+    }
+   ],
+   "clip_version": "77e8f870"
   }
  ],
  "plates": [
@@ -2134,6 +2188,49 @@ const CATALOG = {
     "plate.step",
     "plate.svg",
     "print_pieces.zip"
+   ]
+  },
+  {
+   "name": "Pegboard quadrant",
+   "kind": "quadrant",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "A plate of 4 mm holes on goBILDA's 8 mm grid takes M5Stack's knobs, keys, switches and sliders anywhere. The first example is a dial on a motor, which reads its own angle and turns itself to a new start.",
+   "tasks": [
+    "set-a-dial"
+   ],
+   "objects": [],
+   "hardware": [
+    "One M5Stack RollerCAN, with a short lead from its power socket to a plain XT30 plug",
+    "Two M4 × 12 flat-head screws and two M4 nuts",
+    "Four M3 × 8 screws for the scale ring",
+    "Two M3 × 8 flat-head screws for the dial"
+   ],
+   "print": "PETG. The plate prints flat with supports under the hub's step, the sleeve upside down and the dial face down. Push an M4 nut into each pocket under a holder.",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "sleeve.step",
+    "sleeve_print.stl",
+    "scale.step",
+    "scale_print.stl",
+    "dial.step",
+    "dial_print.stl"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "pegboard-quadrant",
+   "files": [
+    "plate.step",
+    "plate_print.stl",
+    "plate.svg",
+    "sleeve.step",
+    "sleeve_print.stl",
+    "scale.step",
+    "scale_print.stl",
+    "dial.step",
+    "dial_print.stl"
    ]
   },
   {
