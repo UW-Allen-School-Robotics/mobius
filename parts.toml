@@ -43,9 +43,9 @@ parts = [
 [[group]]
 name = "Sensors"
 parts = [
-  { qty = 1, name = "Raspberry Pi Camera Module 3", detail = "It films every run from above.", link = "https://www.raspberrypi.com/products/camera-module-3/" },
+  { qty = 1, name = "Arducam B0495 USB camera", detail = "Colour, with a global shutter. It films every run from above.", link = "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html" },
   { qty = 1, name = "goRAIL camera post, 912 mm", detail = "It stands still while the deck turns.", link = "https://www.servocity.com/gobilda-gorail/#gorail" },
-  { qty = 1, name = "Camera extension kit", detail = "Arducam, for a long cable to the camera", link = "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/" },
+  { qty = 1, name = "USB 3 cable, USB-C to USB-A, 2 m", detail = "It runs from the camera down the post to the Raspberry Pi." },
   { qty = 8, name = "Light beam", detail = "Adafruit 2167", link = "https://www.adafruit.com/product/2167" },
   { qty = 2, name = "M5Stack Unit NFC", detail = "It reads each object's tag.", link = "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558" },
   { qty = 50, name = "Flat NFC tag, 12 × 19 mm", detail = "NTAG213. Every object takes two.", link = "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html" },

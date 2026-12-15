@@ -2768,9 +2768,9 @@ const CATALOG = {
    "parts": [
     {
      "qty": 1,
-     "name": "Raspberry Pi Camera Module 3",
-     "detail": "It films every run from above.",
-     "link": "https://www.raspberrypi.com/products/camera-module-3/"
+     "name": "Arducam B0495 USB camera",
+     "detail": "Colour, with a global shutter. It films every run from above.",
+     "link": "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html"
     },
     {
      "qty": 1,
@@ -2780,9 +2780,8 @@ const CATALOG = {
     },
     {
      "qty": 1,
-     "name": "Camera extension kit",
-     "detail": "Arducam, for a long cable to the camera",
-     "link": "https://www.arducam.com/product/arducam-cable-extension-kit-for-raspberry-pi-camera-module-3-up-to-10-meter-extension-compatible-with-all-imx708-camera-module/"
+     "name": "USB 3 cable, USB-C to USB-A, 2 m",
+     "detail": "It runs from the camera down the post to the Raspberry Pi."
     },
     {
      "qty": 8,
