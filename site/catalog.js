@@ -1980,6 +1980,39 @@ const CATALOG = {
    ]
   },
   {
+   "name": "3D maze",
+   "kind": "deck",
+   "standard": 1,
+   "by": "The MÖBIUS Authors",
+   "summary": "Covered lanes with ramps and bridges fill the deck. The robot leads a ball on a stem about 1 m through them, with two bridges and three quarter turns of the table, and the ball falls out over the chute.",
+   "replaces": "raised middle",
+   "tasks": [
+    "maze-3d"
+   ],
+   "objects": [
+    "maze-3d-ball"
+   ],
+   "hardware": [
+    "Four M4 × 8 screws from below, in place of the raised middle's M4 × 10",
+    "M4 heat-set inserts no longer than 5.5 mm"
+   ],
+   "print": "PETG, each quarter as it stands. Only the step for the hub needs supports, because the lanes' roofs lean 45°.",
+   "license": "CC-BY-4.0",
+   "extra_files": [
+    "print_pieces.zip"
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "maze-3d-deck",
+   "files": [
+    "plate.step",
+    "plate.svg",
+    "print_pieces.zip"
+   ]
+  },
+  {
    "name": "Bench quadrant",
    "kind": "quadrant",
    "standard": 1,
@@ -2458,6 +2491,33 @@ const CATALOG = {
     "object_print.stl",
     "object.svg",
     "tags.webp"
+   ]
+  },
+  {
+   "name": "Ball on a stem",
+   "by": "The MÖBIUS Authors",
+   "summary": "A 16 mm ball on a 6 mm stem, with a 15 mm handle on top, 60 mm long in all. The 3D maze's slotted roofs hold it by the ball, and the robot leads it by the handle.",
+   "print": "PETG, lying down, with supports",
+   "license": "CC-BY-4.0",
+   "tags": {
+    "flat": 0,
+    "capsule": 3
+   },
+   "status": {
+    "level": "cad",
+    "proof": "check.json"
+   },
+   "id": "maze-3d-ball",
+   "size": [
+    60.0,
+    16.0,
+    16.0
+   ],
+   "grams": 7,
+   "files": [
+    "object.step",
+    "object_print.stl",
+    "object.svg"
    ]
   },
   {

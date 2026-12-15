@@ -1,0 +1,35 @@
+{
+ "standard": 1,
+ "sha256": "edc613886fea5f7d9e4b608ffada643cbec285b870ba8daf8c9e421d86d6ff09",
+ "shape": {
+  "plate.step": "c6f2c23aaa1c"
+ },
+ "ok": true,
+ "rules": [
+  {
+   "rule": "One or more valid solids",
+   "ok": true,
+   "say": "The file holds 1 solid."
+  },
+  {
+   "rule": "It fits the hub without the raised middle",
+   "ok": true,
+   "say": "The mast, the pins and the four screws have room, and nothing reaches into the hub plate."
+  },
+  {
+   "rule": "It stays inside its space",
+   "ok": true,
+   "say": "It stays inside its space."
+  },
+  {
+   "rule": "The outer ring is flat underneath",
+   "ok": true,
+   "say": "The rests have a flat ring to support."
+  },
+  {
+   "rule": "A part can drop into the chute",
+   "ok": true,
+   "say": "1 of 12 hole positions are open from top to bottom."
+  }
+ ]
+}

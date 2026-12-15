@@ -1,0 +1,16 @@
+name = "3D maze"
+kind = "deck"
+standard = 1
+by = "The MÖBIUS Authors"
+summary = "Covered lanes with ramps and bridges fill the deck. The robot leads a ball on a stem about 1 m through them, with two bridges and three quarter turns of the table, and the ball falls out over the chute."
+replaces = "raised middle"
+tasks = ["maze-3d"]
+objects = ["maze-3d-ball"]
+hardware = ["Four M4 × 8 screws from below, in place of the raised middle's M4 × 10", "M4 heat-set inserts no longer than 5.5 mm"]
+print = "PETG, each quarter as it stands. Only the step for the hub needs supports, because the lanes' roofs lean 45°."
+license = "CC-BY-4.0"
+extra_files = ["print_pieces.zip"]
+
+[status]
+level = "cad"
+proof = "check.json"
