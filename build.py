@@ -89,6 +89,22 @@ def main():
         tasks.append(t)
     tasks.sort(key=lambda t: t.get("order", 99))
     ids = {t["id"] for t in tasks}
+    families = load(ROOT / "catalog" / "families.toml")["family"]
+    chains = load(ROOT / "catalog" / "chains.toml")["chain"]
+    fams, links = {f["id"] for f in families}, {c["id"] for c in chains}
+    bad += [f"catalogue: {k} needs id, name and summary" for k in (*families, *chains) if not {"id", "name", "summary"} <= set(k)]
+    bad += [f"chains.toml, {c['id']}: kind is ladder or sequence" for c in chains if c.get("kind") not in ("ladder", "sequence")]
+    bad += [f"chains.toml, {c['id']}: it needs a short name" for c in chains if not c.get("short")]
+    for t in tasks:
+        if t.get("family") not in fams:
+            bad.append(f"tasks/{t['id']}: family is one of {', '.join(sorted(fams))}")
+        c = t.get("chain")
+        if c is not None and (set(c) != {"id", "step"} or c["id"] not in links or not isinstance(c["step"], int)):
+            bad.append(f"tasks/{t['id']}: chain needs an id from chains.toml and a whole-number step")
+    for c in chains:                                      # a chain's steps run 1, 2, 3 with none missing
+        steps = sorted(t["chain"]["step"] for t in tasks if t.get("chain", {}).get("id") == c["id"])
+        if steps != list(range(1, len(steps) + 1)) or len(steps) < 2:
+            bad.append(f"chains.toml, {c['id']}: its tasks' steps are {steps}, and they should run 1, 2, 3 with at least two")
     bad += [f"tasks/{t['id']}: easier_than names no task: {t['easier_than']!r}" for t in tasks if t.get("easier_than", t["id"]) not in ids]
     def checked(d, where, cad, tool):
         """What an item's fit check says about its CAD, or None."""
@@ -213,7 +229,7 @@ def main():
                 bad.append(f"parts.toml, {g['name']}: a part needs a name and a whole qty")
     if bad:
         sys.exit("\n".join(bad))
-    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
+    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, families=families, chains=chains, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text() != text:
             sys.exit("site/catalog.js is out of date. Run build.py.")

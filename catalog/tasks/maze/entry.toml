@@ -2,6 +2,7 @@ name = "Steer through a maze"
 order = 7
 summary = "The robot lowers, turns and lifts a part until a hidden pin has been through its maze. A program makes new mazes."
 skill = "Moving by touch"
+family = "paths"
 arms = 1
 levers = { path = "maze", cover = "open", release = "none" }
 steps = [

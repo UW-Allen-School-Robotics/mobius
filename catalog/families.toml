@@ -1,0 +1,31 @@
+# The skill families that group the tasks on the site, in the order the site shows them. Every task names one with family = "...".
+
+[[family]]
+id = "place"
+name = "Place and insert"
+summary = "Put a part into a hole, from a loose drop to a tight fit."
+
+[[family]]
+id = "threads"
+name = "Threads and tools"
+summary = "Turn things: screws, a driver, threaded parts and gears."
+
+[[family]]
+id = "mechanisms"
+name = "Mechanisms"
+summary = "Lids, drawers and knobs that move, latch and spring back."
+
+[[family]]
+id = "paths"
+name = "Paths and mazes"
+summary = "Lead a part along a way that holds it, by sight or by touch."
+
+[[family]]
+id = "search"
+name = "Search and pack"
+summary = "Find one object among many, and pack or empty a space."
+
+[[family]]
+id = "controls"
+name = "Controls"
+summary = "Buttons, switches, knobs and sliders that show their own goal and reset themselves."

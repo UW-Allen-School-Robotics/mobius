@@ -2,6 +2,8 @@ name = "Insert a peg"
 order = 2
 summary = "The holes are 50 mm deep, so the robot has to hold the peg straight."
 skill = "Precise insertion"
+family = "place"
+chain = { id = "peg", step = 2 }
 arms = 1
 levers = { path = "drop", cover = "open", release = "none" }
 steps = [

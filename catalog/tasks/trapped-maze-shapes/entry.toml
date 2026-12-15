@@ -2,6 +2,7 @@ name = "Sort trapped pegs"
 order = 14
 summary = "Three shapes share one maze, and their paths cross. Each peg goes in and comes out only through a hole of its own shape."
 skill = "Moving along a path"
+family = "paths"
 arms = 1
 levers = { path = "trapped", cover = "open", release = "none" }
 steps = [

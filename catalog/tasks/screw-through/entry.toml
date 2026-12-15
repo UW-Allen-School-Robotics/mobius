@@ -2,6 +2,7 @@ name = "Screw a part through"
 order = 3
 summary = "The robot turns a screw 1½ turns. The screw drops when its thread runs out."
 skill = "Turning and regrasping"
+family = "threads"
 arms = 1
 levers = { path = "screw", cover = "open", release = "none", tool = "fingers" }
 steps = [

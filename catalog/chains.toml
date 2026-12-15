@@ -1,0 +1,30 @@
+# Tasks that belong together, in the order a robot meets them. A task names its chain and its step with chain = { id = "...", step = n }.
+# A ladder goes from easy to hard on the same skill. A sequence is one job split into tasks, where each task starts from where the last one ended.
+
+[[chain]]
+id = "peg"
+short = "Pegs"
+name = "From dropping a peg to steering it"
+kind = "ladder"
+summary = "The same pegs, from letting one drop through a loose hole, to a tight insertion, to sliding one along a maze that holds it."
+
+[[chain]]
+id = "assembly"
+short = "Assembly"
+name = "Build it, then take it apart"
+kind = "sequence"
+summary = "One robot screws two parts together. Then a robot takes them apart again, so the parts can ride round once more."
+
+[[chain]]
+id = "cabinet"
+short = "Cabinet"
+name = "Pack, find, unpack"
+kind = "sequence"
+summary = "The robot packs the cabinet, then finds one object in it, then empties it. Each task starts where the last one left the cabinet."
+
+[[chain]]
+id = "knob"
+short = "Knob"
+name = "Turn a knob, then hold it"
+kind = "ladder"
+summary = "First the robot turns a knob to release a part. Then it has to hold the knob open with one hand while the other hand works."

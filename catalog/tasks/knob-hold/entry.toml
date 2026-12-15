@@ -2,6 +2,8 @@ name = "Hold a knob open"
 order = 9
 summary = "One arm holds the knob open while the other puts the part in. The shutter shuts by itself."
 skill = "Two arms at once"
+family = "mechanisms"
+chain = { id = "knob", step = 2 }
 arms = 2
 levers = { path = "drop", cover = "open", release = "hold" }
 

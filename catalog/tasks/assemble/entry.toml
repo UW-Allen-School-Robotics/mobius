@@ -2,6 +2,8 @@ name = "Screw two parts together"
 order = 10
 summary = "The robot screws a headless screw into a block. Only a finished piece reaches the hole."
 skill = "Assembly with threads"
+family = "threads"
+chain = { id = "assembly", step = 1 }
 arms = 2
 levers = { path = "drop", cover = "open", drawer = "none", release = "none" }
 steps = [

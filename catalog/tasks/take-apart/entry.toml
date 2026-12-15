@@ -2,6 +2,8 @@ name = "Take two parts apart"
 order = 11
 summary = "The robot unscrews the piece and puts each part through its own hole."
 skill = "Disassembly"
+family = "threads"
+chain = { id = "assembly", step = 2 }
 arms = 1
 levers = { path = "drop", cover = "open", drawer = "none", release = "none" }
 steps = [

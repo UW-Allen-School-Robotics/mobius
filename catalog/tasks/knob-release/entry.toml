@@ -2,6 +2,8 @@ name = "Turn a knob to release"
 order = 8
 summary = "The part waits on a shutter until the robot turns a knob."
 skill = "Steps in order"
+family = "mechanisms"
+chain = { id = "knob", step = 1 }
 arms = 1
 levers = { path = "drop", cover = "open", release = "turn" }
 

@@ -2,6 +2,7 @@ name = "Turn a driver"
 order = 4
 summary = "The robot drops a short screw into a ring, turns it through with a driver and puts the driver back."
 skill = "Tool use"
+family = "threads"
 arms = 1
 levers = { path = "screw", cover = "open", release = "none", tool = "driver" }
 

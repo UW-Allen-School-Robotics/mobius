@@ -2,6 +2,8 @@ name = "Pack a cabinet"
 order = 18
 summary = "The robot puts every object into a small acrylic cabinet and shuts the door. MÖBIUS measures how full the cabinet is and counts the objects that fell down the chute."
 skill = "Packing"
+family = "search"
+chain = { id = "cabinet", step = 1 }
 arms = 1
 levers = { path = "drop", release = "none" }
 steps = [
