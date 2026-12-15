@@ -1174,7 +1174,7 @@ const CATALOG = {
   {
    "name": "Mesh a gear on a shaft",
    "order": 17,
-   "summary": "The robot stands a loose shaft and slides a gear onto it. The crank's gear hangs over the shaft's hole, so the robot tips the shaft in under it. A handle or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
+   "summary": "The robot stands a loose shaft and slides a gear onto it. The robot slides the shaft in under the crank's gear until it drops into place. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through.",
    "skill": "Assembly with gears",
    "arms": 1,
    "levers": {
@@ -1183,7 +1183,7 @@ const CATALOG = {
    },
    "steps": [
     {
-     "do": "Tip the shaft in under the gear, and stand it in its hole",
+     "do": "Slide the shaft in under the gear, and let it drop into its hole",
      "seen_by": "camera"
     },
     {
@@ -1210,7 +1210,7 @@ const CATALOG = {
    "clip": [
     {
      "at": 0,
-     "say": "Tip the shaft, slide its foot under the gear's edge, and stand it up on the ledges."
+     "say": "Slide the shaft in under the gear's edge, and let it drop onto five ledges."
     },
     {
      "at": 3.5,
@@ -1218,14 +1218,14 @@ const CATALOG = {
     },
     {
      "at": 6.9,
-     "say": "Turn the crank."
+     "say": "Turn the crank. Its knob spins, so the hand doesn't have to."
     },
     {
      "at": 10.8,
      "say": "At one place in the turn, the shaft and its gear fall through together."
     }
    ],
-   "clip_version": "30ab8454"
+   "clip_version": "e900904f"
   },
   {
    "name": "Pack a cabinet",

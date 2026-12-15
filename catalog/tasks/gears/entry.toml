@@ -1,11 +1,11 @@
 name = "Mesh a gear on a shaft"
 order = 17
-summary = "The robot stands a loose shaft and slides a gear onto it. The crank's gear hangs over the shaft's hole, so the robot tips the shaft in under it. A handle or a motor turns the gears, and at one place in the turn the shaft and its gear fall through."
+summary = "The robot stands a loose shaft and slides a gear onto it. The robot slides the shaft in under the crank's gear until it drops into place. A crank or a motor turns the gears, and at one place in the turn the shaft and its gear fall through."
 skill = "Assembly with gears"
 arms = 1
 levers = { path = "drop", release = "turn" }
 steps = [
-  { do = "Tip the shaft in under the gear, and stand it in its hole", seen_by = "camera" },
+  { do = "Slide the shaft in under the gear, and let it drop into its hole", seen_by = "camera" },
   { do = "Slide the gear on until it meshes", seen_by = "camera" },
   { do = "Turn the gears until both parts fall through", seen_by = "gate and both tags" },
 ]

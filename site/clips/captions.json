@@ -476,7 +476,7 @@
   "captions": [
    {
     "at": 0,
-    "say": "Tip the shaft, slide its foot under the gear's edge, and stand it up on the ledges"
+    "say": "Slide the shaft in under the gear's edge, and let it drop onto five ledges"
    },
    {
     "at": 3.5,
@@ -484,7 +484,7 @@
    },
    {
     "at": 6.9,
-    "say": "Turn the crank"
+    "say": "Turn the crank. Its knob spins, so the hand doesn't have to"
    },
    {
     "at": 10.8,
