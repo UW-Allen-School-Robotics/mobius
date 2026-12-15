@@ -445,5 +445,30 @@
     "say": "An object that falls without a scan counts as a mistake"
    }
   ]
+ },
+ "drawer-find": {
+  "seconds": 10.4,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Pull the top drawer open"
+   },
+   {
+    "at": 2.2,
+    "say": "Take the red object from above"
+   },
+   {
+    "at": 3.6,
+    "say": "Scan it at the reader"
+   },
+   {
+    "at": 5.6,
+    "say": "The other hand shuts the drawer"
+   },
+   {
+    "at": 7.8,
+    "say": "Then the first one drops the object down the chute"
+   }
+  ]
  }
 }

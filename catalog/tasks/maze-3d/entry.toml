@@ -1,5 +1,5 @@
 name = "Steer through a 3D maze"
-order = 21
+order = 22
 summary = "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through."
 skill = "Moving along a path"
 arms = 1

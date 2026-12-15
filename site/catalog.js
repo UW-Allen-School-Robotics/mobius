@@ -1326,8 +1326,72 @@ const CATALOG = {
    "clip_version": "f41f2660"
   },
   {
-   "name": "Unpack a cabinet",
+   "name": "Find an object in a drawer",
    "order": 20,
+   "summary": "Two small drawers hold several objects. One hand pulls a drawer open, takes the named object and scans it. The other hand shuts the drawer, and the first drops the object into the chute.",
+   "skill": "Searching in clutter",
+   "arms": 2,
+   "levers": {
+    "path": "drop",
+    "release": "none"
+   },
+   "steps": [
+    {
+     "do": "Pull the right drawer open",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Take out the named object and scan it",
+     "seen_by": "the robot's reader"
+    },
+    {
+     "do": "Shut the drawer",
+     "seen_by": "camera"
+    },
+    {
+     "do": "Drop the object into the chute",
+     "seen_by": "gate and tag"
+    }
+   ],
+   "status": {
+    "level": "cad",
+    "proof": "site/img/cabinet-kit.webp"
+   },
+   "match": {
+    "benchmark": "Mechanical Search",
+    "task": "Find a known object under clutter",
+    "kind": "skill",
+    "differs": "Their objects lie in a heap in a bin. Ours stand in a drawer, and an NFC scan confirms the find.",
+    "link": "https://ai.stanford.edu/mech-search/multistep"
+   },
+   "id": "drawer-find",
+   "clip": [
+    {
+     "at": 0,
+     "say": "Pull the top drawer open."
+    },
+    {
+     "at": 2.2,
+     "say": "Take the red object from above."
+    },
+    {
+     "at": 3.6,
+     "say": "Scan it at the reader."
+    },
+    {
+     "at": 5.6,
+     "say": "The other hand shuts the drawer."
+    },
+    {
+     "at": 7.8,
+     "say": "Then the first one drops the object down the chute."
+    }
+   ],
+   "clip_version": "10e2dec9"
+  },
+  {
+   "name": "Unpack a cabinet",
+   "order": 21,
    "summary": "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen.",
    "skill": "Steps in order",
    "arms": 1,
@@ -1391,7 +1455,7 @@ const CATALOG = {
   },
   {
    "name": "Steer through a 3D maze",
-   "order": 21,
+   "order": 22,
    "summary": "A slotted roof holds a ball on a stem. The robot leads it up ramps and over bridges to the hole where it falls through.",
    "skill": "Moving along a path",
    "arms": 1,

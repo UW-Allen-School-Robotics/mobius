@@ -1,5 +1,5 @@
 name = "Unpack a cabinet"
-order = 20
+order = 21
 summary = "The robot takes every object out, scans it and drops it into the chute. An object that goes down the chute without a scan counts as fallen."
 skill = "Steps in order"
 arms = 1
