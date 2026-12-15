@@ -470,5 +470,26 @@
     "say": "Then the first one drops the object down the chute"
    }
   ]
+ },
+ "gears": {
+  "seconds": 13.0,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Tip the shaft, slide its foot under the gear's edge, and stand it up on the ledges"
+   },
+   {
+    "at": 3.5,
+    "say": "Slide the gear down the shaft until it meshes"
+   },
+   {
+    "at": 6.9,
+    "say": "Turn the crank"
+   },
+   {
+    "at": 10.8,
+    "say": "At one place in the turn, the shaft and its gear fall through together"
+   }
+  ]
  }
 }
