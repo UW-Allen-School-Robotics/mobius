@@ -1697,7 +1697,7 @@ const CATALOG = {
      "say": "The next goal: set it to 1. The same motor can also push back, like a spring."
     }
    ],
-   "clip_version": "77e8f870"
+   "clip_version": "df099971"
   }
  ],
  "plates": [
