@@ -491,5 +491,26 @@
     "say": "At one place in the turn, the shaft and its gear fall through together"
    }
   ]
+ },
+ "maze-3d": {
+  "seconds": 12.4,
+  "captions": [
+   {
+    "at": 0,
+    "say": "Lower the ball into the start"
+   },
+   {
+    "at": 1.7,
+    "say": "Lead it by its handle, up a ramp and over a bridge"
+   },
+   {
+    "at": 6.4,
+    "say": "The deck turns, and the robot carries on"
+   },
+   {
+    "at": 9.9,
+    "say": "At the way out, the whole part falls through"
+   }
+  ]
  }
 }

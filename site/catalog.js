@@ -1501,7 +1501,25 @@ const CATALOG = {
     "proof": "site/img/maze-3d-cad.webp"
    },
    "id": "maze-3d",
-   "picture": "img/task-maze-3d.webp?v=1d182288"
+   "clip": [
+    {
+     "at": 0,
+     "say": "Lower the ball into the start."
+    },
+    {
+     "at": 1.7,
+     "say": "Lead it by its handle, up a ramp and over a bridge."
+    },
+    {
+     "at": 6.4,
+     "say": "The deck turns, and the robot carries on."
+    },
+    {
+     "at": 9.9,
+     "say": "At the way out, the whole part falls through."
+    }
+   ],
+   "clip_version": "177faeab"
   }
  ],
  "plates": [
