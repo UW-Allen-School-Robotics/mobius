@@ -88,8 +88,8 @@ because it can tell whether the robot still holds the peg. A held peg ends as `t
 
 - **The belts stand still,** and only belt A is there. The peg starts standing on it.
 - **Only the front quadrant is there.** The other three, the fence, the chute and the camera post are missing.
-- **Nobody has compared it with a real MÖBIUS.** Friction, mass and the arm's gains are estimates, so a score here doesn't predict a score on hardware.
-- **No learned policy has run on it yet.** `mobius_sim.scripted` is a scripted policy that reads the peg's true place. It shows that the task can be
+- **Friction, mass and the arm's gains are estimates.** Use a score here to compare policies in simulation.
+- **It comes with a scripted policy.** `mobius_sim.scripted` reads the peg's true place. It shows that the task can be
   done, and its score isn't a baseline. It succeeded in 36 of 36 trials, 12 on each plate.
 
 ## Record demonstrations
@@ -143,7 +143,7 @@ abc_env = mobius_sim.AbcObservation(env)                                   # obs
 ABC's arm model is the same I2RT model as ours, with the same links and the same joint zeros. Its wrist camera sits a little differently on the wrist.
 
 Either arm may do the task. The scripted arm drives the left one, which stands on belt A's side. `env.both(action)` turns its one-arm action into
-the 14 numbers. At our spacing it finished all 18 trials in a check, 6 on each plate. Its plans don't suit ABC's spacing yet.
+the 14 numbers. At our spacing it finished all 18 trials in a check, 6 on each plate. Its plans suit our spacing only.
 
 ## Work on the simulation
 

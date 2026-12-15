@@ -3,11 +3,14 @@ kind = "Buttons, switches, sliders, wires and a knob, on a real box"
 by = "Microsoft Research"
 link = "https://microsoft.github.io/BusyBox"
 unit = ["task", "tasks"]
-order = 15
+order = 18
 graded = "2026-12-15"
 how = "published"
 counted = "The eight kinds of instruction in the paper"
-basis = "The box is made of 100 mm tiles, and one or two of them fit on a plate."
+basis = "The box is made of six 100 mm tiles. The whole box fits on the turntable when it reaches past the plate's edge."
+says = "Every control reads itself, and the next trial asks for a new setting. Nothing has to be put back."
+more = ["set-a-dial", "knob-release", "knob-hold"]
+adds = "MÖBIUS adds a dial that turns itself to a new start, a knob that releases a part, and a sprung knob that one arm holds open for the other."
 
 [[group]]
 items = ["Push a button", "Move a slider", "Turn the knob", "Flip a switch"]
@@ -19,7 +22,7 @@ why = "The box reads its own controls. The next trial asks for another setting, 
 items = ["Pull a wire out", "Plug a wire in"]
 needs = []
 reset = ["digital"]
-why = "The two tasks take turns, and each one sets up the other."
+why = "The box reads its own wires, and the next trial asks for the other state."
 
 [[group]]
 items = ["Move the arms"]

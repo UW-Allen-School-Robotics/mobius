@@ -45,6 +45,12 @@ def test_a_plate_whose_tasks_need_no_drop_may_be_closed():
     assert c.through({"tasks": ["set-a-dial", "drop-through"]}) is True
 
 
+def test_a_plate_may_be_tall(tmp_path):
+    plate = c.one(c.solids(PLATES / "shapes-quadrant" / "plate.step"))
+    assert failed(plate.fuse(c.box(-185, -178, 20, 28, 9, 400)), "quadrant", tmp_path) == []
+    assert failed(plate.fuse(c.box(-215, -178, 20, 28, 300, 310), c.box(-185, -178, 20, 28, 9, 310)), "quadrant", tmp_path) == ["It stays inside its space"]        # it may not stick out past the edge
+
+
 def test_a_deck_can_replace_the_raised_middle(tmp_path):
     hub, hole = "It fits the hub without the raised middle", cq.Solid.makeCylinder(16, 80, V(0, 154, -10))
     rod = lambda x, y, z, d, h: cq.Solid.makeCylinder(d / 2, h, V(x, y, z))
@@ -73,7 +79,6 @@ def test_a_roof_needs_a_way_in_and_headroom(tmp_path):
 
 
 BAD = {
-    "too tall": (lambda q: q.fuse(c.box(-170, -150, 20, 28, 9, 119)), "It stays inside its space"),
     "leans over the thumbscrew": (lambda q: q.fuse(c.box(-125, -85, -10, -2, 9, 39)), "It stays inside its space"),
     "hangs into the chute's cover": (lambda q: q.fuse(c.box(-175, -155, 40, 60, -12, 1)), "It stays inside its space"),
     "crosses the seam": (lambda q: q.fuse(c.box(-130, -110, 120, 140, 0, 10)), "It stays inside its space"),

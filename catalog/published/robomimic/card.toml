@@ -1,0 +1,45 @@
+name = "Robomimic"
+kind = "Learning from demonstrations, simulated and real"
+by = "Stanford and UT Austin"
+link = "https://robomimic.github.io/"
+unit = ["task", "tasks"]
+order = 8
+graded = "2026-12-15"
+how = "published"
+counted = "All five tasks. Lift, Can and Tool Hang also have real versions"
+basis = "The sizes come from the models and the code of its simulator, robosuite, and tools/pack.py checked what fits the turntable. The real versions of Can and Tool Hang may differ."
+says = "Two of its five tasks have a fixture that the turntable can bring."
+
+[[group]]
+items = ["Lift"]
+needs = []
+reset = ["self"]
+better = { change = "belts", grade = "A" }
+why = "The cube is about 40 mm, so it fits on the turntable, and the robot sets it down in a new place."
+
+[[group]]
+items = ["Can"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Each of the two bins is 420 × 520 mm. The robot puts the can back."
+
+[[group]]
+items = ["Square"]
+needs = []
+reset = ["self"]
+fixture = true
+better = { change = "eject", grade = "A" }
+why = "The nut is 123 × 88 mm and its post is 32 mm square. The stand is 140 × 120 mm, and the frame is 360 mm long in the real version. Each task fits the turntable, packed closer than on its own table. The robot takes the parts off again."
+
+[[group]]
+items = ["Tool Hang"]
+needs = []
+reset = ["self"]
+fixture = true
+why = "The nut is 123 × 88 mm and its post is 32 mm square. The stand is 140 × 120 mm, and the frame is 360 mm long in the real version. Each task fits the turntable, packed closer than on its own table. The robot takes the parts off again."
+
+[[group]]
+items = ["Transport"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Two arms pass a hammer between two shelves. The robots carry it back and close the box."

@@ -28,7 +28,7 @@ function more(t) {
   const state = `${t.status.proof && t.status.level !== "simulated" ? `<a href="${esc(proofLink(t.status.proof))}">${LEVEL[t.status.level][0]}</a>` : LEVEL[t.status.level][0]}. ${LEVEL[t.status.level][1]}${t.simulated ? ` A scripted policy finished ${t.simulated.successes} of ${t.simulated.trials} trials. The script knew where the peg was.` : ""}`;
   return `<div class="tmore" hidden><div><h4>Steps</h4>${steps}</div><dl class="tfacts">
     <dt>Skill</dt><dd>${esc(t.skill)}</dd><dt>Arms</dt><dd>${t.arms} or more</dd><dt>Status</dt><dd>${state}</dd><dt>Elsewhere</dt><dd>${elsewhere}</dd>
-    ${plates.length ? `<dt>Plates</dt><dd>${plates.map((p) => `<a href="catalog.html#plate-${p.id}">${esc(p.name)}</a>`).join(", ")}</dd>` : `<dt>Plates</dt><dd class="muted">Not in the catalog yet</dd>`}
+    ${plates.length ? `<dt>Plates</dt><dd>${plates.map((p) => `<a href="catalog.html#plate-${p.id}">${esc(p.name)}</a>`).join(", ")}</dd>` : `<dt>Plates</dt><dd><a href="add.html">Design one</a></dd>`}
     ${objs.length ? `<dt>Objects</dt><dd>${objs.map((o) => `<a href="catalog.html#object-${o.id}">${esc(o.name)}</a>`).join(", ")}</dd>` : ""}
     ${hardware.length ? `<dt>Hardware</dt><dd>${hardware.map(esc).join("<br>")}</dd>` : ""}</dl>
     ${chainRow(t)}
@@ -55,7 +55,7 @@ function arrange() {
   if (groupBy === "family") groups = CATALOG.families.map((f) => [f.name, f.summary, tasks.filter((t) => t.family === f.id).sort(byMaturity)]);
   else if (groupBy === "maturity") groups = [...CATALOG.levels].reverse().map((l) => [LEVEL[l][0], LEVEL[l][1], tasks.filter((t) => t.status.level === l).sort((a, b) => a.order - b.order)]);
   else groups = [...CATALOG.chains.map((c) => [c.name, c.summary, tasks.filter((t) => t.chain?.id === c.id).sort((a, b) => a.chain.step - b.chain.step)]),
-    ["Not in a chain yet", "These tasks stand on their own for now.", tasks.filter((t) => !t.chain).sort(byMaturity)]];
+    ["On their own", "These tasks stand alone.", tasks.filter((t) => !t.chain).sort(byMaturity)]];
   const box = $("#task-groups"), keep = document.createDocumentFragment();
   Object.values(CARDS).forEach((c) => keep.append(c));
   box.innerHTML = "";

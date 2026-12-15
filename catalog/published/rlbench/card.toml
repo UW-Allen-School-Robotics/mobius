@@ -3,17 +3,24 @@ kind = "Simulated tasks for one arm"
 by = "The RLBench authors"
 link = "https://github.com/stepjam/RLBench"
 unit = ["task", "tasks"]
-order = 8
+order = 10
 graded = "2026-12-15"
 how = "names"
 counted = "All 106 tasks in the repository"
-basis = "We graded these from the tasks' names and typical sizes. Their models are binary files that we haven't opened."
+basis = "We graded these from the tasks' names. RLBench stands every task on one table with one arm."
+says = "It has many doors, drawers, plugs and lids. The turntable can bring them all, and a motor or a spring can shut the doors and drawers."
 
 [[group]]
-items = ["Press switch", "Push button", "Push buttons", "Lamp on", "Lamp off"]
+items = ["Press switch", "Push button", "Push buttons"]
 needs = []
 reset = ["digital"]
 why = "The machine clears the press and picks the next target."
+
+[[group]]
+items = ["Lamp on", "Lamp off"]
+needs = []
+reset = ["digital"]
+why = "The button reads itself, and the next trial asks for the other setting."
 
 [[group]]
 items = ["Turn tap", "Change clock"]
@@ -22,74 +29,103 @@ reset = ["driven"]
 why = "A motor turns the knob back to a new start."
 
 [[group]]
-items = ["Insert onto square peg", "Pick and lift", "Pick and lift small", "Lift numbered block", "Slide block to target"]
+items = ["Pick and lift", "Pick and lift small", "Lift numbered block", "Slide block to target"]
 needs = []
 reset = ["self"]
-why = "The parts are small enough for a plate, and the robot puts them back."
+better = { change = "belts-small", grade = "A" }
+why = "The parts are small enough for the turntable, and the robot puts them back."
 
 [[group]]
-items = ["Place shape in shape sorter"]
-needs = ["wide-chutes"]
-reset = ["recycled"]
-why = "The shapes drop through the sorter and ride back, if they are 60 mm or less on a side."
+items = ["Insert onto square peg"]
+needs = []
+reset = ["self"]
+fixture = true
+better = { change = "eject", grade = "A" }
+why = "The parts are small enough for the turntable, and the robot puts them back."
 
 [[group]]
-items = ["Stack blocks", "Block pyramid"]
-needs = ["wide-chutes"]
-reset = ["recycled"]
-why = "A plate tips the blocks into a chute. The belts carry blocks up to 60 mm on a side."
-
-[[group]]
-items = ["Open drawer", "Close drawer", "Put item in drawer", "Take item out of drawer", "Open microwave", "Close microwave"]
+items = ["Put item in drawer", "Take item out of drawer"]
 needs = ["flat-top"]
-reset = ["driven", "self"]
-why = "A motor or a spring moves the drawer or the door, and the robot puts the item back."
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
 
 [[group]]
-items = ["Basketball in hoop", "Hockey", "Hit ball with queue"]
-needs = ["flat-top", "roll-tray"]
-reset = ["confederate"]
-why = "The ball rolls away, and something has to bring it back."
+items = ["Open drawer", "Close drawer", "Open microwave", "Close microwave"]
+needs = ["flat-top"]
+reset = ["driven"]
+fixture = true
+why = "RLBench puts every task on one table, in front of one arm, and the flat top holds it. A motor or a spring moves it back."
 
 [[group]]
 items = ["Sweep to dustpan", "Wipe desk"]
 needs = ["flat-top"]
 reset = ["confederate"]
+start = "The mess or the rope lies in a new way every time."
 why = "Something has to make the mess again."
 
 [[group]]
-items = ["Beat the buzz", "Change channel", "TV on", "Close box", "Open box", "Close laptop lid", "Empty container", "Hang frame on hanger", "Take frame off hanger", "Move hanger", "Place hanger on rack", "Close jar", "Open jar", "Open wine bottle", "Phone on base", "Pick up cup", "Place cups", "Remove cups", "Stack cups", "Play jenga", "Put knife in knife block", "Put knife on chopping board", "Put money in safe", "Take money out safe", "Put rubbish in bin", "Put toilet roll on stand", "Take toilet roll off stand", "Reach and drag", "Scoop with spatula", "Set the table", "Setup checkers", "Setup chess", "Solve puzzle", "Stack wine", "Straighten rope", "Take lid off saucepan", "Take off weighing scales", "Weighing scales"]
+items = ["Change channel", "TV on", "Empty container", "Pick up cup", "Stack cups", "Put knife on chopping board", "Put rubbish in bin", "Reach and drag", "Scoop with spatula", "Set the table", "Setup checkers", "Setup chess", "Solve puzzle", "Take lid off saucepan"]
 needs = ["flat-top"]
 reset = ["self"]
 why = "They need a table, and the robot puts everything back with a script."
 
 [[group]]
-items = ["Open door", "Close door", "Open window", "Open fridge", "Close fridge", "Put bottle in fridge", "Get ice from fridge", "Open oven", "Put tray in oven", "Take tray out of oven", "Open washing machine", "Empty dishwasher", "Open grill", "Close grill", "Meat on grill", "Meat off grill", "Toilet seat up", "Toilet seat down", "Slide cabinet open", "Slide cabinet open and place cups", "Put groceries in cupboard", "Put all groceries in cupboard", "Take cup out from cabinet", "Put books on bookshelf", "Put shoes in box", "Take shoes out of box", "Put umbrella in umbrella stand", "Take umbrella out of umbrella stand", "Stack chairs"]
-needs = ["stand-in"]
-reset = ["driven", "self"]
-why = "The real door, appliance or furniture is too big. A small model on a plate keeps the motion, and a motor can shut it."
+items = ["Straighten rope"]
+needs = ["flat-top"]
+reset = ["self"]
+start = "The mess or the rope lies in a new way every time."
+why = "They need a table, and the robot puts everything back with a script."
 
 [[group]]
-items = ["Pour from cup to cup", "Water plants"]
-needs = ["new-hardware"]
-reset = ["confederate"]
-why = "What the robot pours has to be put back."
+items = ["Place cups", "Remove cups"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
+
+[[group]]
+items = ["Beat the buzz", "Move hanger", "Place hanger on rack", "Open wine bottle", "Phone on base", "Put knife in knife block", "Stack wine", "Take off weighing scales", "Weighing scales"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Close laptop lid"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "motor", grade = "A" }
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Close box", "Open box", "Hang frame on hanger", "Take frame off hanger", "Put toilet roll on stand", "Take toilet roll off stand"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
+
+[[group]]
+items = ["Close jar", "Open jar", "Put money in safe", "Take money out safe"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The turntable can hold the holder, the jar or the safe. The robot puts the scene back with a script."
 
 [[group]]
 items = ["Put plate in colored dish rack", "Take plate off colored dish rack"]
 needs = ["flat-top"]
-reset = ["confederate"]
-why = "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small."
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
 
 [[group]]
 items = ["Light bulb in", "Light bulb out"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "A bulb in its holder stands taller than a plate allows, and the task also needs a lamp."
-
-[[group]]
-items = ["Screw nail"]
-open = "It uses a full-size screwdriver, and we haven't measured it. A loose tool on a plate can stand 115 mm tall."
+fixture = true
+why = "The turntable can hold the holder, the jar or the safe. The robot puts the scene back with a script."
 
 [[group]]
 items = ["Reach target"]
@@ -101,10 +137,82 @@ why = "The real target floats at a random place in the air. A plate can only off
 items = ["Turn oven on"]
 needs = []
 reset = ["driven"]
+fixture = true
 why = "Only the oven's knob stands on the plate, at full size. A motor turns it back to a new start."
 
 [[group]]
 items = ["Insert USB in computer", "Take USB out of computer", "Plug charger in power supply", "Unplug charger"]
 needs = []
 reset = ["self"]
-why = "Only the socket stands on the plate, at full size, without the computer or the wall. The robot puts the plug back."
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
+
+[[group]]
+items = ["Put shoes in box", "Take shoes out of box"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
+
+[[group]]
+items = ["Screw nail"]
+needs = []
+reset = ["self"]
+fixture = true
+why = "The screw and its driver fit on the turntable, and the robot turns the screw back out."
+
+[[group]]
+items = ["Play jenga"]
+needs = []
+reset = ["self"]
+why = "The tower's foot fits on the turntable, and the robot rebuilds the tower with a long script."
+
+[[group]]
+items = ["Water plants", "Pour from cup to cup"]
+needs = ["flat-top", "stand-in"]
+reset = ["confederate"]
+unsuited = "Water could reach the belts and the wiring."
+better = { change = "beads", grade = "D" }
+why = "Water could reach the belts and the electronics, so dry beads take its place."
+
+[[group]]
+items = ["Basketball in hoop", "Hockey", "Hit ball with queue"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The table holds the task. A second robot or a person brings the ball back."
+
+[[group]]
+items = ["Put bottle in fridge", "Get ice from fridge", "Empty dishwasher", "Slide cabinet open and place cups", "Put groceries in cupboard", "Put all groceries in cupboard", "Take cup out from cabinet", "Put books on bookshelf", "Stack chairs"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+fixture = true
+why = "RLBench puts every task on one table, in front of one arm, and the flat top holds its doors and appliances. A motor or a spring can shut them."
+
+[[group]]
+items = ["Put tray in oven", "Take tray out of oven", "Meat on grill", "Meat off grill", "Put umbrella in umbrella stand", "Take umbrella out of umbrella stand"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
+
+[[group]]
+items = ["Open door", "Close door", "Open window", "Open fridge", "Close fridge", "Open oven", "Open washing machine", "Open grill", "Close grill", "Toilet seat up", "Toilet seat down", "Slide cabinet open"]
+needs = ["flat-top"]
+reset = ["driven"]
+fixture = true
+why = "RLBench puts every task on one table, in front of one arm, and the flat top holds it. A motor or a spring moves it back."
+
+[[group]]
+items = ["Stack blocks", "Block pyramid"]
+needs = ["flat-top"]
+reset = ["self"]
+better = { change = "belts-small", grade = "A" }
+why = "They need a table, and the robot puts the blocks back. With the wider chute, small blocks could ride the belts back instead."
+
+[[group]]
+items = ["Place shape in shape sorter"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "belts-small", grade = "A" }
+why = "They need a table, and the robot puts the blocks back. With the wider chute, small blocks could ride the belts back instead."

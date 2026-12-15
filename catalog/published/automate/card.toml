@@ -1,0 +1,19 @@
+name = "AutoMate"
+kind = "Assembly of 100 plug-and-socket pairs, simulated and real"
+by = "USC, NVIDIA, the University of Washington and the University of Sydney"
+link = "https://bingjietang718.github.io/automate/"
+unit = ["task", "tasks"]
+order = 12
+graded = "2026-12-15"
+how = "published"
+counted = "All 100 pairs, by the numbers in the authors' dataset"
+basis = "The authors scaled every pair so that its longest edge is 100 mm. So the plug and the socket each fit a 100 mm square, and tools/pack.py checked that both fit the turntable."
+says = "The turntable brings each new pair in its socket, so a run can mix pairs that are hard in different ways."
+
+[[group]]
+items = ["Pair 00004", "Pair 00007", "Pair 00014", "Pair 00015", "Pair 00016", "Pair 00021", "Pair 00028", "Pair 00030", "Pair 00032", "Pair 00042", "Pair 00062", "Pair 00074", "Pair 00077", "Pair 00078", "Pair 00081", "Pair 00083", "Pair 00103", "Pair 00110", "Pair 00117", "Pair 00133", "Pair 00138", "Pair 00141", "Pair 00143", "Pair 00163", "Pair 00175", "Pair 00186", "Pair 00187", "Pair 00190", "Pair 00192", "Pair 00210", "Pair 00211", "Pair 00213", "Pair 00255", "Pair 00256", "Pair 00271", "Pair 00293", "Pair 00296", "Pair 00301", "Pair 00308", "Pair 00318", "Pair 00319", "Pair 00320", "Pair 00329", "Pair 00340", "Pair 00345", "Pair 00346", "Pair 00360", "Pair 00388", "Pair 00410", "Pair 00417", "Pair 00422", "Pair 00426", "Pair 00437", "Pair 00444", "Pair 00446", "Pair 00470", "Pair 00471", "Pair 00480", "Pair 00486", "Pair 00499", "Pair 00506", "Pair 00514", "Pair 00537", "Pair 00553", "Pair 00559", "Pair 00581", "Pair 00597", "Pair 00614", "Pair 00615", "Pair 00638", "Pair 00648", "Pair 00649", "Pair 00652", "Pair 00659", "Pair 00681", "Pair 00686", "Pair 00700", "Pair 00703", "Pair 00726", "Pair 00731", "Pair 00741", "Pair 00755", "Pair 00768", "Pair 00783", "Pair 00831", "Pair 00855", "Pair 00860", "Pair 00863", "Pair 01026", "Pair 01029", "Pair 01036", "Pair 01041", "Pair 01053", "Pair 01079", "Pair 01092", "Pair 01102", "Pair 01125", "Pair 01129", "Pair 01132", "Pair 01136"]
+needs = []
+reset = ["self"]
+fixture = true
+better = { change = "eject", grade = "A" }
+why = "No part is longer than 100 mm, so the turntable holds the socket with the plug beside it. The robot pulls the plug out again, and the authors' code already records that move."

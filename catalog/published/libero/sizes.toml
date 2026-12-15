@@ -1,0 +1,316 @@
+# What each LIBERO task needs, and how big it is, for tools/pack.py. Sizes are in mm, seen from above.
+# The sizes come from the collision shapes in LIBERO's repository (libero/libero/assets). A loose thing counts with its two longest sides, so it may lie any way up.
+# The things come from each task's own file (libero/libero/bddl_files): the objects in its goal, and the ones that its sentence names. If a scene has three black bowls and
+# the sentence needs one, all three count, because the sentence tells them apart. Other objects in the scene are distractors, and they are left out.
+# Two things include the place where the task ends: beside the caddy for the narrowest mug, and in front of the stove for the plate.
+
+[size]
+akita_black_bowl = [107, 107]
+alphabet_soup = [76, 62]
+basket = [170, 157]
+bbq_sauce = [107, 47]
+black_book = [134, 110]
+butter = [76, 40]
+chefmate_8_frypan = [356, 204]
+chocolate_pudding = [80, 46]
+cookies = [83, 62]
+cream_cheese = [81, 43]
+desk_caddy = { size = [151, 434], fixed = true }
+desk_caddy_and_the_place_beside_it = { size = [555, 151], fixed = true }
+flat_stove = { size = [297, 190], fixed = true }
+flat_stove_and_the_place_before_it = { size = [297, 352], fixed = true }
+glazed_rim_porcelain_ramekin = [89, 89]
+ketchup = [146, 56]
+microwave_opening = { size = [345, 263], fixed = true, opens = 345 }
+milk = [131, 53]
+moka_pot = [152, 148]
+new_salad_dressing = [146, 53]
+orange_juice = [131, 53]
+plate = [138, 137]
+porcelain_mug = [125, 106]
+red_coffee_mug = [133, 123]
+salad_dressing = [146, 53]
+tomato_sauce = [76, 62]
+white_bowl = [81, 81]
+white_cabinet = { size = [255, 221], fixed = true }
+white_cabinet_opening = { size = [255, 221], fixed = true, opens = 160 }
+white_yellow_mug = [140, 106]
+wine_bottle = [157, 44]
+wine_rack = { size = [269, 254], fixed = true }
+wooden_cabinet = { size = [255, 221], fixed = true }
+wooden_cabinet_opening = { size = [255, 221], fixed = true, opens = 160 }
+wooden_tray = [297, 166]
+wooden_two_layer_shelf = { size = [352, 191], fixed = true }
+yellow_book = [122, 98]
+
+[[task]]
+items = ["Study 1: pick up the book and place it in the back compartment of the caddy", "Study 1: pick up the book and place it in the front compartment of the caddy", "Study 1: pick up the book and place it in the left compartment of the caddy", "Study 1: pick up the book and place it in the right compartment of the caddy", "Study 2: pick up the book and place it in the back compartment of the caddy", "Study 2: pick up the book and place it in the front compartment of the caddy", "Study 2: pick up the book and place it in the left compartment of the caddy", "Study 2: pick up the book and place it in the right compartment of the caddy", "Study 3: pick up the book and place it in the front compartment of the caddy", "Study 3: pick up the book and place it in the left compartment of the caddy", "Study 3: pick up the book and place it in the right compartment of the caddy"]
+uses = ["black_book", "desk_caddy"]
+
+[[task]]
+items = ["Goal: open the middle drawer of the cabinet", "Kitchen 10: close the top drawer of the cabinet", "Kitchen 1: open the bottom drawer of the cabinet", "Kitchen 1: open the top drawer of the cabinet", "Kitchen 2: open the top drawer of the cabinet"]
+uses = ["wooden_cabinet_opening"]
+
+[[task]]
+items = ["Goal: open the top drawer and put the bowl inside", "Goal: put the bowl on top of the cabinet", "Kitchen 10: close the top drawer of the cabinet and put the black bowl on top of it", "Kitchen 10: put the black bowl in the top drawer of the cabinet", "Kitchen 1: open the top drawer of the cabinet and put the bowl in it"]
+uses = ["akita_black_bowl", "wooden_cabinet_opening"]
+
+[[task]]
+items = ["Goal: turn on the stove", "Kitchen 3: turn on the stove", "Kitchen 8: turn off the stove", "Kitchen 9: turn on the stove"]
+uses = ["flat_stove"]
+
+[[task]]
+items = ["Kitchen 4: put the black bowl in the bottom drawer of the cabinet", "Kitchen 4: put the black bowl in the bottom drawer of the cabinet and close it", "Kitchen 5: put the black bowl in the top drawer of the cabinet"]
+uses = ["akita_black_bowl", "white_cabinet_opening"]
+
+[[task]]
+items = ["Goal: put the bowl on the plate", "Kitchen 1: put the black bowl on the plate", "Kitchen 5: put the black bowl on the plate"]
+uses = ["akita_black_bowl", "plate"]
+
+[[task]]
+items = ["Kitchen 2: put the black bowl at the back on the plate", "Kitchen 2: put the black bowl at the front on the plate", "Kitchen 2: put the middle black bowl on the plate"]
+uses = ["akita_black_bowl * 3", "plate"]
+
+[[task]]
+items = ["Kitchen 3: put the frying pan on the stove", "Kitchen 3: turn on the stove and put the frying pan on it", "Kitchen 9: turn on the stove and put the frying pan on it"]
+uses = ["chefmate_8_frypan", "flat_stove"]
+
+[[task]]
+items = ["Kitchen 4: close the bottom drawer of the cabinet", "Kitchen 4: close the bottom drawer of the cabinet and open the top drawer", "Kitchen 5: close the top drawer of the cabinet"]
+uses = ["white_cabinet_opening"]
+
+[[task]]
+items = ["Kitchen 9: put the frying pan on the cabinet shelf", "Kitchen 9: put the frying pan on top of the cabinet", "Kitchen 9: put the frying pan under the cabinet shelf"]
+uses = ["chefmate_8_frypan", "wooden_two_layer_shelf"]
+
+[[task]]
+items = ["Living room 1: pick up the alphabet soup and put it in the basket", "Living room 2: pick up the alphabet soup and put it in the basket", "Object: pick up the alphabet soup and place it in the basket"]
+uses = ["alphabet_soup", "basket"]
+
+[[task]]
+items = ["Living room 1: pick up the tomato sauce and put it in the basket", "Living room 2: pick up the tomato sauce and put it in the basket", "Object: pick up the tomato sauce and place it in the basket"]
+uses = ["basket", "tomato_sauce"]
+
+[[task]]
+items = ["Living room 4: pick up the black bowl on the left and put it in the tray", "Living room 4: stack the left bowl on the right bowl and place them in the tray", "Living room 4: stack the right bowl on the left bowl and place them in the tray"]
+uses = ["akita_black_bowl * 2", "wooden_tray"]
+
+[[task]]
+items = ["Study 1: pick up the yellow and white mug and place it to the right of the caddy", "Study 3: pick up the red mug and place it to the right of the caddy", "Study 3: pick up the white mug and place it to the right of the caddy"]
+uses = ["desk_caddy_and_the_place_beside_it"]
+
+[[task]]
+items = ["Study 4: pick up the book on the left and place it on top of the shelf", "Study 4: pick up the book on the right and place it on the cabinet shelf", "Study 4: pick up the book on the right and place it under the cabinet shelf"]
+uses = ["wooden_two_layer_shelf", "yellow_book * 2"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl between the plate and the ramekin and place it on the plate", "Spatial: pick up the black bowl next to the ramekin and place it on the plate", "Spatial: pick up the black bowl on the ramekin and place it on the plate"]
+uses = ["akita_black_bowl * 2", "glazed_rim_porcelain_ramekin", "plate"]
+
+[[task]]
+items = ["Kitchen 3: put the moka pot on the stove", "Kitchen 3: turn on the stove and put the moka pot on it"]
+uses = ["flat_stove", "moka_pot"]
+
+[[task]]
+items = ["Kitchen 8: put both moka pots on the stove", "Kitchen 8: put the right moka pot on the stove"]
+uses = ["flat_stove", "moka_pot * 2"]
+
+[[task]]
+items = ["Kitchen 10: put the butter at the back in the top drawer of the cabinet and close it", "Kitchen 10: put the butter at the front in the top drawer of the cabinet and close it"]
+uses = ["butter * 2", "wooden_cabinet_opening"]
+
+[[task]]
+items = ["Kitchen 2: stack the black bowl at the front on the black bowl in the middle", "Kitchen 2: stack the middle black bowl on the back black bowl"]
+uses = ["akita_black_bowl * 3"]
+
+[[task]]
+items = ["Kitchen 4: put the black bowl on top of the cabinet", "Kitchen 5: put the black bowl on top of the cabinet"]
+uses = ["akita_black_bowl", "white_cabinet"]
+
+[[task]]
+items = ["Goal: put the wine bottle on the rack", "Kitchen 4: put the wine bottle on the wine rack"]
+uses = ["wine_bottle", "wine_rack"]
+
+[[task]]
+items = ["Kitchen 6: close the microwave", "Kitchen 7: open the microwave"]
+uses = ["microwave_opening"]
+
+[[task]]
+items = ["Kitchen 7: put the white bowl on the plate", "Kitchen 7: put the white bowl to the right of the plate"]
+uses = ["plate", "white_bowl"]
+
+[[task]]
+items = ["Living room 1: pick up the cream cheese box and put it in the basket", "Object: pick up the cream cheese and place it in the basket"]
+uses = ["basket", "cream_cheese"]
+
+[[task]]
+items = ["Living room 1: pick up the ketchup and put it in the basket", "Object: pick up the ketchup and place it in the basket"]
+uses = ["basket", "ketchup"]
+
+[[task]]
+items = ["Living room 2: pick up the butter and put it in the basket", "Object: pick up the butter and place it in the basket"]
+uses = ["basket", "butter"]
+
+[[task]]
+items = ["Living room 2: pick up the milk and put it in the basket", "Object: pick up the milk and place it in the basket"]
+uses = ["basket", "milk"]
+
+[[task]]
+items = ["Living room 2: pick up the orange juice and put it in the basket", "Object: pick up the orange juice and place it in the basket"]
+uses = ["basket", "orange_juice"]
+
+[[task]]
+items = ["Living room 5: put the red mug on the left plate", "Living room 5: put the red mug on the right plate"]
+uses = ["plate * 2", "red_coffee_mug"]
+
+[[task]]
+items = ["Living room 6: put the chocolate pudding to the left of the plate", "Living room 6: put the chocolate pudding to the right of the plate"]
+uses = ["chocolate_pudding", "plate"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl from table center and place it on the plate", "Spatial: pick up the black bowl next to the plate and place it on the plate"]
+uses = ["akita_black_bowl * 2", "plate"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl next to the cookie box and place it on the plate", "Spatial: pick up the black bowl on the cookie box and place it on the plate"]
+uses = ["akita_black_bowl * 2", "cookies", "plate"]
+
+[[task]]
+items = ["Kitchen 6: put the yellow and white mug in the microwave and close it"]
+uses = ["microwave_opening", "white_yellow_mug"]
+
+[[task]]
+items = ["Living room 1: put both the alphabet soup and the cream cheese box in the basket"]
+uses = ["alphabet_soup", "basket", "cream_cheese"]
+
+[[task]]
+items = ["Living room 2: put both the alphabet soup and the tomato sauce in the basket"]
+uses = ["alphabet_soup", "basket", "tomato_sauce"]
+
+[[task]]
+items = ["Living room 2: put both the cream cheese box and the butter in the basket"]
+uses = ["basket", "butter", "cream_cheese"]
+
+[[task]]
+items = ["Living room 5: put the white mug on the left plate and put the yellow and white mug on the right plate"]
+uses = ["plate * 2", "porcelain_mug", "white_yellow_mug"]
+
+[[task]]
+items = ["Living room 6: put the white mug on the plate and put the chocolate pudding to the right of the plate"]
+uses = ["chocolate_pudding", "plate", "porcelain_mug"]
+
+[[task]]
+items = ["Kitchen 10: put the chocolate pudding in the top drawer of the cabinet and close it"]
+uses = ["chocolate_pudding", "wooden_cabinet_opening"]
+
+[[task]]
+items = ["Kitchen 1: put the black bowl on top of the cabinet"]
+uses = ["akita_black_bowl", "wooden_cabinet"]
+
+[[task]]
+items = ["Kitchen 2: put the middle black bowl on top of the cabinet"]
+uses = ["akita_black_bowl * 3", "wooden_cabinet"]
+
+[[task]]
+items = ["Kitchen 4: put the wine bottle in the bottom drawer of the cabinet"]
+uses = ["white_cabinet_opening", "wine_bottle"]
+
+[[task]]
+items = ["Kitchen 5: put the ketchup in the top drawer of the cabinet"]
+uses = ["ketchup", "white_cabinet_opening"]
+
+[[task]]
+items = ["Kitchen 6: put the yellow and white mug to the front of the white mug"]
+uses = ["porcelain_mug", "white_yellow_mug"]
+
+[[task]]
+items = ["Kitchen 9: put the white bowl on top of the cabinet"]
+uses = ["white_bowl", "wooden_two_layer_shelf"]
+
+[[task]]
+items = ["Living room 3: pick up the alphabet soup and put it in the tray"]
+uses = ["alphabet_soup", "wooden_tray"]
+
+[[task]]
+items = ["Living room 3: pick up the butter and put it in the tray"]
+uses = ["butter", "wooden_tray"]
+
+[[task]]
+items = ["Living room 3: pick up the cream cheese and put it in the tray"]
+uses = ["cream_cheese", "wooden_tray"]
+
+[[task]]
+items = ["Living room 3: pick up the ketchup and put it in the tray"]
+uses = ["ketchup", "wooden_tray"]
+
+[[task]]
+items = ["Living room 3: pick up the tomato sauce and put it in the tray"]
+uses = ["tomato_sauce", "wooden_tray"]
+
+[[task]]
+items = ["Living room 4: pick up the chocolate pudding and put it in the tray"]
+uses = ["chocolate_pudding", "wooden_tray"]
+
+[[task]]
+items = ["Living room 4: pick up the salad dressing and put it in the tray"]
+uses = ["new_salad_dressing", "wooden_tray"]
+
+[[task]]
+items = ["Living room 5: put the white mug on the left plate"]
+uses = ["plate * 2", "porcelain_mug"]
+
+[[task]]
+items = ["Living room 5: put the yellow and white mug on the right plate"]
+uses = ["plate * 2", "white_yellow_mug"]
+
+[[task]]
+items = ["Living room 6: put the red mug on the plate"]
+uses = ["plate", "red_coffee_mug"]
+
+[[task]]
+items = ["Living room 6: put the white mug on the plate"]
+uses = ["plate", "porcelain_mug"]
+
+[[task]]
+items = ["Study 4: pick up the book in the middle and place it on the cabinet shelf"]
+uses = ["black_book", "wooden_two_layer_shelf"]
+
+[[task]]
+items = ["Goal: push the plate to the front of the stove"]
+uses = ["flat_stove_and_the_place_before_it"]
+
+[[task]]
+items = ["Goal: put the bowl on the stove"]
+uses = ["akita_black_bowl", "flat_stove"]
+
+[[task]]
+items = ["Goal: put the cream cheese in the bowl"]
+uses = ["akita_black_bowl", "cream_cheese"]
+
+[[task]]
+items = ["Goal: put the wine bottle on top of the cabinet"]
+uses = ["wine_bottle", "wooden_cabinet_opening"]
+
+[[task]]
+items = ["Object: pick up the bbq sauce and place it in the basket"]
+uses = ["basket", "bbq_sauce"]
+
+[[task]]
+items = ["Object: pick up the chocolate pudding and place it in the basket"]
+uses = ["basket", "chocolate_pudding"]
+
+[[task]]
+items = ["Object: pick up the salad dressing and place it in the basket"]
+uses = ["basket", "salad_dressing"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate"]
+uses = ["akita_black_bowl * 2", "plate", "wooden_cabinet_opening"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl on the stove and place it on the plate"]
+uses = ["akita_black_bowl * 2", "flat_stove", "plate"]
+
+[[task]]
+items = ["Spatial: pick up the black bowl on the wooden cabinet and place it on the plate"]
+uses = ["akita_black_bowl * 2", "plate", "wooden_cabinet"]

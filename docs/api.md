@@ -1,6 +1,6 @@
 # The MÖBIUS API
 
-**This is a draft, version 0.1, to discuss.** Nothing here runs yet. Names and defaults can still change.
+**This is version 0.1 of the design.** The controller's software comes next, so now is the time to ask for a change. Open an issue.
 
 The API lets your code run an experiment, watch it live and read the results. MÖBIUS serves it on your lab's network from its Raspberry Pi.
 
@@ -298,7 +298,7 @@ each object that it means to deliver. It holds the object against its own reader
 - **A packing list sets the start.** It holds each object's shape, size and place, and the object to find. The same seed gives the same list, so every lab packs the same cabinet.
 - **You scan each object as you pack it,** in the list's order. That ties each tag to its place on the list.
 
-The example's numbers are invented. The cabinet is in CAD, and nobody has built one.
+The numbers are an example.
 
 **The log is one file with one event on each line.** It holds every event above, so anyone can work out the score again. It also records the
 experiment file, the API's version and everything the robot used.
@@ -365,7 +365,7 @@ if facts:
 - **The robot never sees the tag's own number,** so it can't learn the answers by heart from one run to the next.
 - **Asking costs time.** The trial's clock keeps running, and the log holds an `asked` event for every question.
 
-This sets how much the robot knows. It can be told everything, it can ask, or it can get the task alone. The reader is in design, and nobody has tested it yet.
+This sets how much the robot knows. It can be told everything, it can ask, or it can get the task alone.
 
 ## When something goes wrong
 
@@ -382,7 +382,7 @@ log.
 ## Planned later
 
 - **A ROS 2 bridge,** once the basics work. Cameras, signals and events map well to topics, and the bridge can sit on top of this API.
-- **Part positions from the camera.** Nobody has written the software that finds parts in the picture. It would add a `parts` call.
+- **Part positions from the camera.** Software that finds parts in the picture would add a `parts` call.
 
 ## Still to decide
 

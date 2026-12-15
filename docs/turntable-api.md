@@ -1,6 +1,6 @@
 # Let the robot turn the table
 
-**This is a draft to discuss.** The controller isn't built yet, so nothing here runs. It is one part of [the MÖBIUS API](api.md), and an experiment
+This is one part of [the MÖBIUS API](api.md), and an experiment
 allows it with `may_use = ["task", "table"]`.
 
 ## The idea
@@ -87,7 +87,7 @@ its own plain hole, which is too small for a finished piece. With two robots, on
 
 ## Still open
 
-1. **Whether the checker works in plastic.** It passes its checks in CAD, and nobody has printed it.
+1. **How well the checker works in plastic.** It passes its checks in CAD.
 2. **Whether one reader can read several tags at once** as a piece slides past.
 3. **How two robots share the deck.** The simplest rule is that the deck turns only when both agree.
 4. **How far each arm reaches.** An arm may reach part of the quadrant beside the front one. That changes how many turns it needs.

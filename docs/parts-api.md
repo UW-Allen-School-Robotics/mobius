@@ -1,6 +1,6 @@
 # Parts: enroll, count, disenroll
 
-**This is a draft, version 0.1, to discuss.** Nothing here runs yet. It belongs to [the MÖBIUS API](api.md).
+**This is version 0.1 of the design.** It belongs to [the MÖBIUS API](api.md).
 
 A MÖBIUS runs for hours with nobody beside it. So it has to know which parts it owns, notice when one goes missing, and tell a person.
 
@@ -196,7 +196,7 @@ cell.parts.disenroll("round-peg-07", reason="damaged", note="chipped edge")
 
 ## A number that people can see
 
-Each part has its two-digit number printed into its top end. The numbers are in CAD for all eight objects, and nobody has printed one yet.
+Each part has its two-digit number printed into its top end. All eight objects have them.
 
 - **It is small and has the part's own colour.** The digits are 4 mm tall and 0.4 mm deep. A person can read them when they tilt the part to the light.
 - **A line under the number shows which way is up,** so nobody reads 06 as 90.

@@ -3,11 +3,12 @@ kind = "Tools, keys, plugs and doors, real and simulated"
 by = "University of Illinois Urbana-Champaign and Stanford"
 link = "https://jingyi-xiang.github.io/contactbench"
 unit = ["task", "tasks"]
-order = 14
+order = 17
 graded = "2026-12-15"
 how = "names"
 counted = "All 36 tasks"
 basis = "The authors give few sizes. Where the authors give no size, we used the size of a typical one."
+says = "Its locks, plugs, screws and doors are fixtures that the turntable can bring. Its screw and nut tasks come in pairs that undo each other."
 
 [[group]]
 items = ["Turn a dial to a target"]
@@ -19,13 +20,29 @@ why = "The next trial asks for another angle."
 items = ["Tighten a screw with an Allen key", "Loosen a screw with an Allen key", "Tighten a screw with a screwdriver", "Loosen a screw with a screwdriver", "Tighten a nut with a wrench", "Loosen a nut with a wrench"]
 needs = []
 reset = ["self"]
-why = "They come in pairs, and each task undoes the other. The driver stands 111 mm tall, and a plate allows a loose tool 115 mm."
+fixture = true
+why = "The release has both directions, so the robot's next trial undoes this one. After a failed trial, somebody puts the scene back."
 
 [[group]]
-items = ["Thread a nut onto a screw", "Insert a key into a lock", "Plug in a charger", "Plug in Ethernet", "Plug in USB", "Add keys to a keyring"]
+items = ["Add keys to a keyring"]
 needs = []
 reset = ["self"]
-why = "The parts are small enough for a plate, and the robot takes them out again."
+why = "The parts are small enough for the turntable, and the robot takes them out again."
+
+[[group]]
+items = ["Insert a key into a lock", "Plug in a charger", "Plug in Ethernet", "Plug in USB"]
+needs = []
+reset = ["self"]
+fixture = true
+better = { change = "eject", grade = "A" }
+why = "The parts are small enough for the turntable, and the robot takes them out again."
+
+[[group]]
+items = ["Thread a nut onto a screw"]
+needs = []
+reset = ["self"]
+fixture = true
+why = "The parts are small enough for the turntable, and the robot takes them out again."
 
 [[group]]
 items = ["Grasp one key from a keychain", "Retrieve one fastener from a bin", "Pick up an object from a platform", "Repose an object in the hand", "Change the grasp on a tool"]
@@ -34,29 +51,36 @@ reset = ["self"]
 why = "The robot puts the object back where it was."
 
 [[group]]
-items = ["Retrieve one utensil from a bin", "Collect utensils", "Place a utensil into a bin", "Sort utensils", "Retrieve the top cup from a stack", "Stack cups", "Put a cap on a bottle"]
-needs = ["flat-top"]
+items = ["Install a light bulb"]
+needs = []
 reset = ["self"]
-why = "Utensils, cups and bottles need a table."
+fixture = true
+why = "The bulb is 50 to 70 mm across, and its socket fits on the turntable. The robot unscrews it again."
 
 [[group]]
-items = ["Collect fasteners", "Sort fasteners", "Hang an object on a hook", "Assemble a toy block"]
+items = ["Retrieve one card from a deck", "Place a card into a holder"]
+needs = []
+reset = ["self"]
+fixture = true
+why = "The cards and their holder fit on the turntable, and the robot puts the card back."
+
+[[group]]
+items = ["Retrieve one utensil from a bin", "Collect utensils", "Place a utensil into a bin", "Sort utensils", "Retrieve the top cup from a stack", "Stack cups", "Put a cap on a bottle", "Collect fasteners", "Sort fasteners", "Assemble a toy block"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "The parts spread over more room than a plate has, or the board stands too tall for one."
+why = "The authors start every object inside a 150 mm square. They don't give the sizes of the bins, doors and utensils, and the table is sure to hold them."
+
+[[group]]
+items = ["Hang an object on a hook"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "The authors start every object inside a 150 mm square. They don't give the sizes of the bins, doors and utensils, and the table is sure to hold them."
 
 [[group]]
 items = ["Turn a key to unlock a door", "Turn a doorknob to open a door", "Turn a door handle to open a door", "Unlock and open a door"]
 needs = ["flat-top"]
 reset = ["self"]
-why = "The door stands on the table, and the robot shuts it again. Our turning motor could also do this job."
-
-[[group]]
-items = ["Install a light bulb"]
-needs = ["flat-top"]
-reset = ["self"]
-why = "A bulb in its socket stands taller than a plate allows. The robot unscrews it again."
-
-[[group]]
-items = ["Retrieve one card from a deck", "Place a card into a holder"]
-open = "A card may lie too flat for the gripper. One try settles it."
+fixture = true
+better = { change = "motor", grade = "A" }
+why = "The authors start every object inside a 150 mm square. They don't give the sizes of the bins, doors and utensils, and the table is sure to hold them."

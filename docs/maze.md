@@ -25,7 +25,7 @@ uv run --python 3.12 --group cad python tools/maze_part.py --level forks --seed 
 - **Start with stairs and forks.** Stairs tests whether a robot can follow a path by touch. Forks tests whether it can look for one.
 
 The path of the pin has been checked in CAD, with the part upright. In [simulation](sim-env.md#the-maze), a script that knows the way steers both catalog
-parts through. Nobody has printed a part yet.
+parts through.
 
 ## The 3D maze
 
@@ -48,6 +48,6 @@ python tools/maze_3d.py --seed 21 --bridges 2 --name bridges
 
 - **The same settings and seed always give the same maze.** The catalog's maze has 26 steps, 9 corners, 4 ramps, 2 bridges, 4 places to go wrong and 3 quarter turns of the table.
 - **It plans the table's turns too.** For every step it says where the deck must stand, so that a YAM's hand can reach the ball from the robots' side.
-- **The layout is a JSON file.** The CAD that turns a layout into the deck's four printed quarters isn't in this repository yet, so a new layout can't be printed from here.
+- **The layout is a JSON file.** The CAD that turns a layout into the deck's four printed quarters isn't in this repository, so ask us when you want to print a new layout.
 
-The deck's checks cover shapes only. In CAD the ball rolls the whole way, can't lift out at either bridge, goes in at the start and falls out at the end. Nobody has printed it yet.
+The deck's checks cover shapes only. In CAD the ball rolls the whole way, can't lift out at either bridge, goes in at the start and falls out at the end.

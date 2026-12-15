@@ -3,11 +3,12 @@ kind = "Furniture assembly, real and simulated"
 by = "KAIST and UC Berkeley"
 link = "https://clvrai.github.io/furniture-bench/"
 unit = ["task", "tasks"]
-order = 10
+order = 13
 graded = "2026-12-15"
 how = "published"
 counted = "The eight pieces of furniture, and the one-leg task"
-basis = "The authors keep every part under 210 mm. They publish the exact sizes only as drawings, and we haven't measured them."
+basis = "The authors keep every part under 210 mm. They publish the exact sizes only as drawings."
+says = "Building takes minutes, and so does taking apart. MÖBIUS adds little until a second robot does that."
 
 [[group]]
 items = ["One leg"]

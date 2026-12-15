@@ -4,12 +4,12 @@
 [[level]]
 id = "as-is"
 name = "As it is"
-summary = "The standard machine runs it. It may need its own printed plate."
+summary = "The standard machine runs it. Its fixture bolts to the turntable, and it can reach past the edge."
 
 [[level]]
 id = "small"
 name = "Small change"
-summary = "It needs an option that bolts on, and nothing else moves."
+summary = "It needs an option that bolts on."
 
 [[level]]
 id = "flat-top"
@@ -19,12 +19,12 @@ summary = "It needs a table. The flat top covers the belts, and any robot can wo
 [[level]]
 id = "stand-in"
 name = "Stand-in object"
-summary = "The real object is too big, so a smaller copy takes its place. A trained policy may not recognise it."
+summary = "The real thing doesn't fit or could do damage, such as a washing machine or water, so something else takes its place."
 
 [[level]]
 id = "rework"
 name = "Major work"
-summary = "It needs a new kind of hardware."
+summary = "It needs a kind of hardware that we don't have."
 
 [[level]]
 id = "open"
@@ -33,16 +33,16 @@ summary = "One test or one measurement decides where it belongs."
 
 [[change]]
 id = "wide-chutes"
-name = "Wide chutes"
+name = "A wider front chute"
 level = "small"
-summary = "A wider front chute and two side chutes. They pass parts up to 75 × 75 × 92 mm, and the standard chute passes 40 × 40 × 60 mm. To ride the belts all the way round, a block has to be 60 mm or less on a side."
+summary = "It passes parts up to 75 × 75 × 66 mm, and it comes with the standard machine."
 state = "In CAD"
 
 [[change]]
 id = "roll-tray"
 name = "A hold for round parts"
 level = "small"
-summary = "A tray, a collar or low ridges on the belt, in case round parts roll on the slope. The first four-belt loop will show whether they need it."
+summary = "A tray, a collar or low ridges on the belt. It keeps round parts from rolling on the slope."
 state = "To test on the loop"
 
 [[change]]
@@ -54,16 +54,9 @@ state = "In CAD"
 
 [[change]]
 id = "stand-in"
-name = "A smaller copy of the object"
+name = "Something in its place"
 level = "stand-in"
-summary = "Small plates, pots and bowls that a gripper can hold and the machine can carry."
-state = "An idea"
-
-[[change]]
-id = "new-hardware"
-name = "New hardware"
-level = "rework"
-summary = "A way to handle beads, loose balls or things too flat for a gripper to lift."
+summary = "A small model of an appliance, or dry beads in place of water."
 state = "An idea"
 
 # How a scene returns to its start, from the cheapest to the dearest.
@@ -86,9 +79,89 @@ summary = "The part falls through the task and rides the belts back to the robot
 [[reset]]
 id = "self"
 name = "Self"
-summary = "Your robot runs a script between trials and puts the scene back."
+summary = "Your robot runs a script between trials and puts the scene back. It costs no hardware, and it spends your robot's time."
 
 [[reset]]
 id = "confederate"
 name = "Confederate"
-summary = "A second robot, or a person, puts the scene back while your robot works on the next trial."
+summary = "A second robot, or a person, puts the scene back. It can work during your robot's next trial, and it costs another robot or somebody's time."
+
+# Every limit that a grade may rest on, and where it comes from. A grade never rests on anything else.
+
+[[limit]]
+what = "On the turntable"
+size = "A fixture fits when every corner stays within 310 mm of the middle, such as 430 × 210 mm in front of the mast. The plate is only the mount, and it can be any share of the 390 mm circle."
+source = "Our CAD, with the flat top and without it."
+
+[[limit]]
+what = "On the flat top"
+size = "1290 × 595 mm in front of the mast, and 406 mm more behind it when no wall stands there"
+source = "Our CAD."
+
+[[limit]]
+what = "Through the chute"
+size = "75 × 75 × 66 mm"
+source = "Our CAD."
+
+[[limit]]
+what = "Liquids"
+size = "None"
+source = "Belts, motors and wiring lie under the table"
+
+# The letter for a task. build.py works it out from the facts in its group, and the first line that fits wins.
+
+[[grade]]
+id = "F"
+name = "Not suited"
+summary = "Liquids, loose food, or something that each trial uses up."
+
+[[grade]]
+id = "D"
+name = "Hard to repeat"
+summary = "Two trials never start alike, as with cloth, cables or a heap."
+
+[[grade]]
+id = "A+"
+name = "It goes further"
+summary = "A whole card earns an A, and MÖBIUS has tasks of its own that take the same skill further."
+
+[[grade]]
+id = "A"
+name = "It resets itself"
+summary = "MÖBIUS puts the scene back by itself, so it can run all night."
+
+[[grade]]
+id = "B"
+name = "MÖBIUS helps"
+summary = "The turntable holds its fixture and brings the next one. A robot or a person still puts the parts back."
+
+[[grade]]
+id = "C"
+name = "Any table would do"
+summary = "It runs on MÖBIUS, and it would run as well on any flat table."
+
+# What would lift a task's grade. say finishes the sentence "It goes from C to A if ...".
+
+[[lift]]
+id = "belts"
+say = "the floor under the parts opens, so they ride the belts back"
+
+[[lift]]
+id = "eject"
+say = "a motor in the fixture pushes the part back out"
+
+[[lift]]
+id = "belts-small"
+say = "the floor under the parts opens, and each part fits the chute"
+
+[[lift]]
+id = "motor"
+say = "a motor in the fixture moves it back"
+
+[[lift]]
+id = "swap"
+say = "a second robot resets a copy of the scene behind the turntable"
+
+[[lift]]
+id = "beads"
+say = "dry beads take the water's place"

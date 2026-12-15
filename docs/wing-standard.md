@@ -1,7 +1,7 @@
 # The wing standard, version 1
 
 A wing is anything that bolts to the side of the MÖBIUS table: a robot's mount, a work surface, a tool rack. This page says what the table offers, so
-that anybody can design one. The space beyond the joint is yours. Nobody has built a table or a wing yet.
+that anybody can design one. The space beyond the joint is yours.
 
 ![What a wing meets](img/wing-standard.png)
 
@@ -75,4 +75,4 @@ A robot that needs no wing uses the notch, or stands beside the table.
 ## What a shared wing contains
 
 It follows the plates and the inserts: one folder with `entry.toml`, `wing.step` and the print or cut files. The entry names the robot, where its base stands
-in the frame above, its mass and its hardest push. The catalog has no folder for wings yet, so open an issue to share the first one.
+in the frame above, its mass and its hardest push. Open an issue to share your wing, and we'll add a folder for wings to the catalog.

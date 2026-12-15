@@ -2,29 +2,30 @@
 
 ![Two robot arms work at MÖBIUS. One lifts a part off a belt, and the other lowers a part into the turntable.](site/img/hero.webp)
 
-Evaluating a manipulation policy on hardware usually means resetting the scene by hand after every rollout. MÖBIUS is an
-open benchmark that resets the scene, scores the trial and brings the next task by itself, for hundreds of trials in a row.
+MÖBIUS is an open robot benchmark that resets, scores and changes its own tasks, for hundreds of trials in a row. Bring your
+robot, and run our tasks or yours.
 
-- **Runs overnight.** Four conveyors return every part to your robot.
+- **Native tasks reset themselves.** Four conveyors return every part to your robot, so a run goes on overnight.
 - **Scores every trial.** A light beam, an NFC tag and a camera check the result.
-- **Climbs a difficulty ladder.** The turntable brings a harder task in the middle of a run.
 - **Compares across labs.** Each test has a code, so two labs can run exactly the same one.
-- **Works with your robot.** Bring an arm, a mobile robot or a humanoid, and your own policy.
+- **Novel tasks with adaptable difficulty.** The belts, the turntable and motorized plates change the task during a run.
+- **Runs tabletop experiments, policies and benchmarks.** [Report cards](docs/report-cards.md) say how much MÖBIUS would help with published benchmarks.
+- **Works with any robot.** Bring an arm, a mobile robot or a humanoid, and your own policy.
 - **Grows with your tasks.** The hardware is open. Print a plate, or design your own.
 
 MÖBIUS stands for Manipulation Open Benchmark for Infinite, Unattended Sorting.
 
-## Where the project stands
+## What you can use today
 
-We are designing the first unit and have not built it yet.
-
-| Part | State |
+| Part | What it gives you |
 |---|---|
-| Catalog | Nineteen plates, nine inserts and twelve objects are in CAD. You can download and print them. |
+| Catalog | Nineteen plates, nine inserts and twelve objects to download and print. |
 | Simulation | Three tasks run in MuJoCo with one arm. |
-| Experiment file and scoring | They work, and nobody has recorded a run yet. |
-| API | It is a draft. The controller's software doesn't exist yet. |
-| Build guide | The site lists the main parts and shows every cable. The assembly steps will follow the first build. |
+| Experiment file and scoring | Describe a test, share its code and score a run from its log. |
+| API | Version 0.1 of the design. Read it, and tell us what your code needs. |
+| Build guide | The main parts, and every cable drawn wire by wire. |
+
+Next come the first build, the controller's software and the assembly steps. You can help with any of them, so [start here](CONTRIBUTING.md).
 
 ## See the site
 
@@ -86,7 +87,7 @@ on their own.
 |---|---|---|
 | `sketch` | Someone drew it and worked out its sizes. | None needed |
 | `cad` | Someone modelled it and fitted it to the turntable. | A picture or a CAD file |
-| `simulated` | A robot did it in simulation. Nobody has to build it first. | A `[simulated]` record in the entry |
+| `simulated` | A robot did it in simulation. | A `[simulated]` record in the entry |
 | `built` | Someone made it and fitted it. | A photo |
 | `tested` | A real robot ran it. | A video or a run log |
 

@@ -1,0 +1,29 @@
+# What Robomimic's tasks need, and how big it is, for tools/pack.py. Sizes are in mm, seen from above.
+# They come from robosuite's models and code (https://github.com/ARISE-Initiative/robosuite). The frame of Tool Hang is 360 mm long in the real version and half that
+# in simulation, and this file has the real one. Transport isn't here: its two robots stand at two tables.
+
+[size]
+cube = [44, 44]
+bin = { size = [520, 420], fixed = true }
+can = [150, 80]
+square_nut = [123, 88]
+peg = { size = [32, 32], fixed = true }
+stand = { size = [140, 120], fixed = true }
+frame = [360, 95]
+wrench = [230, 35]
+
+[[task]]
+items = ["Lift"]
+uses = ["cube"]
+
+[[task]]
+items = ["Can"]
+uses = ["bin * 2", "can"]
+
+[[task]]
+items = ["Square"]
+uses = ["square_nut", "peg * 2"]
+
+[[task]]
+items = ["Tool Hang"]
+uses = ["stand", "frame", "wrench"]

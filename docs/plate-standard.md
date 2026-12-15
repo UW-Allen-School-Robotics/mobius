@@ -14,7 +14,7 @@ and Z points up. A quadrant sits in front of the robot, over the blank.
 | Roof | A fixed roof may cover a hole if the space under it is open to 70 mm above the underside, so the longest part can stand there. The entry's `way_in` says how a part gets in. |
 | Passive plate | A plate that only holds things stays closed over the chute, so no part can fall through. The entry's `passive` says what the plate is for. |
 | Plate with no drop | A plate whose tasks all score without a part going through it may stay closed over the chute. A dial that reads its own angle is one. Such a task has no `path` lever. |
-| Space above | From 120 mm out to the edge, up to 100 mm above the underside. A loose tool may stand up to 115 mm above it. |
+| Space above | From 120 mm out to the edge, with no height limit |
 | Space below | Down to 14 mm below the underside, around the holes at Y = 0 and −48. Nothing may hang down anywhere else. |
 | Flat ring | The underside stays whole from 188 mm out to the edge. |
 | Fixings | Everything within 120 mm of the centre stays as it is in the blank. |
@@ -31,7 +31,7 @@ check looks at the hub instead of the blank's fixings:
 | Hub plate | Nothing below Z = 4, out to 126.5 mm from the middle |
 | Pins | Eight holes for 6 mm pins that stand 3.5 mm over the hub plate, at (±100, ±40) and (±40, ±100) |
 | Screws | Four M4 threaded inserts from below, at (±45, 0) and (0, ±45) |
-| Space above | From the hub plate up to 100 mm above the underside |
+| Space above | From the hub plate up, with no height limit |
 
 The camera head comes off once to fit such a deck.
 

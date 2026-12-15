@@ -8,6 +8,7 @@ graded = "2026-12-15"
 how = "names"
 counted = "The 20 tasks in its fine-tune track. Its open track uses a new prompt each time, so it has no list to grade"
 basis = "We read each YAM task's own description, and we graded the rest from their names. About 10,500 of its open trials ran on two YAM arms."
+says = "The drawers, doors and racks gain from a turntable. The rest runs on any flat table."
 
 [[group]]
 items = ["YAM: stack the cups", "YAM: clear the table onto a tray"]
@@ -19,48 +20,90 @@ why = "They need a table, and the robot puts everything back with a script."
 items = ["YAM: put the cup into the drawer", "YAM: take the bowl out of the microwave"]
 needs = ["flat-top"]
 reset = ["driven", "self"]
+fixture = true
 why = "A motor or a spring moves the drawer or the door, and the robot puts the bowl back."
 
 [[group]]
 items = ["YAM: sweep with a dustpan and brush"]
 needs = ["flat-top"]
 reset = ["confederate"]
+start = "The waste lands somewhere new every time."
 why = "Something has to scatter the waste again."
 
 [[group]]
-items = ["Franka: close the laptop", "Franka: mug on a coaster", "Franka: put the marker away", "Franka: towel in a basket"]
+items = ["Franka: mug on a coaster", "Franka: put the marker away"]
 needs = ["flat-top"]
 reset = ["self"]
+why = "They need the flat top, with a Franka on a wing and DROID's cameras in place of the YAM parts."
+
+[[group]]
+items = ["Franka: towel in a basket"]
+needs = ["flat-top"]
+reset = ["self"]
+start = "Cloth and cables never lie the same way twice, so two trials don't start alike."
+why = "They need the flat top, with a Franka on a wing and DROID's cameras in place of the YAM parts."
+
+[[group]]
+items = ["Franka: close the laptop"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+better = { change = "motor", grade = "A" }
 why = "They need the flat top, with a Franka on a wing and DROID's cameras in place of the YAM parts."
 
 [[group]]
 items = ["Franka: open the drawer"]
 needs = ["flat-top"]
 reset = ["driven"]
+fixture = true
 why = "A motor shuts the drawer. It needs a Franka on a wing and DROID's cameras."
 
 [[group]]
-items = ["SO-101: cube in a drawer", "SO-101: take the screwdriver out of its box", "SO-101: stack cubes", "SO-101: stack white bowls", "SO-101: stand a bottle up"]
+items = ["SO-101: take the screwdriver out of its box", "SO-101: stack white bowls", "SO-101: stand a bottle up"]
 needs = ["flat-top"]
 reset = ["self"]
 why = "They need the flat top, with the small SO-101 arm on it."
 
 [[group]]
-items = ["G1: fold a towel", "G1: hang up keys"]
+items = ["SO-101: stack cubes"]
 needs = ["flat-top"]
 reset = ["self"]
+better = { change = "belts-small", grade = "A" }
+why = "They need the flat top, with the small SO-101 arm on it."
+
+[[group]]
+items = ["SO-101: cube in a drawer"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
+why = "They need the flat top, with the small SO-101 arm on it."
+
+[[group]]
+items = ["G1: fold a towel"]
+needs = ["flat-top"]
+reset = ["self"]
+start = "Cloth and cables never lie the same way twice, so two trials don't start alike."
+why = "A humanoid stands at the table's long side."
+
+[[group]]
+items = ["G1: hang up keys"]
+needs = ["flat-top"]
+reset = ["self"]
+fixture = true
 why = "A humanoid stands at the table's long side."
 
 [[group]]
 items = ["G1: put a plate into a rack"]
 needs = ["flat-top"]
 reset = ["confederate"]
+fixture = true
 why = "The turntable can swap a full rack for an empty one, if the rack and its plates are small."
 
 [[group]]
 items = ["G1: load a washing machine"]
 needs = ["stand-in"]
 reset = ["self"]
+start = "Cloth and cables never lie the same way twice, so two trials don't start alike."
 why = "The real machine is too big. A small model with a round door keeps the motion."
 
 [[group]]
