@@ -122,6 +122,29 @@ The gains are the model's own, so the arm gives way by 1 to 2 mm under a load. T
 
 To use another arm, describe it with `mobius_sim.Robot`: its MuJoCo file, its joints, its gripper, its cameras and where it stands.
 
+## Two arms, in ABC's layout
+
+`TwoArmEnv` runs the same trials with two YAMs, one on each side of the middle. Its numbers follow [ABC](https://abc.bot)'s simulator and policies,
+so an ABC policy can drive it and its demonstrations can fine-tune one.
+
+```python
+env = gym.make("mobius/fmb-insertion-two-arms-v0")                       # also drop-through-two-arms-v0 and maze-two-arms-v0
+abc_env = mobius_sim.AbcObservation(env)                                   # observations as ABC's simulator gives them
+```
+
+| | |
+|---|---|
+| Action and `agent_pos` | `[left joint 1-6, left gripper, right joint 1-6, right gripper]`, 30 times a second |
+| Grippers | From 0 (closed) to 1 (open), as in ABC. The one-arm environment counts the other way. |
+| `pixels` | `top`, `left` and `right`: the top camera and the two wrist cameras, with ABC's names |
+| `AbcObservation` | `state`, `images` as (3, H, W), `prompt`, `masks` and `camera_timestamps` |
+| Spacing | Each base stands 150 mm from the middle, as in [our setup](../experiments/two-yam-arms/experiment.toml). `spacing=mobius_sim.env.ABC_SPACING` stands them 310 mm out, as in ABC. |
+
+ABC's arm model is the same I2RT model as ours, with the same links and the same joint zeros. Its wrist camera sits a little differently on the wrist.
+
+Either arm may do the task. The scripted arm drives the left one, which stands on belt A's side. `env.both(action)` turns its one-arm action into
+the 14 numbers. At our spacing it finished all 18 trials in a check, 6 on each plate. Its plans don't suit ABC's spacing yet.
+
 ## Work on the simulation
 
 ```sh

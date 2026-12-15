@@ -7,12 +7,15 @@
 import gymnasium as gym
 
 from .cell import SimCell
-from .env import InsertionEnv
+from .env import AbcObservation, InsertionEnv, TwoArmEnv
 from .robots import Robot, yam
 from .scoring import OUTCOMES, Judge
 
-__all__ = ["InsertionEnv", "Judge", "OUTCOMES", "Robot", "SimCell", "yam"]
+__all__ = ["AbcObservation", "InsertionEnv", "Judge", "OUTCOMES", "Robot", "SimCell", "TwoArmEnv", "yam"]
 
 gym.register("mobius/fmb-insertion-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="fmb-quadrant"))
 gym.register("mobius/drop-through-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="shapes-quadrant"))
 gym.register("mobius/maze-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="maze-quadrant"))
+gym.register("mobius/fmb-insertion-two-arms-v0", entry_point="mobius_sim.env:TwoArmEnv", kwargs=dict(plate="fmb-quadrant"))
+gym.register("mobius/drop-through-two-arms-v0", entry_point="mobius_sim.env:TwoArmEnv", kwargs=dict(plate="shapes-quadrant"))
+gym.register("mobius/maze-two-arms-v0", entry_point="mobius_sim.env:TwoArmEnv", kwargs=dict(plate="maze-quadrant"))

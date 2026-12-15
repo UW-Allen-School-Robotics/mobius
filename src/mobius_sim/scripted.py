@@ -49,7 +49,7 @@ class ScriptedInsert:
     def solve(self, tip, frame, q0, tries=8):
         """The joints that put the fingertips at tip with the tool's axes along frame, by damped least squares. Returns (joints, error)."""
         e, m, d = self.env, self.env.m, self.scratch
-        site, dof = m.site(f"robot/{e.robot.tool}").id, m.jnt_dofadr[e.joint_ids]
+        site, dof = m.site(f"{e.prefix}{e.robot.tool}").id, m.jnt_dofadr[e.joint_ids]
         lo, hi = m.jnt_range[e.joint_ids].T
         past, best = e.robot.extra["tip_past_tool"], (None, 1e9)
         jp, jr, rng = np.zeros((3, m.nv)), np.zeros((3, m.nv)), np.random.default_rng(0)
@@ -196,7 +196,7 @@ class ScriptedInsert:
                 d.qpos[e.padr:e.padr + 7] = [*place[:3, 3], *quat]
             mujoco.mj_fwdPosition(m, d)
             for c in d.contact[:d.ncon]:
-                arm, part = e.robot_geoms[c.geom], m.geom_bodyid[c.geom] == e.part
+                arm, part = e.arm_geoms[c.geom], m.geom_bodyid[c.geom] == e.part
                 if arm.any() and not arm.all() and not part.any():
                     return False
                 if held is not None and part.any() and not arm.any() and i > 1:              # the peg starts on the belt
@@ -213,7 +213,7 @@ class ScriptedInsert:
         d.qpos[:] = e.d.qpos
         d.qpos[e.qadr] = q
         mujoco.mj_kinematics(e.m, d)
-        s = e.m.site(f"robot/{e.robot.tool}").id
+        s = e.m.site(f"{e.prefix}{e.robot.tool}").id
         r = d.site_xmat[s].reshape(3, 3).copy()
         return pose(d.site_xpos[s] + e.robot.extra["tip_past_tool"] * r[:, 2], r)
 
