@@ -113,7 +113,7 @@
       spin.setAttribute("transform", `rotate(${(90 * (n % 4 + go)).toFixed(2)})`);
       quads.forEach((q, i) => q.classList.toggle("live", u < HOLD && i === k));
       for (const s of sweeps) s.setAttribute("opacity", u > HOLD ? 1 : 0);
-      if (said !== k) { said = k; say(TASKS[k]); }
+      if (said !== k) { said = k; say(k); }
       const home = [0, 330], hole = [0, 154], inn = ease(w / .25), drop = clamp((w - .62) / .14), out = ease((w - .8) / .2);
       let p = mix(home, hole, inn), turn = 0;
       if (TASKS[k][0] === "screw") turn = 270 * ease((w - .25) / .37);
@@ -145,14 +145,13 @@
       on.setAttribute("opacity", u > .95 ? 1 - over : ease((u - .38) / .08));
       at(key, [100 + 34 * lift, -64 * lift], 540 * lift, 1 + .25 * lift);
       const s = u < .18 ? 0 : u < .42 ? 1 : u < .64 ? 2 : 3;
-      if (s !== said) { said = s; say(["Undo one thumbscrew", "Take the quadrant off", "Slide yours in", "Tighten the thumbscrew"][s]); }
+      if (s !== said) { said = s; say(s); }
     };
   }
 
   // ---- run only what is on screen, and hold still for people who ask for less motion --------------------------
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const label = (id) => (x) => { const el = document.getElementById(id); el.innerHTML = Array.isArray(x) ? `<b>${x[1]}</b> ${x[2]}` : `<b>${x}</b>`; };
-  const shows = [["sk-loop", (s) => loop(s), 15.9], ["sk-turn", (s) => turning(s, label("sk-turn-say")), 1.6], ["sk-swap", (s) => swap(s, label("sk-swap-say")), 2.6]].map(([id, make, pose]) => {
+  const shows = [["sk-loop", (s) => loop(s), 15.9], ["sk-turn", (s) => turning(s, caption($("#sk-turn-say"), TASKS.map((x) => `<b>${x[1]}</b> ${x[2]}`))), 1.6], ["sk-swap", (s) => swap(s, caption($("#sk-swap-say"), ["Undo one thumbscrew", "Take the quadrant off", "Slide yours in", "Tighten the thumbscrew"].map((x) => `<b>${x}</b>`))), 2.6]].filter(([id]) => document.getElementById(id)).map(([id, make, pose]) => {
     const svg = document.getElementById(id), draw = make(svg), me = { draw, t: pose, on: false };
     draw(pose);
     new IntersectionObserver(([e]) => { me.on = e.isIntersecting; }, { rootMargin: "60px" }).observe(svg);

@@ -1,0 +1,34 @@
+name = "BusyBox"
+kind = "Buttons, switches, sliders, wires and a knob, on a real box"
+by = "Microsoft Research"
+link = "https://microsoft.github.io/BusyBox"
+unit = ["task", "tasks"]
+order = 15
+graded = "2026-12-15"
+how = "published"
+counted = "The eight kinds of instruction in the paper"
+basis = "The box is made of 100 mm tiles, and one or two of them fit on a plate."
+
+[[group]]
+items = ["Push a button", "Move a slider", "Turn the knob", "Flip a switch"]
+needs = []
+reset = ["digital"]
+why = "The box reads its own controls. The next trial asks for another setting, so nobody has to put them back."
+
+[[group]]
+items = ["Pull a wire out", "Plug a wire in"]
+needs = []
+reset = ["digital"]
+why = "The two tasks take turns, and each one sets up the other."
+
+[[group]]
+items = ["Move the arms"]
+needs = []
+reset = ["digital"]
+why = "Nothing on the box changes."
+
+[[group]]
+items = ["Move the box"]
+needs = ["flat-top"]
+reset = ["digital"]
+why = "The whole box slides on a table, and the next trial asks for another place."

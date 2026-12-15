@@ -1,0 +1,32 @@
+name = "NIST Assembly Task Board 1"
+kind = "Small-parts assembly, on a real board"
+by = "NIST"
+link = "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly"
+unit = ["task", "tasks"]
+order = 12
+graded = "2026-12-15"
+how = "published"
+counted = "The 20 parts on NIST's score sheet"
+basis = "We took the parts from NIST's own score sheet. A plate would hold a few of them at a time and not NIST's whole board, so the scores wouldn't compare directly."
+
+[[group]]
+items = ["Small gear", "Medium gear", "Large gear"]
+needs = []
+reset = ["self"]
+why = "The gears go on their shafts. The robot takes them off again, and NIST scores that too."
+
+[[group]]
+items = ["M4 nut", "M8 nut", "M12 nut", "M16 nut"]
+needs = []
+reset = ["self"]
+why = "The robot threads each nut on and then takes it off."
+
+[[group]]
+items = ["BNC connector", "Waterproof connector", "DSUB connector", "USB connector", "RJ45 connector"]
+needs = []
+reset = ["self"]
+why = "The robot plugs each one in and then pulls it out."
+
+[[group]]
+items = ["4 mm rod", "8 mm rod", "12 mm rod", "16 mm rod", "4 × 4 mm bar", "8 × 7 mm bar", "12 × 8 mm bar", "16 × 10 mm bar"]
+open = "The score sheet lists the bars as 300 mm long and gives no length for the rods. Pegs up to about 60 mm would run on the standard machine."

@@ -1,0 +1,62 @@
+name = "RoboCasa"
+kind = "Simulated kitchen and object set"
+by = "The RoboCasa authors"
+link = "https://github.com/robocasa/robocasa"
+unit = ["object type", "object types"]
+order = 9
+graded = "2026-12-15"
+how = "measured"
+counted = "The 131 object types in RoboCasa's two public packs"
+basis = "We measured 1,566 models, every one in the packs that RoboCasa's own list names, and used the middle size of each type. RoboCasa lists 67 more types that it hasn't released."
+
+[[group]]
+items = ["Ice cube", "Sugar cube"]
+needs = []
+reset = ["recycled"]
+why = "They fit the standard chute."
+
+[[group]]
+items = ["Marshmallow"]
+needs = ["roll-tray"]
+reset = ["recycled"]
+why = "It fits the standard chute. Round parts may roll on the slope, so we'll watch them when the first four-belt loop runs."
+
+[[group]]
+items = ["Cookie dough ball", "Egg", "Kiwi", "Lemon", "Tangerine", "Tomato"]
+needs = ["wide-chutes", "roll-tray"]
+reset = ["recycled"]
+why = "They are about 60 mm across or less, so they fit the belts' corners. Round parts may roll on the slope, so we'll watch them when the first four-belt loop runs."
+
+[[group]]
+items = ["Aluminum foil", "Bagel", "Bagged food", "Baguette", "Banana", "Beer", "Bottled drink", "Bottled water", "Boxed food", "Bread", "Broccoli", "Candle", "Carrot", "Cereal", "Cheese grater", "Chips", "Cinnamon", "Corn", "Cucumber", "Cup", "Digital scale", "Dish brush", "Donut", "Eggplant", "Fish", "Fork", "Glass cup", "Hot dog", "Hotdog bun", "Ice cube tray", "Juice", "Kebab skewer", "Ketchup", "Ladle", "Mayonnaise", "Measuring cup", "Milk", "Mug", "Mustard", "Oil and vinegar bottle", "Oven tray", "Paprika", "Peeler", "Pizza", "Pizza cutter", "Plate", "Rolling pin", "Sandwich bread", "Soap dispenser", "Spatula", "Spoon", "Spray", "Steak", "Strainer", "Straw", "Syrup bottle", "Tongs", "Tupperware", "Turkey slice", "Waffle", "Water bottle", "Whisk", "Wine", "Wooden spoon"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They are too big for every chute, so they stay on the top and the robot puts them back."
+
+[[group]]
+items = ["Flour bag", "Honey bottle", "Jar", "Lettuce", "Pancake", "Reamer"]
+needs = ["stand-in"]
+reset = ["recycled"]
+why = "They are wider than the gripper opens, and they have no rim or handle to hold. A small copy can ride the belts."
+
+[[group]]
+items = ["Chocolate", "Cutting board", "Knife", "Pickle slice", "Placemat", "Scissors", "Tomato slice"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "They lie too flat for a gripper to lift off a table."
+
+[[group]]
+items = ["Bar", "Bar soap", "Boxed drink", "Can", "Cheese", "Chicken drumstick", "Coffee cup", "Cream cheese stick", "Croissant", "Lemon wedge", "Pear", "Potato", "Salt and pepper shaker", "Shaker", "Shrimp", "Sponge", "Sweet potato", "Turmeric"]
+open = "They are slim enough for the wide chutes, but 93 to 140 mm long. In simulation the belts carried most narrow blocks up to 120 mm, and none at 140 mm."
+
+[[group]]
+items = ["Bowl", "Colander", "Pot", "Pan", "Saucepan", "Pitcher", "Jug", "Teapot", "Blender jug", "Tray", "Basket"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They are wide, but the fingers can close on a rim or a handle. The robot puts them back."
+
+[[group]]
+items = ["Jam", "Mushroom", "Yogurt", "Cupcake", "Cake", "Avocado", "Bell pepper", "Canned food", "Garlic", "Lime", "Mango", "Onion", "Squash", "Apple", "Orange", "Peach"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They are more than 60 mm across, so they can jam at the belts' corners. They stay on the top, and the robot puts them back."

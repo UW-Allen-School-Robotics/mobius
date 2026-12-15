@@ -1,0 +1,22 @@
+<!--
+title: Can MÖBIUS run it?
+about: How much MÖBIUS has to change to run other people's policies, datasets and objects.
+scripts: report-cards.js
+-->
+  <section class="panel" id="published" aria-labelledby="pub-h">
+    <header class="sechead">
+      <h1 id="pub-h">Can MÖBIUS run it?</h1>
+      <p class="muted">A new policy or dataset comes with its own table, objects and tasks. Each report card says how much MÖBIUS has to change to run them, and
+        how the scene would return to its start. The grades are estimates from sizes and scenes. Open a row to see every task. A task gets a mark once a robot has done it, in simulation or for real.</p>
+    </header>
+    <div class="rskey" id="levels"></div>
+    <div id="cards-list" class="rcards"></div>
+    <h2 class="subhead">What each change unlocks</h2>
+    <p class="muted">Some changes open up many tasks at once. Each number counts the tasks or objects that need that change. Some need two.</p>
+    <div class="tablewrap" id="changes-table"></div>
+    <h2 class="subhead">Five ways a scene returns to its start</h2>
+    <p class="muted">They run from the cheapest to the dearest. Our own tasks aim to reset without a person. MÖBIUS also runs experiments that need one, and the log counts
+      those resets.</p>
+    <dl class="rways" id="reset-ways"></dl>
+    <p class="next">Is yours missing? <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/report-cards.md" rel="noopener">Grade it yourself</a>, and open a pull request with the card.</p>
+  </section>

@@ -1,0 +1,43 @@
+<!--
+title: Add your own plate
+about: Design a task plate that fits every MÖBIUS, starting from a blank.
+scripts: 
+-->
+  <section class="panel" id="design" aria-labelledby="des-h">
+    <header class="sechead">
+      <h1 id="des-h">Add your own plate</h1>
+      <p class="muted">Start from a blank that already fits the turntable. You design only the part that your robot touches.</p>
+    </header>
+    <div class="split">
+      <div>
+        <img class="shot" src="img/blanks.webp" width="1000" height="625" loading="lazy" alt="One quadrant lifts off the turntable.">
+      </div>
+      <div style="display:grid;gap:14px">
+        <ol class="steps">
+          <li>Download a blank and open it in your CAD software.</li>
+          <li>Cut your task into it. Keep to the sizes in the table.</li>
+          <li><a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/CONTRIBUTING.md" rel="noopener">Run the fit check.</a> It tells you what to change if the plate does not fit.</li>
+          <li>Print it, hook it under the middle of the turntable and tighten one thumbscrew.</li>
+          <li>Open a pull request with your plate, so other labs can run it.</li>
+        </ol>
+        <div class="files">
+          <a class="file" href="files/blank-quadrant.step" download><b>Blank quadrant</b><small>STEP, for one task</small></a>
+          <a class="file" href="files/blank-deck.step" download><b>Blank deck</b><small>STEP, the whole circle in one piece</small></a>
+        </div>
+      </div>
+    </div>
+    <h3 class="subhead">The plate standard</h3>
+    <div class="tablewrap"><table class="spec">
+      <thead><tr><th>What</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>Outline</td><td>A quarter of a 390 mm circle, 10 mm thick</td></tr>
+        <tr><td>Hole positions</td><td>154 mm from the centre, at +48, 0 and −48 mm across</td></tr>
+        <tr><td>Chute opening</td><td>44 mm wide under the holes</td></tr>
+        <tr><td>Longest part</td><td>60 mm</td></tr>
+        <tr><td>Space above</td><td>100 mm high, from 120 mm out to the edge, and 115 mm for a loose tool</td></tr>
+        <tr><td>Space below</td><td>14 mm at the 0 and −48 mm holes, and none anywhere else</td></tr>
+        <tr><td>Flat ring</td><td>A flat underside from 188 mm out to the edge</td></tr>
+        <tr><td>Fixings</td><td>Two 6 mm pins and one M5 thumbscrew, already in the blanks</td></tr>
+      </tbody>
+    </table></div>
+  </section>

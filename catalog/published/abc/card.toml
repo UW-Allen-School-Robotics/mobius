@@ -1,0 +1,90 @@
+name = "ABC"
+kind = "Policy, dataset and simulator"
+by = "UC Berkeley, MIT, Amazon FAR, XDOF and CMU"
+link = "https://abc.bot/"
+unit = ["task", "tasks"]
+order = 1
+graded = "2026-12-15"
+how = "published"
+counted = "20 scenes from ABC's simulator. Jenga and the sorting toy are scenes with no published task, and the rest are tasks"
+basis = "We compared each scene's objects and fixtures with what the machine can hold. The mugs, plates, blocks, markers, LEGO, nuts and bolts are typical sizes, and we haven't measured ABC's own."
+
+[[group]]
+items = ["Put plastic bottles in a bin"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The bottles are up to 169 mm long, too long to get round the belts' corners. The robot takes them out of the bin again with a script, or a second robot does it behind the turntable."
+
+[[group]]
+items = ["Sweep paper scraps off the table"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "It needs a flat table, and something has to scatter the paper again."
+
+[[group]]
+items = ["Turn a mug right side up", "Hang a mug on a rack"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The robot can put the mug back with a script."
+
+[[group]]
+items = ["Chess"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The board is 464 mm across, wider than a plate."
+
+[[group]]
+items = ["Put markers in a drawer"]
+open = "A marker is 140 mm long, longer than any part we have tried in a chute, and it rolls."
+
+[[group]]
+items = ["Put one object beside another", "Pick an object out of clutter"]
+open = "It depends on which household objects the task uses."
+
+[[group]]
+items = ["Search through drawers"]
+needs = ["flat-top"]
+reset = ["driven"]
+why = "The cabinet is 228 × 309 mm, bigger than a plate. A motor shuts its drawers."
+
+[[group]]
+items = ["Sort LEGO bricks"]
+needs = ["flat-top"]
+reset = ["recycled"]
+why = "Three bins of about 140 mm don't fit on one plate. Smaller bins with floors that open might."
+
+[[group]]
+items = ["Pour beads", "Balance a ball on a tray"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "The ball rolls away and the beads spill."
+
+[[group]]
+items = ["Pick from a conveyor"]
+open = "It draws from 27 kinds of food. Going by RoboCasa's sizes, 12 fit the wide chutes, 9 are too big, and 6 are longer than any part we have tried."
+
+[[group]]
+items = ["Fill a sorting toy"]
+open = "Its cylinders fit the standard chute. Nobody has measured the toy."
+
+[[group]]
+items = ["Load plates into a dish rack"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small."
+
+[[group]]
+items = ["Build a wood block tower", "Spell with letter blocks"]
+open = "The belts carry blocks up to 60 mm on a side. ABC's are about 50 to 80 mm, and nobody has measured them."
+
+[[group]]
+items = ["Jenga"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The tower needs a table. The robot rebuilds it with a long script."
+
+[[group]]
+items = ["Count objects into a box", "Sort nuts and bolts"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The box is 252 × 316 mm and the bins are 174 × 200 mm, bigger than a plate. The robot empties them again."

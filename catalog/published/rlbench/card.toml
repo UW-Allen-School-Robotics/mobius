@@ -1,0 +1,110 @@
+name = "RLBench"
+kind = "Simulated tasks for one arm"
+by = "The RLBench authors"
+link = "https://github.com/stepjam/RLBench"
+unit = ["task", "tasks"]
+order = 8
+graded = "2026-12-15"
+how = "names"
+counted = "All 106 tasks in the repository"
+basis = "We graded these from the tasks' names and typical sizes. Their models are binary files that we haven't opened."
+
+[[group]]
+items = ["Press switch", "Push button", "Push buttons", "Lamp on", "Lamp off"]
+needs = []
+reset = ["digital"]
+why = "The machine clears the press and picks the next target."
+
+[[group]]
+items = ["Turn tap", "Change clock"]
+needs = []
+reset = ["driven"]
+why = "A motor turns the knob back to a new start."
+
+[[group]]
+items = ["Insert onto square peg", "Pick and lift", "Pick and lift small", "Lift numbered block", "Slide block to target"]
+needs = []
+reset = ["self"]
+why = "The parts are small enough for a plate, and the robot puts them back."
+
+[[group]]
+items = ["Place shape in shape sorter"]
+needs = ["wide-chutes"]
+reset = ["recycled"]
+why = "The shapes drop through the sorter and ride back, if they are 60 mm or less on a side."
+
+[[group]]
+items = ["Stack blocks", "Block pyramid"]
+needs = ["wide-chutes"]
+reset = ["recycled"]
+why = "A plate tips the blocks into a chute. The belts carry blocks up to 60 mm on a side."
+
+[[group]]
+items = ["Open drawer", "Close drawer", "Put item in drawer", "Take item out of drawer", "Open microwave", "Close microwave"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+why = "A motor or a spring moves the drawer or the door, and the robot puts the item back."
+
+[[group]]
+items = ["Basketball in hoop", "Hockey", "Hit ball with queue"]
+needs = ["flat-top", "roll-tray"]
+reset = ["confederate"]
+why = "The ball rolls away, and something has to bring it back."
+
+[[group]]
+items = ["Sweep to dustpan", "Wipe desk"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "Something has to make the mess again."
+
+[[group]]
+items = ["Beat the buzz", "Change channel", "TV on", "Close box", "Open box", "Close laptop lid", "Empty container", "Hang frame on hanger", "Take frame off hanger", "Move hanger", "Place hanger on rack", "Close jar", "Open jar", "Open wine bottle", "Phone on base", "Pick up cup", "Place cups", "Remove cups", "Stack cups", "Play jenga", "Put knife in knife block", "Put knife on chopping board", "Put money in safe", "Take money out safe", "Put rubbish in bin", "Put toilet roll on stand", "Take toilet roll off stand", "Reach and drag", "Scoop with spatula", "Set the table", "Setup checkers", "Setup chess", "Solve puzzle", "Stack wine", "Straighten rope", "Take lid off saucepan", "Take off weighing scales", "Weighing scales"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table, and the robot puts everything back with a script."
+
+[[group]]
+items = ["Open door", "Close door", "Open window", "Open fridge", "Close fridge", "Put bottle in fridge", "Get ice from fridge", "Open oven", "Put tray in oven", "Take tray out of oven", "Open washing machine", "Empty dishwasher", "Open grill", "Close grill", "Meat on grill", "Meat off grill", "Toilet seat up", "Toilet seat down", "Slide cabinet open", "Slide cabinet open and place cups", "Put groceries in cupboard", "Put all groceries in cupboard", "Take cup out from cabinet", "Put books on bookshelf", "Put shoes in box", "Take shoes out of box", "Put umbrella in umbrella stand", "Take umbrella out of umbrella stand", "Stack chairs"]
+needs = ["stand-in"]
+reset = ["driven", "self"]
+why = "The real door, appliance or furniture is too big. A small model on a plate keeps the motion, and a motor can shut it."
+
+[[group]]
+items = ["Pour from cup to cup", "Water plants"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "What the robot pours has to be put back."
+
+[[group]]
+items = ["Put plate in colored dish rack", "Take plate off colored dish rack"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The rack stands on the table. For a turntable that swaps a full rack for an empty one, the rack and its plates have to be small."
+
+[[group]]
+items = ["Light bulb in", "Light bulb out"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "A bulb in its holder stands taller than a plate allows, and the task also needs a lamp."
+
+[[group]]
+items = ["Screw nail"]
+open = "It uses a full-size screwdriver, and we haven't measured it. A loose tool on a plate can stand 115 mm tall."
+
+[[group]]
+items = ["Reach target"]
+needs = []
+reset = ["digital"]
+why = "The real target floats at a random place in the air. A plate can only offer fixed points to touch."
+
+[[group]]
+items = ["Turn oven on"]
+needs = []
+reset = ["driven"]
+why = "Only the oven's knob stands on the plate, at full size. A motor turns it back to a new start."
+
+[[group]]
+items = ["Insert USB in computer", "Take USB out of computer", "Plug charger in power supply", "Unplug charger"]
+needs = []
+reset = ["self"]
+why = "Only the socket stands on the plate, at full size, without the computer or the wall. The robot puts the plug back."

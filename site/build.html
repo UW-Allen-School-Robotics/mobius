@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Written by build.py from pages/build.html. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build it · MÖBIUS</title>
+<meta name="description" content="The parts, the 3D model, the cables and the touchscreen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html" aria-current="page">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+</nav>
+
+<main class="page">
+  <section class="panel" id="build" aria-labelledby="build-h">
+    <header class="sechead">
+      <h1 id="build-h">Build it</h1>
+      <p class="muted">These are the main parts for one MÖBIUS with a robot on one side. The list leaves out your robot and its wing, which bolts to the table's side. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/wing-standard.md" rel="noopener">The wing standard</a> says how to design one.</p>
+    </header>
+    <div class="cad" id="cad" data-src="https://mycs440.autodesk360.com/shares/public/SH0b002QT4f665d759cf9a652e9e8c5c6091?mode=embed" data-touch="https://web.fusion.autodesk.com/g/shares/mycs440/SH0b002QT4f665d759cf9a652e9e8c5c6091?region=US">
+      <img class="shot wide" src="img/loop.webp" width="1000" height="625" loading="lazy" alt="MÖBIUS without a robot. Four belts form a square around the turntable, and the camera post stands in the middle.">
+      <button class="chip big" type="button">Open the live 3D model</button>
+    </div>
+    <p class="fine">The model is our newest saved version in Autodesk Fusion. It loads from Autodesk's site, which sets its own cookies.
+      <a href="https://a360.co/4BykogU" rel="noopener">Open it in its own tab</a></p>
+    <div class="kit" id="kit"></div>
+    <p class="fine">You also need M4 screws, threaded inserts and wood screws. The printed parts and the assembly steps will
+      join this page after the first build.</p>
+    <h3 class="subhead">Guides</h3>
+    <div class="guides">
+      <a class="file" href="wiring.html"><b>Make the cables</b><small>All 41 cables, drawn wire by wire. Nobody has made one yet.</small></a>
+      <a class="file" href="screen.html"><b>Try the touchscreen</b><small>A working design with made-up data</small></a>
+      <a class="file" href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/api.md" rel="noopener"><b>Read the API</b><small>A draft. The controller's software doesn't exist yet.</small></a>
+    </div>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js"></script>
+<script src="js/common.js"></script>
+<script src="js/build.js"></script>
+</body>
+</html>

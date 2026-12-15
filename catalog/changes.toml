@@ -1,0 +1,94 @@
+# What MÖBIUS may have to change to run somebody else's task. A report card in catalog/published names the changes that each task needs,
+# and build.py works out its level from them. The levels run from easy to hard, and a task takes the hardest one that its changes reach.
+
+[[level]]
+id = "as-is"
+name = "As it is"
+summary = "The standard machine runs it. It may need its own printed plate."
+
+[[level]]
+id = "small"
+name = "Small change"
+summary = "It needs an option that bolts on, and nothing else moves."
+
+[[level]]
+id = "flat-top"
+name = "Flat top"
+summary = "It needs a table. The flat top covers the belts, and any robot can work on it."
+
+[[level]]
+id = "stand-in"
+name = "Stand-in object"
+summary = "The real object is too big, so a smaller copy takes its place. A trained policy may not recognise it."
+
+[[level]]
+id = "rework"
+name = "Major work"
+summary = "It needs a new kind of hardware."
+
+[[level]]
+id = "open"
+name = "Not settled"
+summary = "One test or one measurement decides where it belongs."
+
+[[change]]
+id = "wide-chutes"
+name = "Wide chutes"
+level = "small"
+summary = "A wider front chute and two side chutes. They pass parts up to 75 × 75 × 92 mm, and the standard chute passes 40 × 40 × 60 mm. To ride the belts all the way round, a block has to be 60 mm or less on a side."
+state = "In CAD"
+
+[[change]]
+id = "roll-tray"
+name = "A hold for round parts"
+level = "small"
+summary = "A tray, a collar or low ridges on the belt, in case round parts roll on the slope. The first four-belt loop will show whether they need it."
+state = "To test on the loop"
+
+[[change]]
+id = "flat-top"
+name = "The flat top"
+level = "flat-top"
+summary = "A flat top covers the belts, and a hatch lets the robot lift a part up from below. A policy trained somewhere else may also want that place's look, such as the white walls and arm places of I2RT's YAM cell, or DROID's cameras."
+state = "In CAD"
+
+[[change]]
+id = "stand-in"
+name = "A smaller copy of the object"
+level = "stand-in"
+summary = "Small plates, pots and bowls that a gripper can hold and the machine can carry."
+state = "An idea"
+
+[[change]]
+id = "new-hardware"
+name = "New hardware"
+level = "rework"
+summary = "A way to handle beads, loose balls or things too flat for a gripper to lift."
+state = "An idea"
+
+# How a scene returns to its start, from the cheapest to the dearest.
+
+[[reset]]
+id = "digital"
+name = "Digital"
+summary = "The machine clears a button or a counter and sets a new goal. Nothing moves."
+
+[[reset]]
+id = "driven"
+name = "Driven"
+summary = "A motor or a spring moves the task back, such as a dial or a drawer."
+
+[[reset]]
+id = "recycled"
+name = "Recycled"
+summary = "The part falls through the task and rides the belts back to the robot."
+
+[[reset]]
+id = "self"
+name = "Self"
+summary = "Your robot runs a script between trials and puts the scene back."
+
+[[reset]]
+id = "confederate"
+name = "Confederate"
+summary = "A second robot, or a person, puts the scene back while your robot works on the next trial."

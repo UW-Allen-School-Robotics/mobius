@@ -1,0 +1,16 @@
+name = "Mechanical Search"
+kind = "Finding an object in a heap, simulated and real"
+by = "UC Berkeley and Stanford"
+link = "https://ai.stanford.edu/mech-search/multistep"
+unit = ["task", "tasks"]
+order = 16
+graded = "2026-12-15"
+how = "names"
+counted = "The three heap sizes in the paper"
+basis = "The paper gives no sizes for its 75 household objects or its bin, so we used typical ones."
+
+[[group]]
+items = ["A heap of 10 objects", "A heap of 15 objects", "A heap of 20 objects"]
+needs = ["flat-top"]
+reset = ["confederate"]
+why = "The bin needs a table, and something has to pour the objects into a new heap. Our own search tasks use smaller objects that ride the belts."

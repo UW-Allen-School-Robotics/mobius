@@ -1,7 +1,7 @@
-"""Check the MÖBIUS catalog and write site/catalog.js.
+"""Check the MÖBIUS catalog, and write site/catalog.js and the site's pages.
 
     uv run --python 3.12 python build.py            # check, then write
-    uv run --python 3.12 python build.py --check    # fail when site/catalog.js is out of date
+    uv run --python 3.12 python build.py --check    # fail when site/catalog.js or a page is out of date
 
 It refuses an unknown lever, setting, task or object, an entry with no proof, a plate or an object that failed its check or changed after
 it, and a missing file. It also copies the plates' and objects' files into site/files, draws each setup,
@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import experiment  # noqa: E402
+import pages  # noqa: E402
+import published  # noqa: E402
 import score  # noqa: E402
 
 OUT = ROOT / "site" / "catalog.js"
@@ -222,6 +224,7 @@ def main():
             rows.append(row)
             maps[p.name] = experiment.plan(load(p / "experiment.toml"), json.loads((p / "experiment.lock").read_text())["test"])
     rows = score.places(rows)
+    cards = published.cards(ROOT / "catalog", ROOT / "results", bad)
     parts = load(ROOT / "parts.toml")["group"]
     for g in parts:
         for x in g["parts"]:
@@ -229,12 +232,15 @@ def main():
                 bad.append(f"parts.toml, {g['name']}: a part needs a name and a whole qty")
     if bad:
         sys.exit("\n".join(bad))
-    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, families=families, chains=chains, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts), ensure_ascii=False, indent=1) + ";\n"
+    text = "// Written by build.py. Edit the TOML files instead.\nconst CATALOG = " + json.dumps(dict(levels=LEVELS, licences=LICENCES, levers=levers, families=families, chains=chains, tasks=tasks, plates=plates, inserts=inserts, objects=objects, tools=tools, boards=boards, setups=setups, scores=rows, parts=parts, published=cards), ensure_ascii=False, indent=1) + ";\n"
+    written = {OUT: text} | {ROOT / "site" / p.name: pages.render(p) for p in sorted((ROOT / "pages").glob("*.html"))}
     if "--check" in sys.argv:
-        if not OUT.exists() or OUT.read_text() != text:
-            sys.exit("site/catalog.js is out of date. Run build.py.")
+        old = [f"site/{p.name}" for p, t in written.items() if not p.exists() or p.read_text() != t]
+        if old:
+            sys.exit(f"{', '.join(old)} {'is' if len(old) == 1 else 'are'} out of date. Run build.py.")
     else:
-        OUT.write_text(text)
+        for p, t in written.items():
+            p.write_text(t)
         for kind, items in (("plates", plates), ("inserts", inserts), ("objects", objects), ("tools", tools)):
             served = ROOT / "site" / "files" / kind
             shutil.rmtree(served, ignore_errors=True)
@@ -249,7 +255,7 @@ def main():
             (served / f"{k}.svg").write_text(svg)
         for s in setups:
             shutil.copy(ROOT / "experiments" / s["id"] / "experiment.toml", served / f"{s['id']}.toml")
-    print(f"{len(tasks)} tasks, {len(plates)} plates, {len(inserts)} inserts, {len(objects)} objects, {len(tools)} tools, {len(levers)} levers, {len(boards)} tests, {len(setups)} setups, {len(rows)} runs and {sum(len(g['parts']) for g in parts)} parts pass")
+    print(f"{len(tasks)} tasks, {len(plates)} plates, {len(inserts)} inserts, {len(objects)} objects, {len(tools)} tools, {len(levers)} levers, {len(boards)} tests, {len(setups)} setups, {len(rows)} runs, {len(cards['cards'])} report cards and {sum(len(g['parts']) for g in parts)} parts pass")
 
 
 if __name__ == "__main__":

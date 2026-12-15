@@ -1,0 +1,48 @@
+name = "DuoBench"
+kind = "Two-arm tasks, simulated and real"
+by = "University of Technology Nuremberg, KIT, Franka Robotics and TU Munich"
+link = "https://duobench.github.io/"
+unit = ["task", "tasks"]
+order = 13
+graded = "2026-12-15"
+how = "names"
+counted = "All 11 tasks"
+basis = "The pages give no sizes, so we used typical ones. We measured only the peg and its board, from the published files."
+
+[[group]]
+items = ["Transfer-Cube"]
+needs = ["wide-chutes"]
+reset = ["recycled"]
+why = "A cube of about 50 mm goes into a bowl. A bowl with an open floor sends it back to the belt."
+
+[[group]]
+items = ["Spring-Door"]
+needs = ["flat-top"]
+reset = ["driven", "self"]
+why = "The microwave stands on the table. A spring shuts its door, and the robot takes the box out again."
+
+[[group]]
+items = ["Bin-Sort", "Block-Balance", "Join-Blocks", "Transfer-Gate", "Carry-Pot"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "They need a table for the bowls, beams, blocks, gate and pot. The robot puts everything back."
+
+[[group]]
+items = ["Ball-Maze"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "The ball stays in its board, so the robot can tilt it back."
+
+[[group]]
+items = ["Pour-Marbles"]
+needs = ["new-hardware"]
+reset = ["confederate"]
+why = "The marbles spill and roll away."
+
+[[group]]
+items = ["Transfer-Reorient"]
+open = "The peg is 100 mm long, longer than any part we have tried in a chute. In simulation, most narrow blocks that long got round the belts."
+
+[[group]]
+items = ["Hinge-Chest"]
+open = "The authors don't give the chest's size. It has to fit on a plate and stand under 100 mm tall."
