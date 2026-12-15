@@ -18,7 +18,9 @@ from .scoring import SETTLE_S, Judge, takes
 UNDERSIDE = 0.284                                   # the plate's underside above the board
 BELT = dict(x=-0.254, y_in=0.2835, y_out=-0.1615, z_in=0.090, z_out=0.150, width=0.102)       # belt A: its rollers and its top
 START = dict(x=0.015, y=(0.090, 0.190))             # the peg starts this far either side of the belt's middle line, and between these two places along it
-OVERHEAD = dict(pos=[-0.045, 0, 1.0], fovy=41.0)    # the camera post's front lens. The angle is the Raspberry Pi Camera Module 3's.
+# The camera post's front lens, an Arducam B0495. Its 3.6 mm lens over 3.0 um pixels gives 1200 px, so the 1200 px tall picture spans
+# 2 * atan(600 / 1200) = 53.1 degrees. The datasheet says 66, which doesn't match its own lens and sensor.
+OVERHEAD = dict(pos=[-0.045, 0, 1.0], fovy=53.1)
 LIFTED = 0.030                                      # a held part this far above its start counts as picked
 FPS, SUBSTEPS = 30, 20                              # 1.67 ms of physics at a time: the models need 2 ms or less
 
