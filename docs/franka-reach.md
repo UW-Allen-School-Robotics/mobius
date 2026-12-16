@@ -9,9 +9,8 @@ runs it in about 5 minutes on an 18-core laptop.
 **A Robotiq 2F-85 with the ZED Mini mounted 40 mm up the wrist does every move from 329 of 360 base places.** That is DROID's gripper and camera.
 80 of those places stand level with the tabletop, where [the wing standard](wing-standard.md) puts a wing's top.
 
-**The base can stand on the robot's centre line, 600 to 800 mm from the loop's middle,** level with the tabletop. The first sketch of the Franka wing puts it at
-X = −600, Y = −50. The places beside that, at X = −600 with Y = −60 or 0, do every move. Moving the base 120 mm further out gives the joints about twice the room, with a median of 39° to their limits
-in place of 18° to 23°. It also puts more load on the wing.
+**The base can stand on the robot's centre line, 600 to 800 mm from the loop's middle,** level with the tabletop. The Franka wing puts it at
+X = −720, Y = 0. That gives the joints about twice the room of X = −600, with a median of 39° to their limits in place of 18°.
 
 **The stock Franka Hand also works, if the wing's top replaces the tabletop strip in front of the robot.** Then it does every move from 277 places.
 With the strip in place, no base place does every pick.

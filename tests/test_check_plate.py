@@ -107,3 +107,56 @@ def test_big_objects_fail(size, rule, tmp_path):
     f = tmp_path / "object.step"
     cq.exporters.export(cq.Workplane().box(*size), str(f))
     assert rule in [r["rule"] for r in check_object.check(f)[0] if not r["ok"]]
+
+
+WIDE = {k: c.one(c.solids(FILES / f"blank-{k}.step")) for k in c.WIDE}
+HOLE = c.box(-172, -100, -60, 60, -10, 60)
+
+
+@pytest.mark.parametrize("kind", c.WIDE)
+def test_a_wide_blank_with_a_hole_fits_the_open_hub(kind, tmp_path):
+    assert failed(WIDE[kind], kind, tmp_path) == ["A part can drop into the chute"]
+    assert failed(WIDE[kind].cut(HOLE), kind, tmp_path) == []
+    assert "It touches nothing on the open hub" in failed(WIDE[kind].cut(HOLE).translate(V(0, 0, -1)), kind, tmp_path)
+
+
+SPACE = "It stays inside its space"
+REACH = {                                                            # a fixture on a wide quadrant, and the rule that it breaks
+    "tall": (c.box(-192, -180, -30, 30, 9, 700), None),
+    "over the raised middle": (c.box(-98, -40, 20, 26, 30, 40).fuse(c.box(-98, -90, 20, 26, 9, 40)), None),
+    "too low over the raised middle": (c.box(-90, -40, -10, 10, 9, 24), "It touches nothing on the open hub"),
+    "into the camera post": (c.box(-90, -15, -5, 5, 30, 40).fuse(c.box(-95, -85, -5, 5, 9, 40)), "It touches nothing on the open hub"),
+    "over a neighbour": (c.box(-130, -100, 100, 170, 30, 40).fuse(c.box(-130, -124, 100, 110, 9, 40)), None),
+    "too low over a neighbour": (c.box(-130, -100, 100, 150, 15, 40).fuse(c.box(-130, -124, 100, 110, 9, 40)), SPACE),
+    "past the edge": (c.box(-300, -180, -30, 30, 20, 30).fuse(c.box(-190, -180, -30, 30, 9, 30)), None),
+    "too far past the edge": (c.box(-320, -180, -30, 30, 20, 30).fuse(c.box(-190, -180, -30, 30, 9, 30)), SPACE),
+    "too low past the edge": (c.box(-230, -180, -30, 30, 5, 30), SPACE),
+    "in the way of the stowed arms": (c.box(-300, -180, -30, 30, 130, 150).fuse(c.box(-190, -180, -30, 30, 9, 150)), SPACE),
+    "in the way of the belt pick": (c.box(-250, -150, 110, 130, 20, 30).fuse(c.box(-160, -150, 110, 130, 9, 30)), SPACE),
+    "over a thumbscrew": (c.box(-92, -82, 68, 80, 12, 20).fuse(c.box(-100, -82, 60, 70, 9, 20)), "A hand reaches every thumbscrew"),
+    "beside a thumbscrew": (c.box(-120, -100, 50, 62, 9, 60), None),
+    "high over a thumbscrew": (c.box(-110, -80, 55, 82, 60, 70).fuse(c.box(-110, -100, 50, 62, 9, 70)), None),
+    "a wall round a thumbscrew": (c.tube(12, 14, 9, 39).translate(V(-87, 74.2, 0)), "A hand reaches every thumbscrew"),
+    "in a thumbscrew's hole": (cq.Solid.makeCylinder(2.9, 10, V(-87, 74.2, 0)), "The plugs, the inner edge and the thumbscrew holes match the blank"),
+}
+
+
+@pytest.mark.parametrize("name", REACH)
+def test_how_far_a_wide_plate_may_reach(name, tmp_path):
+    part, rule = REACH[name]
+    got = failed(WIDE["wide-quadrant"].cut(HOLE).fuse(part), "wide-quadrant", tmp_path)
+    assert rule in got if rule else not [x for x in got if "print bed" not in x], got
+
+
+def test_a_wide_plate_keeps_its_plugs_and_its_ring(tmp_path):
+    plate = WIDE["wide-half"].cut(HOLE)
+    assert "The plugs, the inner edge and the thumbscrew holes match the blank" in failed(plate.cut(c.box(-95, -80, -30, 30, -1, 5)), "wide-half", tmp_path)
+    assert "The outer ring is flat underneath" in failed(plate.cut(c.box(-196, -186, -20, 20, -1, 4)), "wide-half", tmp_path)
+    assert failed(c.one(c.solids(PLATES / "shapes-quadrant" / "plate.step")).rotate(V(0, 0, 0), V(0, 0, 1), 180), "wide-quadrant", tmp_path) == ["It lies over the blank"]
+
+
+def test_a_plate_for_the_standard_machine_may_reach_lower(tmp_path):
+    f = tmp_path / "plate.step"
+    cq.exporters.export(cq.Workplane(obj=WIDE["wide-quadrant"].cut(HOLE).fuse(c.box(-230, -180, -30, 30, 5, 30))), str(f))
+    out = lambda machine: [r["rule"] for r in c.check(f, "wide-quadrant", machine=machine)[0] if not r["ok"] and "print bed" not in r["rule"]]
+    assert out(None) == [SPACE] and out("standard") == []

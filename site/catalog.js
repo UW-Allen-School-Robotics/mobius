@@ -3207,13 +3207,13 @@ const CATALOG = {
      "detail": "It runs from the camera down the post to the Raspberry Pi."
     },
     {
-     "qty": 8,
+     "qty": 10,
      "name": "Light beam",
-     "detail": "Adafruit 2167",
+     "detail": "Adafruit 2167. One after each belt, four in the front chute and one in each side chute.",
      "link": "https://www.adafruit.com/product/2167"
     },
     {
-     "qty": 2,
+     "qty": 3,
      "name": "M5Stack Unit NFC",
      "detail": "It reads each object's tag.",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558"
@@ -3249,7 +3249,7 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "M5Stack Unit 8Servos2-I2C",
-     "detail": "It drives the belts' controllers and the two servos.",
+     "detail": "It drives the belts' controllers and the servos.",
      "link": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C"
     },
     {
@@ -3265,9 +3265,9 @@ const CATALOG = {
      "link": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1"
     },
     {
-     "qty": 11,
+     "qty": 13,
      "name": "Grove cable",
-     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, two of 1 m and four of 2 m.",
+     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, one of 1 m and seven of 2 m. Two of them are cut.",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064"
     },
     {
@@ -3296,9 +3296,14 @@ const CATALOG = {
     },
     {
      "qty": 5,
-     "name": "Terminal strip",
-     "detail": "Phoenix Contact PTFIX 18X2,5",
-     "link": "https://www.phoenixcontact.com/us/products/3273308/pdf"
+     "name": "WAGO connector, ten levers",
+     "detail": "221-420, with a 221-549 carrier for each. They share out the power and the grounds.",
+     "link": "https://www.wago.com/us/wire-splicing-connectors/mounting-carrier-with-strain-relief/p/221-549"
+    },
+    {
+     "qty": 1,
+     "name": "DIN rail, 35 mm wide",
+     "detail": "240 mm long"
     },
     {
      "qty": 1,
@@ -3335,6 +3340,11 @@ const CATALOG = {
      "qty": 1,
      "name": "Covered chute",
      "detail": "PETG, in four pieces"
+    },
+    {
+     "qty": 2,
+     "name": "Side chute",
+     "detail": "PETG, in five pieces each"
     },
     {
      "qty": 4,
@@ -3536,84 +3546,11 @@ const CATALOG = {
     "group": [
      {
       "items": [
-       "Small gear",
-       "Medium gear"
-      ],
-      "needs": [],
-      "reset": [
-       "recycled"
-      ],
-      "fixture": true,
-      "why": "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back.",
-      "level": "as-is",
-      "dearest": "recycled",
-      "grade": "A"
-     },
-     {
-      "items": [
-       "Large gear"
-      ],
-      "needs": [],
-      "reset": [
-       "recycled"
-      ],
-      "why": "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back.",
-      "level": "as-is",
-      "dearest": "recycled",
-      "grade": "A"
-     },
-     {
-      "items": [
-       "M4 nut",
        "M8 nut",
        "M12 nut",
-       "M16 nut"
-      ],
-      "needs": [],
-      "reset": [
-       "recycled"
-      ],
-      "fixture": true,
-      "why": "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back.",
-      "level": "as-is",
-      "dearest": "recycled",
-      "grade": "A"
-     },
-     {
-      "items": [
-       "BNC connector",
-       "DSUB connector"
-      ],
-      "needs": [],
-      "reset": [
-       "recycled"
-      ],
-      "fixture": true,
-      "why": "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back.",
-      "level": "as-is",
-      "dearest": "recycled",
-      "grade": "A"
-     },
-     {
-      "items": [
-       "Waterproof connector"
-      ],
-      "needs": [],
-      "reset": [
-       "recycled"
-      ],
-      "fixture": true,
-      "why": "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back.",
-      "level": "as-is",
-      "dearest": "recycled",
-      "grade": "A"
-     },
-     {
-      "items": [
-       "4 mm rod",
-       "8 mm rod",
-       "12 mm rod",
-       "16 mm rod",
+       "M16 nut",
+       "DSUB connector",
+       "Waterproof connector",
        "4 × 4 mm bar",
        "8 × 7 mm bar",
        "12 × 8 mm bar",
@@ -3643,12 +3580,37 @@ const CATALOG = {
       "level": "as-is",
       "dearest": "self",
       "grade": "B"
+     },
+     {
+      "items": [
+       "Small gear",
+       "Medium gear",
+       "Large gear",
+       "4 mm rod",
+       "8 mm rod",
+       "12 mm rod",
+       "16 mm rod",
+       "BNC connector"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "A round part can roll on the sloped belts. A run on the four-belt loop decides it.",
+      "level": "open"
+     },
+     {
+      "items": [
+       "M4 nut"
+      ],
+      "needs": [],
+      "reset": [],
+      "why": "The nut is 3 mm thick and can stop at a corner. A run on the four-belt loop decides it.",
+      "level": "open"
      }
     ],
     "id": "nist-atb1",
     "grade": "A+",
     "letters": {
-     "A": 18,
+     "A": 9,
      "B": 2,
      "C": 0,
      "D": 0,
@@ -3660,7 +3622,7 @@ const CATALOG = {
     "total": 20,
     "counts": {
      "as-is": {
-      "likely": 20,
+      "likely": 11,
       "simulated": 0,
       "tested": 0
      },
@@ -3685,7 +3647,7 @@ const CATALOG = {
       "tested": 0
      },
      "open": {
-      "likely": 0,
+      "likely": 9,
       "simulated": 0,
       "tested": 0
      }
@@ -3693,7 +3655,7 @@ const CATALOG = {
     "resets": {
      "digital": 0,
      "driven": 0,
-     "recycled": 18,
+     "recycled": 9,
      "self": 2,
      "confederate": 0
     },
@@ -6070,6 +6032,38 @@ const CATALOG = {
       "grade": "D"
      }
     ],
+    "mark": [
+     {
+      "item": "Put plastic bottles in a bin",
+      "level": "simulated",
+      "environment": "A MuJoCo model of the flat top, in experiments/abc-bottles",
+      "policy": "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS",
+      "trials": 40,
+      "successes": 36,
+      "date": "2026-12-15",
+      "note": "The same policy finishes 18 of 20 trials in ABC's own simulator."
+     },
+     {
+      "item": "Turn a mug right side up",
+      "level": "simulated",
+      "environment": "ABC's own simulator, with MÖBIUS's flat top in place of ABC's table",
+      "policy": "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS",
+      "trials": 40,
+      "successes": 20,
+      "date": "2026-12-15",
+      "note": "ABC's own judge scored it. The same policy finishes 11 of 20 trials in ABC's own scene. The judge can pass a trial while a gripper still holds the last mug. After the gripper let go, 16 of the 20 still passed."
+     },
+     {
+      "item": "Load plates into a dish rack",
+      "level": "simulated",
+      "environment": "ABC's own simulator, with MÖBIUS's flat top in place of ABC's table",
+      "policy": "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS",
+      "trials": 40,
+      "successes": 23,
+      "date": "2026-12-15",
+      "note": "ABC's own judge scored it. The same policy finishes 13 of 20 trials in ABC's own scene. The judge passes a trial as soon as the gripper's fingers leave the last plate, before the plate settles. Two seconds after the arms were taken away, 17 of the 23 still passed."
+     }
+    ],
     "id": "abc",
     "grade": "C",
     "letters": {
@@ -6100,7 +6094,6 @@ const CATALOG = {
      }
     ],
     "after": "B",
-    "mark": [],
     "total": 20,
     "counts": {
      "as-is": {
@@ -6115,7 +6108,7 @@ const CATALOG = {
      },
      "flat-top": {
       "likely": 17,
-      "simulated": 0,
+      "simulated": 3,
       "tested": 0
      },
      "stand-in": {
@@ -8515,13 +8508,7 @@ const CATALOG = {
        "Egg",
        "Kiwi",
        "Tangerine",
-       "Tomato",
-       "Jam",
-       "Mushroom",
-       "Lime",
-       "Apple",
-       "Orange",
-       "Peach"
+       "Tomato"
       ],
       "needs": [
        "roll-tray"
@@ -8533,6 +8520,54 @@ const CATALOG = {
       "level": "small",
       "dearest": "recycled",
       "grade": "A"
+     },
+     {
+      "items": [
+       "Mushroom",
+       "Apple",
+       "Orange"
+      ],
+      "needs": [
+       "roll-tray"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "Most of RoboCasa's models of these fit the chute, and a few of the largest don't. A tray or a collar on the belt keeps them from rolling on the slope.",
+      "level": "small",
+      "dearest": "recycled",
+      "grade": "A"
+     },
+     {
+      "items": [
+       "Jam",
+       "Peach"
+      ],
+      "needs": [
+       "roll-tray"
+      ],
+      "reset": [
+       "recycled"
+      ],
+      "why": "Every one of RoboCasa's models of these fits the chute. A tray or a collar on the belt keeps them from rolling on the slope.",
+      "level": "small",
+      "dearest": "recycled",
+      "grade": "A"
+     },
+     {
+      "items": [
+       "Lime"
+      ],
+      "needs": [
+       "flat-top"
+      ],
+      "reset": [
+       "self"
+      ],
+      "why": "Two of RoboCasa's four limes are too big for the chute. The table holds them, and the robot puts them back.",
+      "level": "flat-top",
+      "dearest": "self",
+      "grade": "C"
      },
      {
       "items": [
@@ -8710,9 +8745,9 @@ const CATALOG = {
     "id": "robocasa",
     "grade": "C",
     "letters": {
-     "A": 15,
+     "A": 14,
      "B": 0,
-     "C": 116,
+     "C": 117,
      "D": 0,
      "F": 0
     },
@@ -8727,12 +8762,12 @@ const CATALOG = {
       "tested": 0
      },
      "small": {
-      "likely": 12,
+      "likely": 11,
       "simulated": 0,
       "tested": 0
      },
      "flat-top": {
-      "likely": 116,
+      "likely": 117,
       "simulated": 0,
       "tested": 0
      },
@@ -8755,14 +8790,14 @@ const CATALOG = {
     "resets": {
      "digital": 0,
      "driven": 0,
-     "recycled": 15,
-     "self": 116,
+     "recycled": 14,
+     "self": 117,
      "confederate": 0
     },
     "needs": {
      "wide-chutes": 0,
-     "roll-tray": 12,
-     "flat-top": 116,
+     "roll-tray": 11,
+     "flat-top": 117,
      "stand-in": 0
     }
    },

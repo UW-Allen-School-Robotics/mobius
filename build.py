@@ -22,6 +22,7 @@ import published  # noqa: E402
 import score  # noqa: E402
 
 OUT = ROOT / "site" / "catalog.js"
+PLATE_KINDS = ("quadrant", "deck", "wide-quadrant", "wide-half", "wide-three-quarter", "wide-deck")        # tools/check_plate.py checks each kind
 LEVELS = ["sketch", "cad", "simulated", "built", "tested"]
 # The licences that a catalog entry may carry: what a card says, and where the licence is
 LICENCES = {"CC-BY-4.0": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "CC-BY-SA-4.0": ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
@@ -161,8 +162,10 @@ def main():
         bad += [f"{where}: no task is called {t!r}" for t in e.get("tasks", []) if t not in known]
         if bool(e.get("passive")) == bool(e.get("tasks")):
             bad.append(f"{where}: a plate has at least one task. A plate that only holds things has tasks = [] and passive, which says what it is for.")
-        if e.get("kind") not in ("quadrant", "deck"):
-            bad.append(f"{where}: kind is quadrant or deck")
+        if e.get("kind") not in PLATE_KINDS:
+            bad.append(f"{where}: kind is one of {', '.join(PLATE_KINDS)}")
+        if e.get("machine", "standard") != "standard":
+            bad.append(f"{where}: machine is standard, or left out for a plate that also fits the white flat top")
         c = checked(d, where, "plate.step", "check_plate.py")
         if c is None:
             continue

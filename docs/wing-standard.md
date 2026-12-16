@@ -36,6 +36,7 @@ Z points up. All four sides are the same, apart from the bolts' height.
 | The strips | Y = ±336 to ±406, from X = 8 to X = 224, at Z = 0. A steel leg runs under all of each strip. |
 | The notch | 672 wide, from X = 8 outward. It is open down to the floor. A wing may hang into it, because a wing and a robot on the floor never share an end. |
 | Along the long sides | There is no strip, so the bolts carry the wing |
+| Foot bolts, an option | One M8 bolt through each outer foot, at X = 175, Y = ±389, into a threaded insert in the shelf. They make the wing about three times as stiff under a strong arm. |
 | Legs to the floor | Not needed, so the whole table can still roll on its step-down casters |
 
 ## The top
@@ -56,18 +57,22 @@ A wing may have any top, or none. One that carries on the work surface follows t
 | | Design load |
 |---|---|
 | The joint, with nothing under the wing | 350 N·m, pulling away from the table. It is half of what bends the uprights. |
-| At an end of the table | One Franka Research 3 that pushes as hard as it can |
+| At an end of the table | One Franka Research 3 that pushes as hard as it can, with 40 kg low at the table's far legs |
 | At a long side | A work surface with a person leaning on it |
 
-A heavier wing may add its own feet or weight low on the table.
+**A strong arm needs weight at the far legs.** A tray on the far legs' floor bars takes two 20 kg weights and the arm's control unit, and it stays out of the notch. Count the arm's sideways push as well as its tilt: Franka's manual
+gives 300 N and 280 N·m, and the push acts about 1 m over the floor. With the weights, the table holds 1.6 times everything at its peak at once.
+
+A heavier wing may add its own feet or more weight low on the table.
 
 ![The notched table from above](img/notched-table.png)
 
-## Two wings that follow it
+## Three wings that follow it
 
 | Wing | What it carries |
 |---|---|
 | YAM wing | Two YAMs, 490 from the loop's middle and 150 to each side, with two cut-outs for inserts |
+| Franka wing | One Franka Research 3 or Panda, 720 from the loop's middle and on the centre line. It uses the foot bolts and the weights. |
 | Blank wing | A plain panel, for more work surface |
 
 A robot that needs no wing uses the notch, or stands beside the table.

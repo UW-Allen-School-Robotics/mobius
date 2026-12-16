@@ -1,7 +1,7 @@
 # Copy this folder to catalog/plates/<your-plate>/ and fill it in. Put your CAD in the same folder as plate.step.
 name = "My quadrant"
-kind = "quadrant"                  # quadrant, or deck for the whole circle in one piece
-standard = 1                       # the plate standard you designed to (docs/plate-standard.md)
+kind = "quadrant"                  # quadrant or deck. For the open hub: wide-quadrant, wide-half, wide-three-quarter or wide-deck
+standard = 1                       # the plate standard you designed to (docs/plate-standard.md). The wide kinds are standard 2
 by = "Your name or your lab"
 summary = "One or two sentences that say what the robot has to do."
 tasks = ["drop-through"]           # folder names from catalog/tasks. Add a task there if yours is new.
@@ -10,6 +10,7 @@ hardware = []                      # bought parts that the plate needs, such as 
 # passive = "The robot takes a tool from it and puts it back."   # only for a plate that no part goes through. It has tasks = []
 # replaces = "raised middle"       # only for a deck that fills the middle and bolts to the hub itself
 # way_in = "The part slides in from the side."   # only for a plate with a fixed roof over its hole
+# machine = "standard"             # only for a wide plate that reaches lower past the edge than the white flat top allows
 print = "The plastic, which way up, and whether it needs supports"
 license = "CC-BY-4.0"
 # based_on = { name = "Their project", link = "https://" }   # if their licence asks for its own terms, use it above: CC-BY-SA-4.0 or CC-BY-NC-SA-4.0

@@ -21,6 +21,10 @@ STANDARD = 1
 # The standard sets no height limit. high only closes the shape that the check compares against.
 S = dict(radius=195.0, thick=10.0, inner=120.0, high=2000.0, ring=188.0, hole_x=-154.0, hole_y=(48.0, 0.0, -48.0), slot=44.0, sleeve_y=(-70.0, 22.0), sleeve=14.0, bed=256.0, part=60.0)
 HUB = dict(top=4.0, reach=126.5, mast=21.5, pin=(100.0, 40.0), pin_d=6.0, pin_up=3.5, screw=45.0, screw_d=4.0, screw_up=5.0)    # what a deck meets when it replaces the raised middle
+# A wide plate covers one to four whole quadrants of the open hub, and it may reach past the deck's edge. This is version 2 of the standard.
+WIDE = {"wide-quadrant": 1, "wide-half": 2, "wide-three-quarter": 3, "wide-deck": 4}
+W = dict(drop_x=(-176.0, -96.0), drop_y=65.0, beams=(46.0, 0.0, -46.0), plug=126.5, rim=-91.0, edge=-80.0, thumb=(-87.0, 74.2), thumb_d=5.8, flat=18.0, hand=17.0, hand_up=39.0,
+         over=26.0, post=28.0, reach=310.0, past=15.0, arms=(245.0, 139.0), pick=(-340.0, -140.0, 100.0, 300.0))
 SLIP = 5.0                                                        # mm³: what two CAD kernels may disagree about
 
 
@@ -86,6 +90,80 @@ def on_the_hub(s):
     return {k: v for k, v in hits.items() if v > SLIP}, vol(meet(tube(0, HUB["reach"] - .5, -50, HUB["top"] - .05), s))
 
 
+def turned(s, q):
+    return s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90.0 * q)
+
+
+def check_wide(path, kind, way_in=None, passive=None, through=True, machine=None):
+    """The same for a plate on the open hub. It covers n quadrants, from the front one round to -Y.
+    machine is "standard" for a plate that only has to fit the machine without its white flat top. It may reach past the edge at any height over its own underside."""
+    n, blank, bodies, rows = WIDE[kind], one(solids(ROOT / "site" / "files" / f"blank-{kind}.step")), solids(path), []
+
+    def rule(name, ok, say):
+        rows.append(dict(rule=name, ok=bool(ok), say=say))
+    rod = lambda x, y, z0, z1, d: cq.Solid.makeCylinder(d / 2, z1 - z0, cq.Vector(x, y, z0))
+    covers = lambda parts: [turned(x, q) for q in range(n) for x in parts]
+    rule("One or more valid solids", bodies and all(b.isValid() for b in bodies), f"The file holds {len(bodies)} solid{'s' if len(bodies) != 1 else ''}.")
+    if not bodies:
+        return rows, None
+    s = one(bodies)
+    if vol(meet(s, blank)) < 0.3 * vol(blank):
+        rule("It lies over the blank", False, f"The plate and the blank share too little. Turn and move it so it lies over blank-{kind}.step.")
+        return rows, s
+    around = solids(ROOT / "site" / "files" / "open-hub" / f"around-{kind}.step")
+    clash = [(vol(h), h.BoundingBox()) for h in (meet(s, a) for a in around) if h]
+    worst = max(clash, key=lambda c: c[0], default=(0, None))
+    rule("It touches nothing on the open hub", worst[0] < SLIP, "The hub, the fillers, the raised middle and the camera post have room." if worst[0] < SLIP else f"{worst[0]:.0f} mm³ of the plate is inside another part, between X {worst[1].xmin:.0f} and {worst[1].xmax:.0f}, Y {worst[1].ymin:.0f} and {worst[1].ymax:.0f}, Z {worst[1].zmin:.0f} and {worst[1].zmax:.0f}.")
+    tx, ty = W["thumb"]
+    free = box(W["drop_x"][0], W["rim"], -W["drop_y"], W["drop_y"], -50, 60)                # holes may go anywhere in the plug, short of its rim
+    keep = meet(blank, one([tube(0, W["plug"], -1, HUB["top"])] + covers([box(W["edge"], 0, -W["plug"], W["plug"], -1, S["thick"]).intersect(tube(0, W["plug"], -1, S["thick"])), *[rod(tx, y, -1, S["thick"], W["flat"]) for y in (ty, -ty)]])))
+    for d in covers([free]):
+        keep = less(keep, d)
+    gone, filled = vol(less(keep, s)), sum(vol(meet(h, s)) for h in covers([rod(tx, y, -1, S["thick"] + 1, W["thumb_d"] - .2) for y in (ty, -ty)]))
+    rule("The plugs, the inner edge and the thumbscrew holes match the blank", gone < SLIP and filled < SLIP, "The plate sits firmly in the hub, and its thumbscrews fit." if gone < SLIP and filled < SLIP else f"{gone:.0f} mm³ is missing from the parts that hold the plate, and {filled:.0f} mm³ fills a thumbscrew hole. Keep those as they are in the blank.")
+    own = one([turned(sector(0, S["high"]), q) for q in range(n)]) if n < 4 else tube(0, S["radius"], 0, S["high"])
+    if n > 1:                                                       # the seams inside a plate are closed
+        own = own.fuse(*[turned(box(-S["radius"], 0, -1, 1, 0, S["high"]).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 45), q).intersect(tube(0, S["radius"], 0, S["high"])) for q in range(n if n == 4 else n - 1)])
+    room = own.cut(tube(0, S["radius"], -1, S["thick"])).fuse(tube(W["post"], S["radius"], W["over"], S["high"]))       # over the plate, and from 26 mm up over everything
+    far, (r1, z1), (a, b, c, d) = S["radius"], W["arms"], W["pick"]
+    past = 0.0 if machine == "standard" else W["past"]
+    out = tube(far - .1, r1, past, S["high"]).fuse(tube(r1 - .1, W["reach"], past, z1))
+    pick = box(a, b, c, d, -50, S["high"] + 1).cut(tube(0, far, -51, S["high"] + 2))
+    for q in range(4):
+        out = out.cut(turned(pick, q))
+    under = covers([box(S["hole_x"] - S["slot"] / 2, S["hole_x"] + S["slot"] / 2, *S["sleeve_y"], -S["sleeve"], 0.0)])
+    rest = less(s, blank)
+    for a_ in (room, out, *under):
+        rest = less(rest, a_)
+    v, say = vol(rest), "It stays inside its space."
+    if v >= SLIP:
+        e = rest.BoundingBox()
+        say = f"{v:.0f} mm³ is outside the allowed space, between X {e.xmin:.0f} and {e.xmax:.0f}, Y {e.ymin:.0f} and {e.ymax:.0f}, Z {e.zmin:.0f} and {e.zmax:.0f}."
+    rule("It stays inside its space", v < SLIP, say)
+    shut, w = [], W["hand"]                                        # each thumbscrew needs room for its head and for fingers from one side
+    for q in range(n):
+        for y in (ty, -ty):
+            lane = lambda a: rod(0, 0, S["thick"] + .1, W["hand_up"], w).fuse(box(0, 60, -w / 2, w / 2, S["thick"] + .1, W["hand_up"])).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), a).translate(cq.Vector(tx, y, 0))
+            if not any(vol(meet(turned(lane(30.0 * k), q), s)) < SLIP for k in range(12)):
+                shut.append((q + 1, round(y)))
+    rule("A hand reaches every thumbscrew", not shut, "Each one has room for fingers." if not shut else "No side is open to " + " or ".join(f"the thumbscrew at Y = {y} in quadrant {q}" for q, y in shut) + f". Leave {w:.0f} mm, from the plate up to {W['hand_up']:.0f} mm, open on one side.")
+    cutaway = vol(less(meet(blank, tube(S["ring"], S["radius"], 0, 1)), s))
+    rule("The outer ring is flat underneath", cutaway < SLIP, "The rests have a flat ring to support." if cutaway < SLIP else f"{cutaway:.0f} mm³ is missing from the ring between 188 and 195 mm. The deck's rests need it.")
+    reach = S["thick"] + S["part"] if way_in else 110
+    spots = [(x, y) for y in W["beams"] for x in range(int(W["drop_x"][0]) + 6, int(W["drop_x"][1]) - 3, 10)]
+    open_ = [1 for x, y in spots for h in covers([rod(x, y, -30, reach, 8)]) if vol(meet(h, s)) < 0.5]
+    if passive:
+        rule("It is closed over the chute", not open_, f"No part goes through it. {passive}" if not open_ else "A part could fall through it. Close it over the drop zone, or take passive out of its entry.toml.")
+    elif not through:
+        rule("Its tasks need no part to go through", True, "Its tasks score without a part going through.")
+    else:
+        rule("A part can drop into the chute", open_, (f"The drop zone is open over a light beam. {way_in or ''}").strip() if open_ else "Nothing in the drop zone is open over a light beam, at Y = 46, 0 or −46. A cover that the robot moves belongs in its own file. A plate with a fixed roof needs way_in in its entry.toml.")
+    if n == 1:
+        b = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 45).BoundingBox()
+        rule("It fits a 256 mm print bed", max(b.xlen, b.ylen) <= S["bed"], f"It measures {b.xlen:.0f} × {b.ylen:.0f} × {b.zlen:.0f} mm.")
+    return rows, s
+
+
 def through(entry):
     """Whether any of a plate's tasks succeeds by a part going through it. A task like that has a path lever. A plate whose tasks all score
     some other way, such as a dial that reads its own angle, may stay closed over the chute."""
@@ -93,11 +171,13 @@ def through(entry):
     return not tasks or any("path" in t.get("levers", {}) for t in tasks)
 
 
-def check(path, kind, way_in=None, passive=None, replaces=None, through=True):
+def check(path, kind, way_in=None, passive=None, replaces=None, through=True, machine=None):
     """way_in says how a part gets to a hole that the plate covers. Without it, a hole has to be open from above.
     passive says what a plate is for when no part goes through it. Such a plate must be closed over the chute.
     through is False when none of the plate's tasks needs a part to go through it. Then the chute may be open or closed.
     replaces is "raised middle" for a deck that fills the middle and bolts to the hub itself."""
+    if kind in WIDE:
+        return check_wide(path, kind, way_in, passive, through, machine)
     blank = one(solids(ROOT / "site" / "files" / f"blank-{kind}.step"))
     bodies = solids(path)
     rows = []
@@ -173,21 +253,22 @@ def picture(s, path, turn=90 + 18, tip=48):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("plate", type=Path)
-    a.add_argument("--kind", choices=("quadrant", "deck"))
+    a.add_argument("--kind", choices=("quadrant", "deck", *WIDE))
     a.add_argument("--way-in", help="for a plate with a fixed roof: how the part gets to the hole")
     a.add_argument("--passive", help="for a plate that no part goes through: what it is for")
     a.add_argument("--replaces", choices=("raised middle",), help="for a deck that fills the middle and bolts to the hub itself")
+    a.add_argument("--machine", choices=("standard",), help="for a wide plate that doesn't have to fit under the white flat top")
     a = a.parse_args()
     folder = a.plate if a.plate.is_dir() else None
     step = folder / "plate.step" if folder else a.plate
     entry = tomllib.loads((folder / "entry.toml").read_text()) if folder else {}
     kind = a.kind or entry.get("kind", "quadrant")
-    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"), a.replaces or entry.get("replaces"), through(entry))
+    rows, s = check(step, kind, a.way_in or entry.get("way_in"), a.passive or entry.get("passive"), a.replaces or entry.get("replaces"), through(entry), a.machine or entry.get("machine"))
     ok = all(r["ok"] for r in rows)
     for r in rows:
         print("pass" if r["ok"] else "FAIL", "|", r["rule"], "|", r["say"])
     if folder:
-        (folder / "check.json").write_text(json.dumps(dict(standard=STANDARD, sha256=hashlib.sha256(step.read_bytes()).hexdigest(), shape={f: fingerprint(folder / f) for f in ["plate.step", *(x for x in entry.get("extra_files", []) if x.endswith(".step"))]}, ok=ok, rules=rows), indent=1, ensure_ascii=False) + "\n")
+        (folder / "check.json").write_text(json.dumps(dict(standard=2 if kind in WIDE else STANDARD, sha256=hashlib.sha256(step.read_bytes()).hexdigest(), shape={f: fingerprint(folder / f) for f in ["plate.step", *(x for x in entry.get("extra_files", []) if x.endswith(".step"))]}, ok=ok, rules=rows), indent=1, ensure_ascii=False) + "\n")
         if s is not None:
             picture(s, folder / "plate.svg")
     print("This plate fits." if ok else "This plate does not fit yet.")

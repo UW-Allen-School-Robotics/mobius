@@ -145,6 +145,12 @@ ABC's arm model is the same I2RT model as ours, with the same links and the same
 Either arm may do the task. The scripted arm drives the left one, which stands on belt A's side. `env.both(action)` turns its one-arm action into
 the 14 numbers. At our spacing it finished all 18 trials in a check, 6 on each plate. Its plans suit our spacing only.
 
+## Bottles on the flat top
+
+`mobius_sim.BottlesScene` puts MÖBIUS's flat top on and sets it up like the scene that ABC's policy trained in: two YAMs, white walls, a bin and water bottles.
+A scripted arm brings the bottles up from the belt and lays them out, and then a policy puts them in the bin. ABC's released policy does it in 36 of 40 trials.
+[experiments/abc-bottles](../experiments/abc-bottles/README.md) has the results, the limits and how to run it.
+
 ## Work on the simulation
 
 ```sh

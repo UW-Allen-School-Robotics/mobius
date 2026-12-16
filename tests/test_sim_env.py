@@ -2,15 +2,19 @@
 
     uv run --python 3.12 --group dev pytest tests/test_sim_env.py
 """
+import importlib.util
 import json
+from pathlib import Path
 
 import gymnasium as gym
+import mujoco
 import numpy as np
 import pytest
 
 import mobius_sim
-from mobius_sim import AbcObservation, InsertionEnv, SimCell, TwoArmEnv, yam
+from mobius_sim import AbcObservation, BottlesScene, InsertionEnv, SimCell, TwoArmEnv, yam, yam_cell
 from mobius_sim.scripted import ScriptedInsert, ScriptedRecovery, script
+from mobius_sim.yam_cell import FIXED_BIN
 
 
 def make(**k):
@@ -277,3 +281,71 @@ def test_abcs_spacing():
     env = TwoArmEnv(spacing=mobius_sim.env.ABC_SPACING, cameras=False)
     env.reset(seed=0)
     assert [round(a.base[1], 3) for a in env.arms.values()] == [0.31, -0.31]
+
+
+# --- bottles on the flat top ---------------------------------------------------------------------------------------------------------
+
+EXPERIMENT = Path(__file__).parents[1] / "experiments" / "abc-bottles"
+
+
+@pytest.fixture(scope="module")
+def bottles():
+    return BottlesScene(bin_at=FIXED_BIN)
+
+
+@pytest.mark.parametrize("seed", [0, 4])
+def test_the_scripted_arm_lays_the_bottles_out(bottles, seed):
+    bottles.reset(seed)
+    bin_before = bottles.d.qpos[bottles.binadr:bottles.binadr + 2].copy()
+    assert bottles.setup() and len(bottles.placed) == bottles.count
+    assert all(abs(bottles.d.xpos[b][2] - yam_cell.TABLE - 0.026) < 0.006 for b in bottles.bottles)                      # lying on the top, not standing or fallen in
+    assert np.abs(bottles.d.qpos[bottles.binadr:bottles.binadr + 2] - bin_before).max() < 0.005                        # and the arm never knocked the bin
+    assert np.abs(bottles.state() - yam_cell.INIT_Q).max() < 0.06 and bottles.in_bin() == 0
+
+
+def test_the_same_seed_lays_out_the_same_bottles(bottles):
+    ends = []
+    for _ in range(2):
+        bottles.reset(0)
+        bottles.setup()
+        ends.append(bottles.d.qpos.copy())
+    assert np.array_equal(*ends)
+
+
+def test_a_bottle_counts_once_it_drops_into_the_bin(bottles):
+    bottles.reset(0)
+    place = bottles.d.qpos[bottles.binadr:bottles.binadr + 3]
+    bottles.d.qpos[bottles.badr[0]:bottles.badr[0] + 7] = [*(place + [0, 0, 0.25]), 2 ** -0.5, 2 ** -0.5, 0, 0]              # upright, over the bin
+    for _ in range(45):
+        bottles.step(yam_cell.INIT_Q)
+    assert bottles.in_bin() == 1
+    bottles.d.qpos[bottles.badr[0]:bottles.badr[0] + 2] += [0.2, 0.0]
+    mujoco.mj_forward(bottles.m, bottles.d)
+    assert bottles.in_bin() == 0
+
+
+def test_the_policy_sees_what_abcs_simulator_gives(bottles):
+    bottles.reset(0)
+    seen = bottles.observation("sim throw plastic bottles in bin")
+    assert seen["state"].shape == (14,) and {k: v.shape for k, v in seen["images"].items()} == dict.fromkeys(("top", "left", "right"), (3, 168, 224))
+    assert all(v.std() > 5 for v in seen["images"].values())
+
+
+def test_abcs_bin_places_stay_clear_of_the_hatch():
+    scene = BottlesScene()
+    for seed in range(8):
+        scene.reset(seed)
+        x, y = scene.d.qpos[scene.binadr:scene.binadr + 2]
+        assert -0.333 < x < -0.172 and abs(y) < 0.25 and not scene._over_hatch(x, y, yam_cell.BIN["half"] * scene.bin_scale)
+
+
+def test_the_published_score_matches_the_log():
+    spec = importlib.util.spec_from_file_location("bottles_score", EXPERIMENT / "score.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    s = tool.score(EXPERIMENT / "trials.jsonl")
+    low, high = tool.wilson(s["successes"], s["trials"])
+    text = (EXPERIMENT / "README.md").read_text()
+    assert f"| {s['successes']} of {s['trials']} | {low:.0%}".rstrip("%") in text and f"to {high:.0%} |" in text
+    seeds = [json.loads(line)["seed"] for line in open(EXPERIMENT / "trials.jsonl")]
+    assert seeds == list(range(2026, 2066))
