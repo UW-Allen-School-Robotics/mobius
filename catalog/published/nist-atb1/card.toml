@@ -13,31 +13,19 @@ more = ["gears", "screw-through", "assemble"]
 adds = "MÖBIUS adds gears on a loose shaft, screws that drop through, and two parts that screw together."
 
 [[group]]
-items = ["Small gear", "Medium gear"]
+items = ["Small gear", "Medium gear", "Large gear", "4 mm rod", "8 mm rod", "12 mm rod", "16 mm rod", "BNC connector"]
+open = "A round part can roll on the sloped belts. A run on the four-belt loop decides it."
+
+[[group]]
+items = ["M8 nut", "M12 nut", "M16 nut", "DSUB connector", "Waterproof connector", "4 × 4 mm bar", "8 × 7 mm bar", "12 × 8 mm bar", "16 × 10 mm bar"]
 needs = []
 reset = ["recycled"]
 fixture = true
 why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
 
 [[group]]
-items = ["Large gear"]
-needs = []
-reset = ["recycled"]
-why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
-
-[[group]]
-items = ["M4 nut", "M8 nut", "M12 nut", "M16 nut"]
-needs = []
-reset = ["recycled"]
-fixture = true
-why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
-
-[[group]]
-items = ["BNC connector", "DSUB connector"]
-needs = []
-reset = ["recycled"]
-fixture = true
-why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
+items = ["M4 nut"]
+open = "The nut is 3 mm thick and can stop at a corner. A run on the four-belt loop decides it."
 
 [[group]]
 items = ["USB connector", "RJ45 connector"]
@@ -45,17 +33,3 @@ needs = []
 reset = ["self"]
 fixture = true
 why = "The plug has a cable, so it stays off the belts. The robot pulls it out again."
-
-[[group]]
-items = ["Waterproof connector"]
-needs = []
-reset = ["recycled"]
-fixture = true
-why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."
-
-[[group]]
-items = ["4 mm rod", "8 mm rod", "12 mm rod", "16 mm rod", "4 × 4 mm bar", "8 × 7 mm bar", "12 × 8 mm bar", "16 × 10 mm bar"]
-needs = []
-reset = ["recycled"]
-fixture = true
-why = "NIST scores putting this part on and taking it off, so the two trials take turns. A part that falls into an opening beside its fixture rides the belts back."

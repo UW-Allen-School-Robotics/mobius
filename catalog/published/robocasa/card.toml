@@ -23,10 +23,28 @@ reset = ["recycled"]
 why = "It fits the chute. A tray or a collar on the belt keeps it from rolling on the slope."
 
 [[group]]
-items = ["Cookie dough ball", "Egg", "Kiwi", "Tangerine", "Tomato", "Jam", "Mushroom", "Lime", "Apple", "Orange", "Peach"]
+items = ["Cookie dough ball", "Egg", "Kiwi", "Tangerine", "Tomato"]
 needs = ["roll-tray"]
 reset = ["recycled"]
 why = "They fit the chute. A tray or a collar on the belt keeps them from rolling on the slope."
+
+[[group]]
+items = ["Lime"]
+needs = ["flat-top"]
+reset = ["self"]
+why = "Two of RoboCasa's four limes are too big for the chute. The table holds them, and the robot puts them back."
+
+[[group]]
+items = ["Mushroom", "Apple", "Orange"]
+needs = ["roll-tray"]
+reset = ["recycled"]
+why = "Most of RoboCasa's models of these fit the chute, and a few of the largest don't. A tray or a collar on the belt keeps them from rolling on the slope."
+
+[[group]]
+items = ["Jam", "Peach"]
+needs = ["roll-tray"]
+reset = ["recycled"]
+why = "Every one of RoboCasa's models of these fits the chute. A tray or a collar on the belt keeps them from rolling on the slope."
 
 [[group]]
 items = ["Aluminum foil", "Bagel", "Bagged food", "Baguette", "Banana", "Beer", "Bottled drink", "Bottled water", "Boxed food", "Bread", "Broccoli", "Candle", "Carrot", "Cereal", "Cheese grater", "Chips", "Cinnamon", "Corn", "Cucumber", "Cup", "Digital scale", "Dish brush", "Donut", "Eggplant", "Fish", "Fork", "Glass cup", "Hot dog", "Hotdog bun", "Ice cube tray", "Juice", "Kebab skewer", "Ketchup", "Ladle", "Mayonnaise", "Measuring cup", "Milk", "Mug", "Mustard", "Oil and vinegar bottle", "Oven tray", "Paprika", "Peeler", "Pizza", "Pizza cutter", "Plate", "Rolling pin", "Sandwich bread", "Soap dispenser", "Spatula", "Spoon", "Spray", "Steak", "Strainer", "Straw", "Syrup bottle", "Tongs", "Tupperware", "Turkey slice", "Waffle", "Water bottle", "Whisk", "Wine", "Wooden spoon"]

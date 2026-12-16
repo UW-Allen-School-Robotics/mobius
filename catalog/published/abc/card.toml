@@ -130,3 +130,33 @@ needs = []
 reset = ["self"]
 fixture = true
 why = "It draws from 27 kinds of food, and 9 of them are too big for our belts. It runs with the other 18, and the robot puts them back on the belt."
+
+[[mark]]
+item = "Put plastic bottles in a bin"
+level = "simulated"
+environment = "A MuJoCo model of the flat top, in experiments/abc-bottles"
+policy = "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS"
+trials = 40
+successes = 36
+date = "2026-12-15"
+note = "The same policy finishes 18 of 20 trials in ABC's own simulator."
+
+[[mark]]
+item = "Turn a mug right side up"
+level = "simulated"
+environment = "ABC's own simulator, with MÖBIUS's flat top in place of ABC's table"
+policy = "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS"
+trials = 40
+successes = 20
+date = "2026-12-15"
+note = "ABC's own judge scored it. The same policy finishes 11 of 20 trials in ABC's own scene. The judge can pass a trial while a gripper still holds the last mug. After the gripper let go, 16 of the 20 still passed."
+
+[[mark]]
+item = "Load plates into a dish rack"
+level = "simulated"
+environment = "ABC's own simulator, with MÖBIUS's flat top in place of ABC's table"
+policy = "ABC's released policy (abc_dit_xl_200k), with no training on MÖBIUS"
+trials = 40
+successes = 23
+date = "2026-12-15"
+note = "ABC's own judge scored it. The same policy finishes 13 of 20 trials in ABC's own scene. The judge passes a trial as soon as the gripper's fingers leave the last plate, before the plate settles. Two seconds after the arms were taken away, 17 of the 23 still passed."

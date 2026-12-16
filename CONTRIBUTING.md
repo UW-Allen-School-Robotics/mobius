@@ -1,12 +1,12 @@
 # Add a task plate
 
 A task plate is the part of the turntable that your robot works on. It is either a **quadrant**, which is a quarter of the circle, or a
-**deck**, which is the whole circle in one piece. Every plate fits every MÖBIUS, because all of them follow the same standard.
+**deck**, which is the whole circle in one piece. A **wide plate** covers one to four quadrants of the open hub, and it passes bigger parts. Every plate follows the same standard.
 
 ## Six steps
 
 1. **Start from a blank.** Open `site/files/blank-quadrant.step` or `site/files/blank-deck.step` in your CAD software. Both already fit
-   the turntable.
+   the turntable. The wide plates have their own blanks, `site/files/blank-wide-*.step`.
 2. **Design your task.** Stay inside the sizes in [docs/plate-standard.md](docs/plate-standard.md).
 3. **Make your folder.** Copy `templates/plate/` to `catalog/plates/<your-plate>/`. Save your CAD there as `plate.step`, and fill in
    `entry.toml`. You can add `plate_print.stl` for people who only want to print it.

@@ -64,7 +64,7 @@ def pin_test(t, where, bad):
     seen = lambda d: json.loads((d / "check.json").read_text()).get("shape", {}) if (d / "check.json").exists() else {}
     quadrants = []
     names = [q.get("plate") if isinstance(q, dict) else q for q in t["quadrants"]]
-    deck = [n for n in names if (ROOT / "catalog" / "plates" / str(n) / "entry.toml").exists() and load(ROOT / "catalog" / "plates" / str(n) / "entry.toml").get("kind") == "deck"]
+    deck = [n for n in names if (ROOT / "catalog" / "plates" / str(n) / "entry.toml").exists() and load(ROOT / "catalog" / "plates" / str(n) / "entry.toml").get("kind") in ("deck", "wide-deck")]
     if deck and len(names) != 1:
         bad.append(f"{where}: {deck[0]} covers the whole turntable, so it is the only plate in the list")
     elif not deck and len(names) != 4:
