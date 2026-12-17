@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Written by build.py from pages/mini.html. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini · MÖBIUS</title>
+<meta name="description" content="The belts of MÖBIUS without the turntable, with its film and its parts list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=2fb01cfa">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html" aria-current="true">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+</nav>
+
+<main class="page">
+  <section class="panel" id="mini" aria-labelledby="mini-h">
+    <header class="sechead">
+      <h1 id="mini-h">MÖBIUS Mini</h1>
+      <p class="muted">Mini is the loop of belts by itself. Parts keep coming round to your robot, so it can practise picking from a moving belt for as long as you like.</p>
+    </header>
+    <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mini.webp?v=48089659" data-src="films/mini.mp4?v=9c80ed2e" aria-label="An animation of MÖBIUS Mini. Coloured pegs ride round a square of four belts with low black walls. Two Franka arms on one mount reach over the nearest belt from a bench. A camera post stands in the middle."></video><figcaption><b>Four belts and a Franka FR3 Duo.</b> Each belt hands its parts to the next one. A camera looks down from the middle.</figcaption></figure>
+    <div class="paths">
+      <article class="pathcard"><h3>What stays</h3><p>The four belts, the corners between them, the control box, the belt sensors and the camera. They are the same parts as in the full MÖBIUS, so you can add the turntable later.</p></article>
+      <article class="pathcard"><h3>What goes</h3><p>The turntable, its plates, the chutes and the tabletop. Mini has no tag readers, because they sit in the chutes.</p></article>
+      <article class="pathcard"><h3>What is new</h3><p>Low walls in black acrylic. They stand 30 mm over the belt, so a robot can reach in and a knocked part stays on the loop. A cover closes the middle.</p></article>
+    </div>
+    <h2 class="subhead" id="parts">The parts for one Mini</h2>
+    <div class="kit">
+      <div><h3>Belts</h3><ul>
+          <li><i>4×</i><span><a href="https://www.amazon.com/Moonshan-Step-Less-Adjustment-Packaging-Production/dp/B0D945H8TG" rel="noopener">Desktop belt conveyor</a><small>4 in wide belt with variable speed</small></span></li>
+          <li><i>4×</i><span><a href="https://www.servocity.com/1x5a-motor-controller-6-24v-input-9a-burst/" rel="noopener">Motor controller</a><small>ServoCity 1x5A, 6 to 24 V</small></span></li>
+          <li><i>4×</i><span><a href="https://docs.m5stack.com/en/unit/Unit_OP180" rel="noopener">Belt sensor</a><small>M5Stack Unit OP180. It counts the slots of a small wheel under each belt.</small></span></li>
+          <li><i>4×</i><span>O-ring, 25 × 3 mm<small>The tyre of each sensor&#x27;s wheel</small></span></li>
+      </ul></div>
+      <div><h3>Frame and table</h3><ul>
+          <li><i>2×</i><span><a href="https://www.servocity.com/1120-series-u-channel-15-hole-384mm-length/" rel="noopener">goBILDA U-channel, 384 mm</a><small>1120 Series, 15 hole</small></span></li>
+          <li><i>4×</i><span><a href="https://www.servocity.com/1120-series-u-channel-11-hole-288mm-length/" rel="noopener">goBILDA U-channel, 288 mm</a><small>1120 Series, 11 hole</small></span></li>
+          <li><i>2×</i><span><a href="https://www.servocity.com/1120-series-u-channel-10-hole-264mm-length/" rel="noopener">goBILDA U-channel, 264 mm</a><small>1120 Series, 10 hole. The robot&#x27;s bench latches on to these two uprights.</small></span></li>
+          <li><i>12×</i><span><a href="https://www.servocity.com/1201-series-quad-block-pattern-mount-43-2/" rel="noopener">goBILDA quad block</a><small>1201 Series, 43-2. Eight join the frame, and four hold the uprights.</small></span></li>
+          <li><i>4×</i><span><a href="https://www.servocity.com/1142-series-steel-angle-pattern-bracket-1-1-/" rel="noopener">goBILDA steel bracket</a><small>1142 Series. Two hold each upright to the shelf.</small></span></li>
+          <li><i>1×</i><span>Plywood shelf<small>18 mm, 1097 × 813 mm</small></span></li>
+          <li><i>1×</i><span>Standing desk frame<small>Two motors. It sets the belts&#x27; height.</small></span></li>
+          <li><i>4×</i><span>Locking caster<small>With a threaded stem that fits the desk frame&#x27;s feet</small></span></li>
+      </ul></div>
+      <div><h3>Sensors</h3><ul>
+          <li><i>1×</i><span><a href="https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html" rel="noopener">Arducam B0495 USB camera</a><small>Colour, with a global shutter. It films every run from above.</small></span></li>
+          <li><i>1×</i><span><a href="https://www.servocity.com/gobilda-gorail/#gorail" rel="noopener">goRAIL camera post, 912 mm</a><small>1109-0024-0912</small></span></li>
+          <li><i>1×</i><span>USB 3 cable, right-angle USB-C to USB-A, 2 m<small>It runs down the post to the Raspberry Pi.</small></span></li>
+          <li><i>1×</i><span><a href="https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754" rel="noopener">Status light</a><small>M5Stack Unit NeoHEX. It shows ready, moving and fault.</small></span></li>
+      </ul></div>
+      <div><h3>Control</h3><ul>
+          <li><i>1×</i><span><a href="https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381" rel="noopener">M5Stack StamPLC</a><small>The controller. It runs the belts and the sensors.</small></span></li>
+          <li><i>1×</i><span><a href="https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C" rel="noopener">M5Stack Unit 8Servos2-I2C</a><small>It drives the belts&#x27; controllers.</small></span></li>
+          <li><i>1×</i><span><a href="https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1" rel="noopener">M5Stack Unit PbHub v1.1</a><small>It connects the belt sensors and the status light.</small></span></li>
+          <li><i>8×</i><span><a href="https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064" rel="noopener">Grove cable</a><small>M5Stack. One of 0.2 m, two of 0.5 m, one of 1 m and four of 2 m.</small></span></li>
+          <li><i>1×</i><span><a href="https://www.raspberrypi.com/products/raspberry-pi-5/" rel="noopener">Raspberry Pi 5</a><small>It runs the experiment and keeps the video.</small></span></li>
+          <li><i>1×</i><span><a href="https://www.raspberrypi.com/products/touch-display-2/" rel="noopener">7-inch touch screen</a><small>Raspberry Pi Touch Display 2</small></span></li>
+          <li><i>1×</i><span><a href="https://www.raspberrypi.com/products/27w-power-supply/" rel="noopener">Raspberry Pi power supply</a><small>27 W, USB-C</small></span></li>
+          <li><i>1×</i><span><a href="https://a.co/d/06LlECZF" rel="noopener">Emergency stop button</a><small>Latching, 22 mm hole, with a 24 V relay and its socket</small></span></li>
+          <li><i>5×</i><span><a href="https://www.wago.com/us/wire-splicing-connectors/mounting-carrier-with-strain-relief/p/221-549" rel="noopener">WAGO connector, ten levers</a><small>221-420, with a 221-549 carrier for each</small></span></li>
+          <li><i>1×</i><span>DIN rail, 35 mm wide<small>240 mm long</small></span></li>
+          <li><i>1×</i><span>24 V power supply<small>Sealed desktop supply of about 150 W</small></span></li>
+      </ul></div>
+      <div><h3>Cut from black acrylic</h3><ul>
+          <li><i>8×</i><span>Outer fence<small>6 mm cast acrylic. Each belt takes a left and a right piece.</small></span></li>
+          <li><i>4×</i><span>Inner wall<small>3 mm cast acrylic, 383 × 159 mm</small></span></li>
+          <li><i>2×</i><span>Middle cover<small>3 mm cast acrylic, 377 × 188 mm for each half</small></span></li>
+          <li><i>6×</i><span>Control box panel<small>6 mm cast acrylic</small></span></li>
+      </ul></div>
+      <div><h3>Printed in PETG</h3><ul>
+          <li><i>8×</i><span>Conveyor stand<small>Each conveyor takes one low stand and one high stand.</small></span></li>
+          <li><i>4×</i><span>Corner foot<small>With a scoop and a guide for each corner</small></span></li>
+          <li><i>4×</i><span>Side guide<small>Two lower and two upper pieces</small></span></li>
+          <li><i>4×</i><span>Frame foot<small>They hold the frame to the shelf.</small></span></li>
+          <li><i>4×</i><span>Fence post<small>The low version</small></span></li>
+          <li><i>4×</i><span>Belt sensor bracket and wheel<small>One of each for every belt</small></span></li>
+          <li><i>8×</i><span>Cover pillar<small>68 mm tall</small></span></li>
+          <li><i>1×</i><span>Set for the camera post<small>The foot, the head, and the light&#x27;s plate and cap</small></span></li>
+          <li><i>10×</i><span>Control box part<small>Four corner cubes, four blocks and two bars</small></span></li>
+      </ul></div>
+      <div><h3>Screws and inserts</h3><ul>
+          <li><i>138×</i><span>M4 heat-set insert<small>Brass</small></span></li>
+          <li><i>50×</i><span>M4 × 10 cap screw</span></li>
+          <li><i>44×</i><span>M4 × 12 cap screw</span></li>
+          <li><i>8×</i><span>M4 × 20 cap screw</span></li>
+          <li><i>8×</i><span>M4 × 25 cap screw<small>With a 10 mm spacer for each</small></span></li>
+          <li><i>4×</i><span>M4 × 45 cap screw<small>With a lock nut for each</small></span></li>
+          <li><i>28×</i><span>M4 × 10 button screw</span></li>
+          <li><i>28×</i><span>M4 × 12 button screw</span></li>
+          <li><i>2×</i><span>M4 × 10 flat screw</span></li>
+          <li><i>20×</i><span>M4 nut</span></li>
+          <li><i>40×</i><span>M4 washer</span></li>
+          <li><i>40×</i><span>M5 × 10 button screw</span></li>
+          <li><i>11×</i><span>M2 cap screw<small>Eight of 20 mm and three of 8 mm</small></span></li>
+          <li><i>4×</i><span>M8 × 16 bolt<small>With a 25 mm washer and a threaded insert for wood</small></span></li>
+          <li><i>60×</i><span>No. 8 wood screw, 5/8 in</span></li>
+      </ul></div>
+      <div><h3>The robot's side</h3><ul>
+          <li><i>1×</i><span><a href="https://franka.de/fr3-duo" rel="noopener">Franka FR3 Duo</a><small>Two arms on Franka&#x27;s own mount. Other robots dock the same way.</small></span></li>
+          <li><i>1×</i><span>Bench on casters<small>It carries the robot level with the top of the uprights, and it latches to them.</small></span></li>
+      </ul></div>
+    </div>
+    <p class="fine">You also need cable for the motors, and a laser cutter that takes 400 × 300 mm sheets.</p>
+    <h2 class="subhead">Files</h2>
+    <div class="guides">
+      <a class="file" href="https://github.com/UW-Allen-School-Robotics/mobius/tree/main/mini" rel="noopener"><b>Cut and print Mini's own parts</b><small>The walls and the cover as DXF, and the pillar as STL and STEP</small></a>
+      <a class="file" href="build.html"><b>See the full MÖBIUS</b><small>Its parts, its 3D model and its cables</small></a>
+      <a class="file" href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/wing-standard.md" rel="noopener"><b>Bring your own robot</b><small>The wing standard, for a bench that docks to the belts</small></a>
+    </div>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js?v=8941e046"></script>
+<script src="js/common.js?v=ffb7be01"></script>
+<script src="js/clips.js?v=566502e1"></script>
+</body>
+</html>

@@ -3807,6 +3807,104 @@ const CATALOG = {
     }
    },
    {
+    "name": "LeBox",
+    "kind": "A switch, a dial, a plunger and a slider that motors put back",
+    "by": [],
+    "link": "https://arxiv.org/abs/2612.02474",
+    "unit": [
+     "task",
+     "tasks"
+    ],
+    "order": 20,
+    "graded": "2026-12-16",
+    "how": "published",
+    "counted": "The four tiles of its first board",
+    "basis": "The board is 295 × 221 × 75 mm, by the paper. It fits on the turntable when it reaches past the plate's edge. The paper shows a design, and nobody has built it yet.",
+    "says": "A small motor in each tile reads the control and turns it back. MÖBIUS can hold the board, and the turntable brings it to the robot.",
+    "more": [
+     "set-a-dial",
+     "knob-release",
+     "knob-hold"
+    ],
+    "adds": "MÖBIUS adds loose parts that come back, a knob that releases a part, and a sprung knob that one arm holds open for the other.",
+    "group": [
+     {
+      "items": [
+       "Set the three-position switch",
+       "Turn the dial",
+       "Push or pull the plunger",
+       "Move the slider"
+      ],
+      "needs": [],
+      "reset": [
+       "driven"
+      ],
+      "why": "Each control has its own motor. It scores the trial and then moves the control to the next start.",
+      "level": "as-is",
+      "dearest": "driven",
+      "grade": "A"
+     }
+    ],
+    "id": "lebox",
+    "grade": "A+",
+    "letters": {
+     "A": 4,
+     "B": 0,
+     "C": 0,
+     "D": 0,
+     "F": 0
+    },
+    "ups": [],
+    "after": "A+",
+    "mark": [],
+    "total": 4,
+    "counts": {
+     "as-is": {
+      "likely": 4,
+      "simulated": 0,
+      "tested": 0
+     },
+     "small": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "flat-top": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "stand-in": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "rework": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     },
+     "open": {
+      "likely": 0,
+      "simulated": 0,
+      "tested": 0
+     }
+    },
+    "resets": {
+     "digital": 0,
+     "driven": 4,
+     "recycled": 0,
+     "self": 0,
+     "confederate": 0
+    },
+    "needs": {
+     "wide-chutes": 0,
+     "roll-tray": 0,
+     "flat-top": 0,
+     "stand-in": 0
+    }
+   },
+   {
     "name": "LIBERO",
     "kind": "Simulated household tasks for one arm",
     "by": [],

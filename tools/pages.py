@@ -10,7 +10,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 
 MENU = [("how", "How it works"), ("tasks", "Tasks"), ("tabletop", "Tabletop"), ("report-cards", "Report cards"), ("experiment", "Run an experiment"), ("scoreboard", "Scoreboard"), ("catalog", "Catalog"), ("build", "Build it")]
-UNDER = {"new-tasks": "tasks", "add": "catalog"}                   # these pages belong to one in the menu
+UNDER = {"new-tasks": "tasks", "add": "catalog", "mini": "build"}                   # these pages belong to one in the menu
 LOGO = '<svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>'
 FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
 
