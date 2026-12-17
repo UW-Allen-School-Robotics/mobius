@@ -1,0 +1,449 @@
+<mujoco model="mobius-mini-loop">
+  <!-- MÖBIUS Mini: four belts in a square that hand their parts on, round and round. From the CAD of The MÖBIUS Authors, CC BY 4.0.
+
+       The frame is MÖBIUS's own: the origin is the middle of the square on the board's top face, the robot stands at -X and up is +Z. Metres.
+       A belt moves through its surfacevel, so it carries parts in any MuJoCo program and needs no code. Its box moves along X and its two
+       rollers turn. mobius_sim.mini.set_belt_speed changes the speed. The friction is assumed.
+       Use a timestep of 2 ms or less. -->
+  <compiler angle="radian" meshdir="meshes"/>
+
+  <default>
+    <default class="visual"><geom group="2" contype="0" conaffinity="0" mass="0"/></default>
+    <default class="solid"><geom group="3" condim="4" friction="0.25 0.002 0.0001" solref="0.004 1" mass="0" rgba="0.6 0.8 0.95 0.4"/></default>
+    <default class="both"><geom group="2" condim="4" friction="0.25 0.002 0.0001" solref="0.004 1" mass="0"/></default>
+    <default class="belt"><geom group="2" condim="4" friction="0.8 0.002 0.0001" solref="0.004 1" priority="1" mass="0" material="belt"/></default>
+  </default>
+
+  <asset>
+    <material name="metal" rgba="0.72 0.75 0.79 1" specular="0.5" shininess="0.6"/>
+    <material name="steel" rgba="0.60 0.62 0.66 1" specular="0.5" shininess="0.6"/>
+    <material name="print" rgba="0.36 0.40 0.45 1" specular="0.1" shininess="0.1"/>
+    <material name="orange" rgba="0.95 0.55 0.22 1" specular="0.1" shininess="0.1"/>
+    <material name="black" rgba="0.085 0.09 0.10 1" specular="0.5" shininess="0.6"/>
+    <material name="dark" rgba="0.27 0.29 0.33 1" specular="0.1" shininess="0.1"/>
+    <material name="wood" rgba="0.89 0.80 0.62 1" specular="0.1" shininess="0.1"/>
+    <material name="belt" rgba="0.45 0.66 0.55 1" specular="0.1" shininess="0.1"/>
+    <material name="white" rgba="0.96 0.97 0.94 1" specular="0.1" shininess="0.1"/>
+    <mesh name="scoop_ramp_1" inertia="shell" vertex="-0.3015 -0.216 0.106  -0.2035 -0.216 0.106  -0.2035 -0.177 0.145  -0.3015 -0.177 0.145  -0.3015 -0.216 0.02  -0.2035 -0.216 0.02  -0.2035 -0.177 0.02  -0.3015 -0.177 0.02"/>
+    <mesh name="scoop_floor_1" inertia="shell" vertex="-0.3015 -0.3 0.1135  -0.2845 -0.3 0.0965  -0.2845 -0.214 0.0965  -0.3015 -0.214 0.1135  -0.3015 -0.3 0.02  -0.2845 -0.3 0.02  -0.2845 -0.214 0.02  -0.3015 -0.214 0.02"/>
+    <mesh name="scoop_side_1" inertia="shell" vertex="-0.3045 -0.29 0.145  -0.3015 -0.29 0.145  -0.3015 -0.177 0.145  -0.3045 -0.177 0.145  -0.3045 -0.29 0.02  -0.3015 -0.29 0.02  -0.3015 -0.177 0.02  -0.3045 -0.177 0.02"/>
+    <mesh name="scoop_round_0_1" inertia="shell" vertex="-0.3015 -0.29 0.145  -0.3045 -0.29 0.145  -0.302758 -0.2965 0.145  -0.30016 -0.295 0.145  -0.3015 -0.29 0.02  -0.3045 -0.29 0.02  -0.302758 -0.2965 0.02  -0.30016 -0.295 0.02"/>
+    <mesh name="scoop_round_1_1" inertia="shell" vertex="-0.30016 -0.295 0.145  -0.302758 -0.2965 0.145  -0.298 -0.301258 0.145  -0.2965 -0.29866 0.145  -0.30016 -0.295 0.02  -0.302758 -0.2965 0.02  -0.298 -0.301258 0.02  -0.2965 -0.29866 0.02"/>
+    <mesh name="scoop_round_2_1" inertia="shell" vertex="-0.2965 -0.29866 0.145  -0.298 -0.301258 0.145  -0.2915 -0.303 0.145  -0.2915 -0.3 0.145  -0.2965 -0.29866 0.02  -0.298 -0.301258 0.02  -0.2915 -0.303 0.02  -0.2915 -0.3 0.02"/>
+    <mesh name="scoop_end_1" inertia="shell" vertex="-0.2915 -0.303 0.145  -0.184 -0.303 0.145  -0.184 -0.3 0.145  -0.2915 -0.3 0.145  -0.2915 -0.303 0.02  -0.184 -0.303 0.02  -0.184 -0.3 0.02  -0.2915 -0.3 0.02"/>
+    <mesh name="scoop_near_1" inertia="shell" vertex="-0.2065 -0.1995 0.145  -0.2035 -0.1995 0.145  -0.2035 -0.177 0.145  -0.2065 -0.177 0.145  -0.2065 -0.1995 0.02  -0.2035 -0.1995 0.02  -0.2035 -0.177 0.02  -0.2065 -0.177 0.02"/>
+    <mesh name="stop_1" inertia="shell" vertex="-0.292 -0.3165 0.145  -0.2685 -0.3165 0.145  -0.2685 -0.303 0.145  -0.292 -0.303 0.145  -0.292 -0.3165 0.02  -0.2685 -0.3165 0.02  -0.2685 -0.303 0.02  -0.292 -0.303 0.02"/>
+    <mesh name="guide_1" inertia="shell" vertex="-0.3255 -0.29 0.1655  -0.3045 -0.29 0.1445  -0.3045 -0.1935 0.1445  -0.3255 -0.1935 0.1655  -0.3255 -0.29 0.02  -0.3045 -0.29 0.02  -0.3045 -0.1935 0.02  -0.3255 -0.1935 0.02"/>
+    <mesh name="guide_round_0_1" inertia="shell" vertex="-0.3045 -0.29 0.144408  -0.3255 -0.29 0.165098  -0.3255 -0.30963 0.170281  -0.302758 -0.2965 0.144408  -0.3045 -0.29 0.02  -0.3255 -0.29 0.02  -0.3255 -0.30963 0.02  -0.302758 -0.2965 0.02"/>
+    <mesh name="guide_round_1_1" inertia="shell" vertex="-0.302758 -0.2965 0.144408  -0.3255 -0.30963 0.170281  -0.3255 -0.324301 0.180862  -0.324301 -0.3255 0.180862  -0.311996 -0.3255 0.171987  -0.298 -0.301258 0.144408  -0.302758 -0.2965 0.02  -0.3255 -0.30963 0.02  -0.3255 -0.324301 0.02  -0.324301 -0.3255 0.02  -0.311996 -0.3255 0.02  -0.298 -0.301258 0.02"/>
+    <mesh name="guide_round_2_1" inertia="shell" vertex="-0.298 -0.301258 0.144408  -0.311996 -0.3255 0.171987  -0.2915 -0.3255 0.166576  -0.2915 -0.303 0.144408  -0.298 -0.301258 0.02  -0.311996 -0.3255 0.02  -0.2915 -0.3255 0.02  -0.2915 -0.303 0.02"/>
+    <mesh name="guide_wing_1" inertia="shell" vertex="-0.3255 -0.1935 0.179407  -0.3045 -0.1935 0.158407  -0.3045 -0.1215 0.148485  -0.3255 -0.1215 0.169485  -0.3255 -0.1935 0.02  -0.3045 -0.1935 0.02  -0.3045 -0.1215 0.02  -0.3255 -0.1215 0.02"/>
+    <mesh name="scoop_ramp_2" inertia="shell" vertex="0.216 -0.3015 0.106  0.216 -0.2035 0.106  0.177 -0.2035 0.145  0.177 -0.3015 0.145  0.216 -0.3015 0.02  0.216 -0.2035 0.02  0.177 -0.2035 0.02  0.177 -0.3015 0.02"/>
+    <mesh name="scoop_floor_2" inertia="shell" vertex="0.3 -0.3015 0.1135  0.3 -0.2845 0.0965  0.214 -0.2845 0.0965  0.214 -0.3015 0.1135  0.3 -0.3015 0.02  0.3 -0.2845 0.02  0.214 -0.2845 0.02  0.214 -0.3015 0.02"/>
+    <mesh name="scoop_side_2" inertia="shell" vertex="0.29 -0.3045 0.145  0.29 -0.3015 0.145  0.177 -0.3015 0.145  0.177 -0.3045 0.145  0.29 -0.3045 0.02  0.29 -0.3015 0.02  0.177 -0.3015 0.02  0.177 -0.3045 0.02"/>
+    <mesh name="scoop_round_0_2" inertia="shell" vertex="0.29 -0.3015 0.145  0.29 -0.3045 0.145  0.2965 -0.302758 0.145  0.295 -0.30016 0.145  0.29 -0.3015 0.02  0.29 -0.3045 0.02  0.2965 -0.302758 0.02  0.295 -0.30016 0.02"/>
+    <mesh name="scoop_round_1_2" inertia="shell" vertex="0.295 -0.30016 0.145  0.2965 -0.302758 0.145  0.301258 -0.298 0.145  0.29866 -0.2965 0.145  0.295 -0.30016 0.02  0.2965 -0.302758 0.02  0.301258 -0.298 0.02  0.29866 -0.2965 0.02"/>
+    <mesh name="scoop_round_2_2" inertia="shell" vertex="0.29866 -0.2965 0.145  0.301258 -0.298 0.145  0.303 -0.2915 0.145  0.3 -0.2915 0.145  0.29866 -0.2965 0.02  0.301258 -0.298 0.02  0.303 -0.2915 0.02  0.3 -0.2915 0.02"/>
+    <mesh name="scoop_end_2" inertia="shell" vertex="0.303 -0.2915 0.145  0.303 -0.184 0.145  0.3 -0.184 0.145  0.3 -0.2915 0.145  0.303 -0.2915 0.02  0.303 -0.184 0.02  0.3 -0.184 0.02  0.3 -0.2915 0.02"/>
+    <mesh name="scoop_near_2" inertia="shell" vertex="0.1995 -0.2065 0.145  0.1995 -0.2035 0.145  0.177 -0.2035 0.145  0.177 -0.2065 0.145  0.1995 -0.2065 0.02  0.1995 -0.2035 0.02  0.177 -0.2035 0.02  0.177 -0.2065 0.02"/>
+    <mesh name="stop_2" inertia="shell" vertex="0.3165 -0.292 0.145  0.3165 -0.2685 0.145  0.303 -0.2685 0.145  0.303 -0.292 0.145  0.3165 -0.292 0.02  0.3165 -0.2685 0.02  0.303 -0.2685 0.02  0.303 -0.292 0.02"/>
+    <mesh name="guide_2" inertia="shell" vertex="0.29 -0.3255 0.1655  0.29 -0.3045 0.1445  0.1935 -0.3045 0.1445  0.1935 -0.3255 0.1655  0.29 -0.3255 0.02  0.29 -0.3045 0.02  0.1935 -0.3045 0.02  0.1935 -0.3255 0.02"/>
+    <mesh name="guide_round_0_2" inertia="shell" vertex="0.29 -0.3045 0.144408  0.29 -0.3255 0.165098  0.30963 -0.3255 0.170281  0.2965 -0.302758 0.144408  0.29 -0.3045 0.02  0.29 -0.3255 0.02  0.30963 -0.3255 0.02  0.2965 -0.302758 0.02"/>
+    <mesh name="guide_round_1_2" inertia="shell" vertex="0.2965 -0.302758 0.144408  0.30963 -0.3255 0.170281  0.324301 -0.3255 0.180862  0.3255 -0.324301 0.180862  0.3255 -0.311996 0.171987  0.301258 -0.298 0.144408  0.2965 -0.302758 0.02  0.30963 -0.3255 0.02  0.324301 -0.3255 0.02  0.3255 -0.324301 0.02  0.3255 -0.311996 0.02  0.301258 -0.298 0.02"/>
+    <mesh name="guide_round_2_2" inertia="shell" vertex="0.301258 -0.298 0.144408  0.3255 -0.311996 0.171987  0.3255 -0.2915 0.166576  0.303 -0.2915 0.144408  0.301258 -0.298 0.02  0.3255 -0.311996 0.02  0.3255 -0.2915 0.02  0.303 -0.2915 0.02"/>
+    <mesh name="guide_wing_2" inertia="shell" vertex="0.1935 -0.3255 0.179407  0.1935 -0.3045 0.158407  0.1215 -0.3045 0.148485  0.1215 -0.3255 0.169485  0.1935 -0.3255 0.02  0.1935 -0.3045 0.02  0.1215 -0.3045 0.02  0.1215 -0.3255 0.02"/>
+    <mesh name="scoop_ramp_3" inertia="shell" vertex="0.3015 0.216 0.106  0.2035 0.216 0.106  0.2035 0.177 0.145  0.3015 0.177 0.145  0.3015 0.216 0.02  0.2035 0.216 0.02  0.2035 0.177 0.02  0.3015 0.177 0.02"/>
+    <mesh name="scoop_floor_3" inertia="shell" vertex="0.3015 0.3 0.1135  0.2845 0.3 0.0965  0.2845 0.214 0.0965  0.3015 0.214 0.1135  0.3015 0.3 0.02  0.2845 0.3 0.02  0.2845 0.214 0.02  0.3015 0.214 0.02"/>
+    <mesh name="scoop_side_3" inertia="shell" vertex="0.3045 0.29 0.145  0.3015 0.29 0.145  0.3015 0.177 0.145  0.3045 0.177 0.145  0.3045 0.29 0.02  0.3015 0.29 0.02  0.3015 0.177 0.02  0.3045 0.177 0.02"/>
+    <mesh name="scoop_round_0_3" inertia="shell" vertex="0.3015 0.29 0.145  0.3045 0.29 0.145  0.302758 0.2965 0.145  0.30016 0.295 0.145  0.3015 0.29 0.02  0.3045 0.29 0.02  0.302758 0.2965 0.02  0.30016 0.295 0.02"/>
+    <mesh name="scoop_round_1_3" inertia="shell" vertex="0.30016 0.295 0.145  0.302758 0.2965 0.145  0.298 0.301258 0.145  0.2965 0.29866 0.145  0.30016 0.295 0.02  0.302758 0.2965 0.02  0.298 0.301258 0.02  0.2965 0.29866 0.02"/>
+    <mesh name="scoop_round_2_3" inertia="shell" vertex="0.2965 0.29866 0.145  0.298 0.301258 0.145  0.2915 0.303 0.145  0.2915 0.3 0.145  0.2965 0.29866 0.02  0.298 0.301258 0.02  0.2915 0.303 0.02  0.2915 0.3 0.02"/>
+    <mesh name="scoop_end_3" inertia="shell" vertex="0.2915 0.303 0.145  0.184 0.303 0.145  0.184 0.3 0.145  0.2915 0.3 0.145  0.2915 0.303 0.02  0.184 0.303 0.02  0.184 0.3 0.02  0.2915 0.3 0.02"/>
+    <mesh name="scoop_near_3" inertia="shell" vertex="0.2065 0.1995 0.145  0.2035 0.1995 0.145  0.2035 0.177 0.145  0.2065 0.177 0.145  0.2065 0.1995 0.02  0.2035 0.1995 0.02  0.2035 0.177 0.02  0.2065 0.177 0.02"/>
+    <mesh name="stop_3" inertia="shell" vertex="0.292 0.3165 0.145  0.2685 0.3165 0.145  0.2685 0.303 0.145  0.292 0.303 0.145  0.292 0.3165 0.02  0.2685 0.3165 0.02  0.2685 0.303 0.02  0.292 0.303 0.02"/>
+    <mesh name="guide_3" inertia="shell" vertex="0.3255 0.29 0.1655  0.3045 0.29 0.1445  0.3045 0.1935 0.1445  0.3255 0.1935 0.1655  0.3255 0.29 0.02  0.3045 0.29 0.02  0.3045 0.1935 0.02  0.3255 0.1935 0.02"/>
+    <mesh name="guide_round_0_3" inertia="shell" vertex="0.3045 0.29 0.144408  0.3255 0.29 0.165098  0.3255 0.30963 0.170281  0.302758 0.2965 0.144408  0.3045 0.29 0.02  0.3255 0.29 0.02  0.3255 0.30963 0.02  0.302758 0.2965 0.02"/>
+    <mesh name="guide_round_1_3" inertia="shell" vertex="0.302758 0.2965 0.144408  0.3255 0.30963 0.170281  0.3255 0.324301 0.180862  0.324301 0.3255 0.180862  0.311996 0.3255 0.171987  0.298 0.301258 0.144408  0.302758 0.2965 0.02  0.3255 0.30963 0.02  0.3255 0.324301 0.02  0.324301 0.3255 0.02  0.311996 0.3255 0.02  0.298 0.301258 0.02"/>
+    <mesh name="guide_round_2_3" inertia="shell" vertex="0.298 0.301258 0.144408  0.311996 0.3255 0.171987  0.2915 0.3255 0.166576  0.2915 0.303 0.144408  0.298 0.301258 0.02  0.311996 0.3255 0.02  0.2915 0.3255 0.02  0.2915 0.303 0.02"/>
+    <mesh name="guide_wing_3" inertia="shell" vertex="0.3255 0.1935 0.179407  0.3045 0.1935 0.158407  0.3045 0.1215 0.148485  0.3255 0.1215 0.169485  0.3255 0.1935 0.02  0.3045 0.1935 0.02  0.3045 0.1215 0.02  0.3255 0.1215 0.02"/>
+    <mesh name="scoop_ramp_4" inertia="shell" vertex="-0.216 0.3015 0.106  -0.216 0.2035 0.106  -0.177 0.2035 0.145  -0.177 0.3015 0.145  -0.216 0.3015 0.02  -0.216 0.2035 0.02  -0.177 0.2035 0.02  -0.177 0.3015 0.02"/>
+    <mesh name="scoop_floor_4" inertia="shell" vertex="-0.3 0.3015 0.1135  -0.3 0.2845 0.0965  -0.214 0.2845 0.0965  -0.214 0.3015 0.1135  -0.3 0.3015 0.02  -0.3 0.2845 0.02  -0.214 0.2845 0.02  -0.214 0.3015 0.02"/>
+    <mesh name="scoop_side_4" inertia="shell" vertex="-0.29 0.3045 0.145  -0.29 0.3015 0.145  -0.177 0.3015 0.145  -0.177 0.3045 0.145  -0.29 0.3045 0.02  -0.29 0.3015 0.02  -0.177 0.3015 0.02  -0.177 0.3045 0.02"/>
+    <mesh name="scoop_round_0_4" inertia="shell" vertex="-0.29 0.3015 0.145  -0.29 0.3045 0.145  -0.2965 0.302758 0.145  -0.295 0.30016 0.145  -0.29 0.3015 0.02  -0.29 0.3045 0.02  -0.2965 0.302758 0.02  -0.295 0.30016 0.02"/>
+    <mesh name="scoop_round_1_4" inertia="shell" vertex="-0.295 0.30016 0.145  -0.2965 0.302758 0.145  -0.301258 0.298 0.145  -0.29866 0.2965 0.145  -0.295 0.30016 0.02  -0.2965 0.302758 0.02  -0.301258 0.298 0.02  -0.29866 0.2965 0.02"/>
+    <mesh name="scoop_round_2_4" inertia="shell" vertex="-0.29866 0.2965 0.145  -0.301258 0.298 0.145  -0.303 0.2915 0.145  -0.3 0.2915 0.145  -0.29866 0.2965 0.02  -0.301258 0.298 0.02  -0.303 0.2915 0.02  -0.3 0.2915 0.02"/>
+    <mesh name="scoop_end_4" inertia="shell" vertex="-0.303 0.2915 0.145  -0.303 0.184 0.145  -0.3 0.184 0.145  -0.3 0.2915 0.145  -0.303 0.2915 0.02  -0.303 0.184 0.02  -0.3 0.184 0.02  -0.3 0.2915 0.02"/>
+    <mesh name="scoop_near_4" inertia="shell" vertex="-0.1995 0.2065 0.145  -0.1995 0.2035 0.145  -0.177 0.2035 0.145  -0.177 0.2065 0.145  -0.1995 0.2065 0.02  -0.1995 0.2035 0.02  -0.177 0.2035 0.02  -0.177 0.2065 0.02"/>
+    <mesh name="stop_4" inertia="shell" vertex="-0.3165 0.292 0.145  -0.3165 0.2685 0.145  -0.303 0.2685 0.145  -0.303 0.292 0.145  -0.3165 0.292 0.02  -0.3165 0.2685 0.02  -0.303 0.2685 0.02  -0.303 0.292 0.02"/>
+    <mesh name="guide_4" inertia="shell" vertex="-0.29 0.3255 0.1655  -0.29 0.3045 0.1445  -0.1935 0.3045 0.1445  -0.1935 0.3255 0.1655  -0.29 0.3255 0.02  -0.29 0.3045 0.02  -0.1935 0.3045 0.02  -0.1935 0.3255 0.02"/>
+    <mesh name="guide_round_0_4" inertia="shell" vertex="-0.29 0.3045 0.144408  -0.29 0.3255 0.165098  -0.30963 0.3255 0.170281  -0.2965 0.302758 0.144408  -0.29 0.3045 0.02  -0.29 0.3255 0.02  -0.30963 0.3255 0.02  -0.2965 0.302758 0.02"/>
+    <mesh name="guide_round_1_4" inertia="shell" vertex="-0.2965 0.302758 0.144408  -0.30963 0.3255 0.170281  -0.324301 0.3255 0.180862  -0.3255 0.324301 0.180862  -0.3255 0.311996 0.171987  -0.301258 0.298 0.144408  -0.2965 0.302758 0.02  -0.30963 0.3255 0.02  -0.324301 0.3255 0.02  -0.3255 0.324301 0.02  -0.3255 0.311996 0.02  -0.301258 0.298 0.02"/>
+    <mesh name="guide_round_2_4" inertia="shell" vertex="-0.301258 0.298 0.144408  -0.3255 0.311996 0.171987  -0.3255 0.2915 0.166576  -0.303 0.2915 0.144408  -0.301258 0.298 0.02  -0.3255 0.311996 0.02  -0.3255 0.2915 0.02  -0.303 0.2915 0.02"/>
+    <mesh name="guide_wing_4" inertia="shell" vertex="-0.1935 0.3255 0.179407  -0.1935 0.3045 0.158407  -0.1215 0.3045 0.148485  -0.1215 0.3255 0.169485  -0.1935 0.3255 0.02  -0.1935 0.3045 0.02  -0.1215 0.3045 0.02  -0.1215 0.3255 0.02"/>
+    <mesh name="wall_A" inertia="shell" vertex="-0.195 0.186 0.024  -0.195 -0.197 0.024  -0.195 -0.197 0.182906  -0.195 -0.182 0.182906  -0.195 0.186 0.132251  -0.192 0.186 0.024  -0.192 -0.197 0.024  -0.192 -0.197 0.182906  -0.192 -0.182 0.182906  -0.192 0.186 0.132251"/>
+    <mesh name="fence_A_0" inertia="shell" vertex="-0.332 0.332 0.01  -0.332 0.28 0.01  -0.332 0.28 0.15  -0.332 0.332 0.15  -0.326 0.332 0.01  -0.326 0.28 0.01  -0.326 0.28 0.15  -0.326 0.332 0.15"/>
+    <mesh name="fence_A_1" inertia="shell" vertex="-0.332 0.28 0.01  -0.332 0.071585 0.01  -0.332 0.071585 0.128  -0.332 0.28 0.128  -0.326 0.28 0.01  -0.326 0.071585 0.01  -0.326 0.071585 0.128  -0.326 0.28 0.128"/>
+    <mesh name="fence_A_2" inertia="shell" vertex="-0.332 0.071585 0.01  -0.332 -0.17 0.01  -0.332 -0.17 0.161254  -0.332 0.071585 0.128  -0.326 0.071585 0.01  -0.326 -0.17 0.01  -0.326 -0.17 0.161254  -0.326 0.071585 0.128"/>
+    <mesh name="fence_A_3" inertia="shell" vertex="-0.332 -0.17 0.01  -0.332 -0.332 0.01  -0.332 -0.332 0.182906  -0.332 -0.182 0.182906  -0.332 -0.17 0.181254  -0.326 -0.17 0.01  -0.326 -0.332 0.01  -0.326 -0.332 0.182906  -0.326 -0.182 0.182906  -0.326 -0.17 0.181254"/>
+    <mesh name="side_guide_A_0" inertia="shell" vertex="-0.3005 0.244 0.1453  -0.3005 0.244 0.1441  -0.3262 0.244 0.158284  -0.3262 0.244 0.154284  -0.3005 0.1841 0.1453  -0.3005 0.1841 0.1441  -0.3262 0.1841 0.158284  -0.3262 0.1841 0.154284"/>
+    <mesh name="side_guide_A_1" inertia="shell" vertex="-0.3262 0.244 0.158284  -0.3262 0.244 0.154284  -0.3356 0.244 0.161284  -0.3356 0.244 0.157284  -0.3262 0.1841 0.158284  -0.3262 0.1841 0.154284  -0.3356 0.1841 0.161284  -0.3356 0.1841 0.157284"/>
+    <mesh name="side_guide_A_2" inertia="shell" vertex="-0.3224 0.1839 0.148792  -0.3224 0.1839 0.147592  -0.3262 0.1839 0.158144  -0.3262 0.1839 0.154144  -0.3045 0.166 0.107204  -0.3045 0.166 0.106004  -0.3262 0.166 0.133  -0.3262 0.166 0.129"/>
+    <mesh name="side_guide_A_3" inertia="shell" vertex="-0.3262 0.1839 0.158144  -0.3262 0.1839 0.154144  -0.3356 0.1839 0.161144  -0.3356 0.1839 0.157144  -0.3262 0.166 0.133  -0.3262 0.166 0.129  -0.3356 0.166 0.136  -0.3356 0.166 0.132"/>
+    <mesh name="side_guide_A_4" inertia="shell" vertex="-0.3045 0.166 0.107204  -0.3045 0.166 0.106004  -0.3262 0.166 0.133  -0.3262 0.166 0.129  -0.3045 0.071585 0.1202  -0.3045 0.071585 0.119  -0.3262 0.071585 0.133  -0.3262 0.071585 0.129"/>
+    <mesh name="side_guide_A_5" inertia="shell" vertex="-0.3262 0.166 0.133  -0.3262 0.166 0.129  -0.3356 0.166 0.136  -0.3356 0.166 0.132  -0.3262 0.071585 0.133  -0.3262 0.071585 0.129  -0.3476 0.071585 0.148  -0.3476 0.071585 0.144"/>
+    <mesh name="side_guide_A_6" inertia="shell" vertex="-0.3045 0.071585 0.1202  -0.3045 0.071585 0.119  -0.3262 0.071585 0.133  -0.3262 0.071585 0.129  -0.3045 -0.024708 0.133455  -0.3045 -0.024708 0.132255  -0.3262 -0.024708 0.146255  -0.3262 -0.024708 0.142255"/>
+    <mesh name="side_guide_A_7" inertia="shell" vertex="-0.3262 0.071585 0.133  -0.3262 0.071585 0.129  -0.3476 0.071585 0.148  -0.3476 0.071585 0.144  -0.3262 -0.024708 0.146255  -0.3262 -0.024708 0.142255  -0.3476 -0.024708 0.161255  -0.3476 -0.024708 0.157255"/>
+    <mesh name="side_guide_A_8" inertia="shell" vertex="-0.3045 -0.024708 0.133455  -0.3045 -0.024708 0.132255  -0.3262 -0.024708 0.146255  -0.3262 -0.024708 0.142255  -0.3045 -0.121 0.146709  -0.3045 -0.121 0.145509  -0.3262 -0.121 0.159509  -0.3262 -0.121 0.155509"/>
+    <mesh name="side_guide_A_9" inertia="shell" vertex="-0.3262 -0.024708 0.146255  -0.3262 -0.024708 0.142255  -0.3476 -0.024708 0.161255  -0.3476 -0.024708 0.157255  -0.3262 -0.121 0.159509  -0.3262 -0.121 0.155509  -0.3476 -0.121 0.174509  -0.3476 -0.121 0.170509"/>
+    <mesh name="wall_2" inertia="shell" vertex="-0.186 -0.195 0.024  0.197 -0.195 0.024  0.197 -0.195 0.182906  0.182 -0.195 0.182906  -0.186 -0.195 0.132251  -0.186 -0.192 0.024  0.197 -0.192 0.024  0.197 -0.192 0.182906  0.182 -0.192 0.182906  -0.186 -0.192 0.132251"/>
+    <mesh name="fence_2_0" inertia="shell" vertex="-0.332 -0.332 0.01  -0.2 -0.332 0.01  -0.2 -0.332 0.15  -0.332 -0.332 0.15  -0.332 -0.326 0.01  -0.2 -0.326 0.01  -0.2 -0.326 0.15  -0.332 -0.326 0.15"/>
+    <mesh name="fence_2_1" inertia="shell" vertex="-0.2 -0.332 0.01  0.332 -0.332 0.01  0.332 -0.332 0.182906  0.182 -0.332 0.182906  -0.2 -0.332 0.130324  -0.2 -0.326 0.01  0.332 -0.326 0.01  0.332 -0.326 0.182906  0.182 -0.326 0.182906  -0.2 -0.326 0.130324"/>
+    <mesh name="wall_3" inertia="shell" vertex="0.195 -0.186 0.024  0.195 0.197 0.024  0.195 0.197 0.182906  0.195 0.182 0.182906  0.195 -0.186 0.132251  0.192 -0.186 0.024  0.192 0.197 0.024  0.192 0.197 0.182906  0.192 0.182 0.182906  0.192 -0.186 0.132251"/>
+    <mesh name="fence_3_0" inertia="shell" vertex="0.332 -0.332 0.01  0.332 -0.28 0.01  0.332 -0.28 0.15  0.332 -0.332 0.15  0.326 -0.332 0.01  0.326 -0.28 0.01  0.326 -0.28 0.15  0.326 -0.332 0.15"/>
+    <mesh name="fence_3_1" inertia="shell" vertex="0.332 -0.28 0.01  0.332 -0.071585 0.01  0.332 -0.071585 0.128  0.332 -0.28 0.128  0.326 -0.28 0.01  0.326 -0.071585 0.01  0.326 -0.071585 0.128  0.326 -0.28 0.128"/>
+    <mesh name="fence_3_2" inertia="shell" vertex="0.332 -0.071585 0.01  0.332 0.17 0.01  0.332 0.17 0.161254  0.332 -0.071585 0.128  0.326 -0.071585 0.01  0.326 0.17 0.01  0.326 0.17 0.161254  0.326 -0.071585 0.128"/>
+    <mesh name="fence_3_3" inertia="shell" vertex="0.332 0.17 0.01  0.332 0.332 0.01  0.332 0.332 0.182906  0.332 0.182 0.182906  0.332 0.17 0.181254  0.326 0.17 0.01  0.326 0.332 0.01  0.326 0.332 0.182906  0.326 0.182 0.182906  0.326 0.17 0.181254"/>
+    <mesh name="side_guide_3_0" inertia="shell" vertex="0.3005 -0.244 0.1453  0.3005 -0.244 0.1441  0.3262 -0.244 0.158284  0.3262 -0.244 0.154284  0.3005 -0.1841 0.1453  0.3005 -0.1841 0.1441  0.3262 -0.1841 0.158284  0.3262 -0.1841 0.154284"/>
+    <mesh name="side_guide_3_1" inertia="shell" vertex="0.3262 -0.244 0.158284  0.3262 -0.244 0.154284  0.3356 -0.244 0.161284  0.3356 -0.244 0.157284  0.3262 -0.1841 0.158284  0.3262 -0.1841 0.154284  0.3356 -0.1841 0.161284  0.3356 -0.1841 0.157284"/>
+    <mesh name="side_guide_3_2" inertia="shell" vertex="0.3224 -0.1839 0.148792  0.3224 -0.1839 0.147592  0.3262 -0.1839 0.158144  0.3262 -0.1839 0.154144  0.3045 -0.166 0.107204  0.3045 -0.166 0.106004  0.3262 -0.166 0.133  0.3262 -0.166 0.129"/>
+    <mesh name="side_guide_3_3" inertia="shell" vertex="0.3262 -0.1839 0.158144  0.3262 -0.1839 0.154144  0.3356 -0.1839 0.161144  0.3356 -0.1839 0.157144  0.3262 -0.166 0.133  0.3262 -0.166 0.129  0.3356 -0.166 0.136  0.3356 -0.166 0.132"/>
+    <mesh name="side_guide_3_4" inertia="shell" vertex="0.3045 -0.166 0.107204  0.3045 -0.166 0.106004  0.3262 -0.166 0.133  0.3262 -0.166 0.129  0.3045 -0.071585 0.1202  0.3045 -0.071585 0.119  0.3262 -0.071585 0.133  0.3262 -0.071585 0.129"/>
+    <mesh name="side_guide_3_5" inertia="shell" vertex="0.3262 -0.166 0.133  0.3262 -0.166 0.129  0.3356 -0.166 0.136  0.3356 -0.166 0.132  0.3262 -0.071585 0.133  0.3262 -0.071585 0.129  0.3476 -0.071585 0.148  0.3476 -0.071585 0.144"/>
+    <mesh name="side_guide_3_6" inertia="shell" vertex="0.3045 -0.071585 0.1202  0.3045 -0.071585 0.119  0.3262 -0.071585 0.133  0.3262 -0.071585 0.129  0.3045 0.024708 0.133455  0.3045 0.024708 0.132255  0.3262 0.024708 0.146255  0.3262 0.024708 0.142255"/>
+    <mesh name="side_guide_3_7" inertia="shell" vertex="0.3262 -0.071585 0.133  0.3262 -0.071585 0.129  0.3476 -0.071585 0.148  0.3476 -0.071585 0.144  0.3262 0.024708 0.146255  0.3262 0.024708 0.142255  0.3476 0.024708 0.161255  0.3476 0.024708 0.157255"/>
+    <mesh name="side_guide_3_8" inertia="shell" vertex="0.3045 0.024708 0.133455  0.3045 0.024708 0.132255  0.3262 0.024708 0.146255  0.3262 0.024708 0.142255  0.3045 0.121 0.146709  0.3045 0.121 0.145509  0.3262 0.121 0.159509  0.3262 0.121 0.155509"/>
+    <mesh name="side_guide_3_9" inertia="shell" vertex="0.3262 0.024708 0.146255  0.3262 0.024708 0.142255  0.3476 0.024708 0.161255  0.3476 0.024708 0.157255  0.3262 0.121 0.159509  0.3262 0.121 0.155509  0.3476 0.121 0.174509  0.3476 0.121 0.170509"/>
+    <mesh name="wall_4" inertia="shell" vertex="0.186 0.195 0.024  -0.197 0.195 0.024  -0.197 0.195 0.182906  -0.182 0.195 0.182906  0.186 0.195 0.132251  0.186 0.192 0.024  -0.197 0.192 0.024  -0.197 0.192 0.182906  -0.182 0.192 0.182906  0.186 0.192 0.132251"/>
+    <mesh name="fence_4_0" inertia="shell" vertex="0.332 0.332 0.01  0.2 0.332 0.01  0.2 0.332 0.15  0.332 0.332 0.15  0.332 0.326 0.01  0.2 0.326 0.01  0.2 0.326 0.15  0.332 0.326 0.15"/>
+    <mesh name="fence_4_1" inertia="shell" vertex="0.2 0.332 0.01  -0.332 0.332 0.01  -0.332 0.332 0.182906  -0.182 0.332 0.182906  0.2 0.332 0.130324  0.2 0.326 0.01  -0.332 0.326 0.01  -0.332 0.326 0.182906  -0.182 0.326 0.182906  0.2 0.326 0.130324"/>
+    <mesh name="corner_foot" file="corner_foot.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="scoop" file="scoop.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="corner_guide" file="corner_guide.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="rail_foot" file="rail_foot.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stand_low" file="stand_low.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="stand_high" file="stand_high.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="sensor_bracket" file="sensor_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="sensor_wheel" file="sensor_wheel.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="camera_bridge" file="camera_bridge.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="camera_head" file="camera_head.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="light_plate" file="light_plate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="light_cap" file="light_cap.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side_guide" file="side_guide.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="side_guide_upper" file="side_guide_upper.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fence_post" file="fence_post.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cable_clip" file="cable_clip.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_bottom" file="box_bottom.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_top" file="box_top.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_back" file="box_back.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_left" file="box_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_right" file="box_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_front" file="box_front.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_block_low" file="box_block_low.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_block_high" file="box_block_high.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_cube_tl" file="box_cube_tl.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_cube_tr" file="box_cube_tr.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_cube_bl" file="box_cube_bl.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_cube_br" file="box_cube_br.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="box_bar" file="box_bar.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wall" file="wall.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cover_half" file="cover_half.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fence_guide_left" file="fence_guide_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fence_guide_right" file="fence_guide_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fence_plain_left" file="fence_plain_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fence_plain_right" file="fence_plain_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pillar" file="pillar.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <body name="loop">
+      <camera name="overhead" pos="-0.045 0 0.99" quat="0.70710678 0 0 -0.70710678" fovy="53.1"/>
+
+      <!-- The four belts. The surface moves and the shape stays where it is. Belt A is the one beside the robot, and the parts ride from +Y to -Y on it. -->
+      <geom name="belt_A" class="belt" type="box" size="0.222074 0.049 0.0125" pos="-0.254 0.0532955 0.1079" quat="0.705454 -0.0483248 -0.0483248 -0.705454" surfacevel="0.05 0 0 0 0 0"/>
+      <geom name="belt_A_in" class="belt" type="cylinder" size="0.0125 0.049" pos="-0.254 0.273295 0.0776168" quat="0.533002 0.46466 -0.533002 -0.46466" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_A_out" class="belt" type="cylinder" size="0.0125 0.049" pos="-0.254 -0.166705 0.138183" quat="0.533002 0.46466 -0.533002 -0.46466" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_2" class="belt" type="box" size="0.222074 0.049 0.0125" pos="-0.0532955 -0.254 0.1079" quat="0.997662 0 -0.0683416 0" surfacevel="0.05 0 0 0 0 0"/>
+      <geom name="belt_2_in" class="belt" type="cylinder" size="0.0125 0.049" pos="-0.273295 -0.254 0.0776168" quat="0.705454 0.705454 -0.0483248 0.0483248" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_2_out" class="belt" type="cylinder" size="0.0125 0.049" pos="0.166705 -0.254 0.138183" quat="0.705454 0.705454 -0.0483248 0.0483248" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_3" class="belt" type="box" size="0.222074 0.049 0.0125" pos="0.254 -0.0532955 0.1079" quat="0.705454 0.0483248 -0.0483248 0.705454" surfacevel="0.05 0 0 0 0 0"/>
+      <geom name="belt_3_in" class="belt" type="cylinder" size="0.0125 0.049" pos="0.254 -0.273295 0.0776168" quat="0.46466 0.533002 0.46466 0.533002" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_3_out" class="belt" type="cylinder" size="0.0125 0.049" pos="0.254 0.166705 0.138183" quat="0.46466 0.533002 0.46466 0.533002" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_4" class="belt" type="box" size="0.222074 0.049 0.0125" pos="0.0532955 0.254 0.1079" quat="0 0.0683416 0 0.997662" surfacevel="0.05 0 0 0 0 0"/>
+      <geom name="belt_4_in" class="belt" type="cylinder" size="0.0125 0.049" pos="0.273295 0.254 0.0776168" quat="-0.0483248 0.0483248 0.705454 0.705454" surfacevel="0 0 0 0 0 -4"/>
+      <geom name="belt_4_out" class="belt" type="cylinder" size="0.0125 0.049" pos="-0.166705 0.254 0.138183" quat="-0.0483248 0.0483248 0.705454 0.705454" surfacevel="0 0 0 0 0 -4"/>
+
+      <!-- The conveyors' frames beside the belts, 1 mm lower, and their motors. -->
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="-0.3065 0.0532955 0.1069" quat="0.705454 -0.0483248 -0.0483248 -0.705454" material="metal"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="-0.2015 0.0532955 0.1069" quat="0.705454 -0.0483248 -0.0483248 -0.705454" material="metal"/>
+      <geom class="both" type="box" size="0.06 0.0125 0.0375" pos="-0.3225 0.2275 0.059759" quat="0.705454 -0.0483248 -0.0483248 -0.705454" material="dark"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="-0.0532955 -0.3065 0.1069" quat="0.997662 0 -0.0683416 0" material="metal"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="-0.0532955 -0.2015 0.1069" quat="0.997662 0 -0.0683416 0" material="metal"/>
+      <geom class="both" type="box" size="0.06 0.0125 0.0375" pos="-0.2275 -0.3225 0.059759" quat="0.997662 0 -0.0683416 0" material="dark"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="0.3065 -0.0532955 0.1069" quat="0.705454 0.0483248 -0.0483248 0.705454" material="metal"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="0.2015 -0.0532955 0.1069" quat="0.705454 0.0483248 -0.0483248 0.705454" material="metal"/>
+      <geom class="both" type="box" size="0.06 0.0125 0.0375" pos="0.3225 -0.2275 0.059759" quat="0.705454 0.0483248 -0.0483248 0.705454" material="dark"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="0.0532955 0.3065 0.1069" quat="0 0.0683416 0 0.997662" material="metal"/>
+      <geom class="both" type="box" size="0.222074 0.0033 0.0125" pos="0.0532955 0.2015 0.1069" quat="0 0.0683416 0 0.997662" material="metal"/>
+      <geom class="both" type="box" size="0.06 0.0125 0.0375" pos="0.2275 0.3225 0.059759" quat="0 0.0683416 0 0.997662" material="dark"/>
+
+      <!-- What the parts touch at the corners: the scoops and the corner guides, as a few solid blocks at each corner. -->
+      <geom name="scoop_ramp_1" class="solid" type="mesh" mesh="scoop_ramp_1"/>
+      <geom name="scoop_floor_1" class="solid" type="mesh" mesh="scoop_floor_1"/>
+      <geom name="scoop_side_1" class="solid" type="mesh" mesh="scoop_side_1"/>
+      <geom name="scoop_round_0_1" class="solid" type="mesh" mesh="scoop_round_0_1"/>
+      <geom name="scoop_round_1_1" class="solid" type="mesh" mesh="scoop_round_1_1"/>
+      <geom name="scoop_round_2_1" class="solid" type="mesh" mesh="scoop_round_2_1"/>
+      <geom name="scoop_end_1" class="solid" type="mesh" mesh="scoop_end_1"/>
+      <geom name="scoop_near_1" class="solid" type="mesh" mesh="scoop_near_1"/>
+      <geom name="stop_1" class="solid" type="mesh" mesh="stop_1"/>
+      <geom name="guide_1" class="solid" type="mesh" mesh="guide_1"/>
+      <geom name="guide_round_0_1" class="solid" type="mesh" mesh="guide_round_0_1"/>
+      <geom name="guide_round_1_1" class="solid" type="mesh" mesh="guide_round_1_1"/>
+      <geom name="guide_round_2_1" class="solid" type="mesh" mesh="guide_round_2_1"/>
+      <geom name="guide_wing_1" class="solid" type="mesh" mesh="guide_wing_1"/>
+      <geom name="scoop_ramp_2" class="solid" type="mesh" mesh="scoop_ramp_2"/>
+      <geom name="scoop_floor_2" class="solid" type="mesh" mesh="scoop_floor_2"/>
+      <geom name="scoop_side_2" class="solid" type="mesh" mesh="scoop_side_2"/>
+      <geom name="scoop_round_0_2" class="solid" type="mesh" mesh="scoop_round_0_2"/>
+      <geom name="scoop_round_1_2" class="solid" type="mesh" mesh="scoop_round_1_2"/>
+      <geom name="scoop_round_2_2" class="solid" type="mesh" mesh="scoop_round_2_2"/>
+      <geom name="scoop_end_2" class="solid" type="mesh" mesh="scoop_end_2"/>
+      <geom name="scoop_near_2" class="solid" type="mesh" mesh="scoop_near_2"/>
+      <geom name="stop_2" class="solid" type="mesh" mesh="stop_2"/>
+      <geom name="guide_2" class="solid" type="mesh" mesh="guide_2"/>
+      <geom name="guide_round_0_2" class="solid" type="mesh" mesh="guide_round_0_2"/>
+      <geom name="guide_round_1_2" class="solid" type="mesh" mesh="guide_round_1_2"/>
+      <geom name="guide_round_2_2" class="solid" type="mesh" mesh="guide_round_2_2"/>
+      <geom name="guide_wing_2" class="solid" type="mesh" mesh="guide_wing_2"/>
+      <geom name="scoop_ramp_3" class="solid" type="mesh" mesh="scoop_ramp_3"/>
+      <geom name="scoop_floor_3" class="solid" type="mesh" mesh="scoop_floor_3"/>
+      <geom name="scoop_side_3" class="solid" type="mesh" mesh="scoop_side_3"/>
+      <geom name="scoop_round_0_3" class="solid" type="mesh" mesh="scoop_round_0_3"/>
+      <geom name="scoop_round_1_3" class="solid" type="mesh" mesh="scoop_round_1_3"/>
+      <geom name="scoop_round_2_3" class="solid" type="mesh" mesh="scoop_round_2_3"/>
+      <geom name="scoop_end_3" class="solid" type="mesh" mesh="scoop_end_3"/>
+      <geom name="scoop_near_3" class="solid" type="mesh" mesh="scoop_near_3"/>
+      <geom name="stop_3" class="solid" type="mesh" mesh="stop_3"/>
+      <geom name="guide_3" class="solid" type="mesh" mesh="guide_3"/>
+      <geom name="guide_round_0_3" class="solid" type="mesh" mesh="guide_round_0_3"/>
+      <geom name="guide_round_1_3" class="solid" type="mesh" mesh="guide_round_1_3"/>
+      <geom name="guide_round_2_3" class="solid" type="mesh" mesh="guide_round_2_3"/>
+      <geom name="guide_wing_3" class="solid" type="mesh" mesh="guide_wing_3"/>
+      <geom name="scoop_ramp_4" class="solid" type="mesh" mesh="scoop_ramp_4"/>
+      <geom name="scoop_floor_4" class="solid" type="mesh" mesh="scoop_floor_4"/>
+      <geom name="scoop_side_4" class="solid" type="mesh" mesh="scoop_side_4"/>
+      <geom name="scoop_round_0_4" class="solid" type="mesh" mesh="scoop_round_0_4"/>
+      <geom name="scoop_round_1_4" class="solid" type="mesh" mesh="scoop_round_1_4"/>
+      <geom name="scoop_round_2_4" class="solid" type="mesh" mesh="scoop_round_2_4"/>
+      <geom name="scoop_end_4" class="solid" type="mesh" mesh="scoop_end_4"/>
+      <geom name="scoop_near_4" class="solid" type="mesh" mesh="scoop_near_4"/>
+      <geom name="stop_4" class="solid" type="mesh" mesh="stop_4"/>
+      <geom name="guide_4" class="solid" type="mesh" mesh="guide_4"/>
+      <geom name="guide_round_0_4" class="solid" type="mesh" mesh="guide_round_0_4"/>
+      <geom name="guide_round_1_4" class="solid" type="mesh" mesh="guide_round_1_4"/>
+      <geom name="guide_round_2_4" class="solid" type="mesh" mesh="guide_round_2_4"/>
+      <geom name="guide_wing_4" class="solid" type="mesh" mesh="guide_wing_4"/>
+
+      <!-- The low sheets on both sides of the belts, and the side guides on belts A and 3. -->
+      <geom name="wall_A" class="solid" type="mesh" mesh="wall_A"/>
+      <geom name="fence_A_0" class="solid" type="mesh" mesh="fence_A_0"/>
+      <geom name="fence_A_1" class="solid" type="mesh" mesh="fence_A_1"/>
+      <geom name="fence_A_2" class="solid" type="mesh" mesh="fence_A_2"/>
+      <geom name="fence_A_3" class="solid" type="mesh" mesh="fence_A_3"/>
+      <geom name="side_guide_A_0" class="solid" type="mesh" mesh="side_guide_A_0"/>
+      <geom name="side_guide_A_1" class="solid" type="mesh" mesh="side_guide_A_1"/>
+      <geom name="side_guide_A_2" class="solid" type="mesh" mesh="side_guide_A_2"/>
+      <geom name="side_guide_A_3" class="solid" type="mesh" mesh="side_guide_A_3"/>
+      <geom name="side_guide_A_4" class="solid" type="mesh" mesh="side_guide_A_4"/>
+      <geom name="side_guide_A_5" class="solid" type="mesh" mesh="side_guide_A_5"/>
+      <geom name="side_guide_A_6" class="solid" type="mesh" mesh="side_guide_A_6"/>
+      <geom name="side_guide_A_7" class="solid" type="mesh" mesh="side_guide_A_7"/>
+      <geom name="side_guide_A_8" class="solid" type="mesh" mesh="side_guide_A_8"/>
+      <geom name="side_guide_A_9" class="solid" type="mesh" mesh="side_guide_A_9"/>
+      <geom name="wall_2" class="solid" type="mesh" mesh="wall_2"/>
+      <geom name="fence_2_0" class="solid" type="mesh" mesh="fence_2_0"/>
+      <geom name="fence_2_1" class="solid" type="mesh" mesh="fence_2_1"/>
+      <geom name="wall_3" class="solid" type="mesh" mesh="wall_3"/>
+      <geom name="fence_3_0" class="solid" type="mesh" mesh="fence_3_0"/>
+      <geom name="fence_3_1" class="solid" type="mesh" mesh="fence_3_1"/>
+      <geom name="fence_3_2" class="solid" type="mesh" mesh="fence_3_2"/>
+      <geom name="fence_3_3" class="solid" type="mesh" mesh="fence_3_3"/>
+      <geom name="side_guide_3_0" class="solid" type="mesh" mesh="side_guide_3_0"/>
+      <geom name="side_guide_3_1" class="solid" type="mesh" mesh="side_guide_3_1"/>
+      <geom name="side_guide_3_2" class="solid" type="mesh" mesh="side_guide_3_2"/>
+      <geom name="side_guide_3_3" class="solid" type="mesh" mesh="side_guide_3_3"/>
+      <geom name="side_guide_3_4" class="solid" type="mesh" mesh="side_guide_3_4"/>
+      <geom name="side_guide_3_5" class="solid" type="mesh" mesh="side_guide_3_5"/>
+      <geom name="side_guide_3_6" class="solid" type="mesh" mesh="side_guide_3_6"/>
+      <geom name="side_guide_3_7" class="solid" type="mesh" mesh="side_guide_3_7"/>
+      <geom name="side_guide_3_8" class="solid" type="mesh" mesh="side_guide_3_8"/>
+      <geom name="side_guide_3_9" class="solid" type="mesh" mesh="side_guide_3_9"/>
+      <geom name="wall_4" class="solid" type="mesh" mesh="wall_4"/>
+      <geom name="fence_4_0" class="solid" type="mesh" mesh="fence_4_0"/>
+      <geom name="fence_4_1" class="solid" type="mesh" mesh="fence_4_1"/>
+
+      <!-- The rest of what a robot can touch, as boxes. -->
+      <geom name="cover_0" class="solid" type="box" size="0.08825 0.1885 0.0015" pos="-0.10025 0 0.1255"/>
+      <geom name="cover_1" class="solid" type="box" size="0.08825 0.1885 0.0015" pos="0.10025 0 0.1255"/>
+      <geom name="camera_post" class="solid" type="box" size="0.012 0.012 0.456" pos="0 0 0.472"/>
+      <geom name="camera_head" class="solid" type="box" size="0.062 0.022 0.0735" pos="0 0 1.0015"/>
+      <geom name="shelf" class="both" type="box" size="0.4064 0.5482 0.009" pos="0 0.1418 -0.009" material="wood"/>
+      <geom name="control_box" class="solid" type="box" size="0.16 0.0746094 0.0705" pos="0.16 0.614609 0.0736"/>
+      <geom name="upright_0" class="solid" type="box" size="0.024 0.024 0.138" pos="-0.361 -0.361 0.138"/>
+      <geom name="upright_1" class="solid" type="box" size="0.024 0.024 0.138" pos="-0.361 0.361 0.138"/>
+
+      <!-- Bought parts, drawn as plain boxes and cylinders: the frame's channels and blocks, the uprights, the camera post, the sensors and the desk frame. -->
+      <geom class="visual" type="box" size="0.00125 0.192 0.02275" pos="-0.19075 0 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.00125 0.192 0.02275" pos="-0.14525 0 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.024 0.192 0.00125" pos="-0.168 0 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.00125 0.192 0.02275" pos="0.14525 0 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.00125 0.192 0.02275" pos="0.19075 0 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.024 0.192 0.00125" pos="0.168 0 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 -0.19075 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 -0.14525 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.024 0.00125" pos="0 -0.168 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 -0.11875 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 -0.07325 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.024 0.00125" pos="0 -0.096 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 0.07325 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 0.11875 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.024 0.00125" pos="0 0.096 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 0.14525 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.00125 0.02275" pos="0 0.19075 0.03325" material="metal"/>
+      <geom class="visual" type="box" size="0.144 0.024 0.00125" pos="0 0.168 0.00925" material="metal"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="-0.138 -0.168 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="0.138 -0.168 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="-0.138 -0.096 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="0.138 -0.096 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="-0.138 0.096 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="0.138 0.096 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="-0.138 0.168 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.006 0.0215 0.0215" pos="0.138 0.168 0.032" material="steel"/>
+      <geom class="visual" type="box" size="0.00125 0.024 0.132" pos="-0.38375 -0.361 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.02275 0.00125 0.132" pos="-0.35975 -0.38375 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.02275 0.00125 0.132" pos="-0.35975 -0.33825 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.016 0.016 0.006" pos="-0.361 -0.361 0.27" material="steel"/>
+      <geom class="visual" type="box" size="0.03 0.02 0.002" pos="-0.307 -0.361 0.002" material="steel"/>
+      <geom class="visual" type="box" size="0.002 0.02 0.034" pos="-0.335 -0.361 0.034" material="steel"/>
+      <geom class="visual" type="box" size="0.00125 0.024 0.132" pos="-0.38375 0.361 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.02275 0.00125 0.132" pos="-0.35975 0.33825 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.02275 0.00125 0.132" pos="-0.35975 0.38375 0.132" material="metal"/>
+      <geom class="visual" type="box" size="0.016 0.016 0.006" pos="-0.361 0.361 0.27" material="steel"/>
+      <geom class="visual" type="box" size="0.03 0.02 0.002" pos="-0.307 0.361 0.002" material="steel"/>
+      <geom class="visual" type="box" size="0.002 0.02 0.034" pos="-0.335 0.361 0.034" material="steel"/>
+      <geom class="visual" type="box" size="0.012 0.012 0.456" pos="0 0 0.472" material="metal"/>
+      <geom class="visual" type="box" size="0.017 0.017 0.02" pos="-0.045 0 1.02" material="black"/>
+      <geom class="visual" type="box" size="0.018 0.02 0.005" pos="0 0 1.066" material="white"/>
+      <geom class="visual" type="cylinder" size="0.009 0.006" pos="-0.045 0 0.996" material="black"/>
+      <geom class="visual" type="box" size="0.012 0.00685 0.0182" pos="-0.2914 0.02665 0.0574" material="white"/>
+      <geom class="visual" type="cylinder" size="0.016 0.0015" pos="-0.2719 0.0315 0.08325" quat="0.707107 0 0.707107 0" material="black"/>
+      <geom class="visual" type="box" size="0.00685 0.012 0.0182" pos="-0.02665 -0.2914 0.0574" material="white"/>
+      <geom class="visual" type="cylinder" size="0.016 0.0015" pos="-0.0315 -0.2719 0.08325" quat="0.5 -0.5 0.5 0.5" material="black"/>
+      <geom class="visual" type="box" size="0.012 0.00685 0.0182" pos="0.2914 -0.02665 0.0574" material="white"/>
+      <geom class="visual" type="cylinder" size="0.016 0.0015" pos="0.2719 -0.0315 0.08325" quat="0 -0.707107 0 0.707107" material="black"/>
+      <geom class="visual" type="box" size="0.00685 0.012 0.0182" pos="0.02665 0.2914 0.0574" material="white"/>
+      <geom class="visual" type="cylinder" size="0.016 0.0015" pos="0.0315 0.2719 0.08325" quat="0.5 0.5 0.5 -0.5" material="black"/>
+      <geom class="visual" type="box" size="0.09475 0.01245 0.059" pos="0.10725 0.67245 0.071" material="black"/>
+      <geom class="visual" type="cylinder" size="0.02 0.012" pos="0.262 0.676 0.107" quat="0.707107 0.707107 0 0" rgba="0.85 0.17 0.17 1"/>
+      <geom class="visual" type="box" size="0.035 0.025 0.291" pos="0 -0.3614 -0.315" material="dark"/>
+      <geom class="visual" type="box" size="0.32 0.04 0.015" pos="0 -0.3614 -0.621" material="dark"/>
+      <geom class="visual" type="box" size="0.2895 0.022 0.003" pos="0 -0.3614 -0.021" material="dark"/>
+      <geom class="visual" type="cylinder" size="0.035 0.015" pos="-0.29 -0.3614 -0.671" quat="0.707107 0.707107 0 0" material="black"/>
+      <geom class="visual" type="cylinder" size="0.035 0.015" pos="0.29 -0.3614 -0.671" quat="0.707107 0.707107 0 0" material="black"/>
+      <geom class="visual" type="box" size="0.035 0.025 0.291" pos="0 0.5486 -0.315" material="dark"/>
+      <geom class="visual" type="box" size="0.32 0.04 0.015" pos="0 0.5486 -0.621" material="dark"/>
+      <geom class="visual" type="box" size="0.2895 0.022 0.003" pos="0 0.5486 -0.021" material="dark"/>
+      <geom class="visual" type="cylinder" size="0.035 0.015" pos="-0.29 0.5486 -0.671" quat="0.707107 0.707107 0 0" material="black"/>
+      <geom class="visual" type="cylinder" size="0.035 0.015" pos="0.29 0.5486 -0.671" quat="0.707107 0.707107 0 0" material="black"/>
+      <geom class="visual" type="box" size="0.015 0.433 0.02" pos="-0.045 0.0936 -0.038" material="dark"/>
+      <geom class="visual" type="box" size="0.015 0.433 0.02" pos="0.045 0.0936 -0.038" material="dark"/>
+
+      <!-- Our own printed and cut parts, from the CAD. -->
+      <geom class="visual" type="mesh" mesh="corner_foot" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="corner_foot" pos="0.1615 -0.254 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="corner_foot" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="corner_foot" pos="-0.1615 0.254 0" quat="0 0 0 1" material="print"/>
+      <geom class="visual" type="mesh" mesh="scoop" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="scoop" pos="0.1615 -0.254 0" material="orange"/>
+      <geom class="visual" type="mesh" mesh="scoop" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="scoop" pos="-0.1615 0.254 0" quat="0 0 0 1" material="orange"/>
+      <geom class="visual" type="mesh" mesh="corner_guide" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="corner_guide" pos="0.1615 -0.254 0" material="orange"/>
+      <geom class="visual" type="mesh" mesh="corner_guide" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="corner_guide" pos="-0.1615 0.254 0" quat="0 0 0 1" material="orange"/>
+      <geom class="visual" type="mesh" mesh="rail_foot" pos="0 0 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="rail_foot" pos="0 0 0" quat="0.707107 0 0 0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="rail_foot" pos="0 0 0" quat="0 0 0 1" material="print"/>
+      <geom class="visual" type="mesh" mesh="rail_foot" pos="0 0 0" quat="0.707107 0 0 -0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_low" pos="-0.254 0 0" quat="0.707107 0 0 -0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_low" pos="0 -0.254 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_low" pos="0.254 0 0" quat="0.707107 0 0 0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_low" pos="0 0.254 0" quat="0 0 0 1" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_high" pos="-0.254 0 0" quat="0.707107 0 0 -0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_high" pos="0 -0.254 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_high" pos="0.254 0 0" quat="0.707107 0 0 0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="stand_high" pos="0 0.254 0" quat="0 0 0 1" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_bracket" pos="-0.254 0.0369651 0.122883" quat="0.705454 -0.0483248 -0.0483248 -0.705454" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_bracket" pos="-0.0369651 -0.254 0.122883" quat="0.997662 0 -0.0683416 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_bracket" pos="0.254 -0.0369651 0.122883" quat="0.705454 0.0483248 -0.0483248 0.705454" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_bracket" pos="0.0369651 0.254 0.122883" quat="0 0.0683416 0 0.997662" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_wheel" pos="-0.254 0.0369651 0.122883" quat="0.705454 -0.0483248 -0.0483248 -0.705454" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_wheel" pos="-0.0369651 -0.254 0.122883" quat="0.997662 0 -0.0683416 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_wheel" pos="0.254 -0.0369651 0.122883" quat="0.705454 0.0483248 -0.0483248 0.705454" material="print"/>
+      <geom class="visual" type="mesh" mesh="sensor_wheel" pos="0.0369651 0.254 0.122883" quat="0 0.0683416 0 0.997662" material="print"/>
+      <geom class="visual" type="mesh" mesh="camera_bridge" pos="0 0 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="camera_head" pos="0 0 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="light_plate" pos="0 0 0" rgba="0.211 0.22 0.229 1"/>
+      <geom class="visual" type="mesh" mesh="light_cap" pos="0 0 0" material="white"/>
+      <geom class="visual" type="mesh" mesh="side_guide" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="side_guide" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="side_guide_upper" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="side_guide_upper" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="orange"/>
+      <geom class="visual" type="mesh" mesh="fence_post" pos="-0.254 -0.1615 0" quat="0.707107 0 0 -0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="fence_post" pos="0.1615 -0.254 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="fence_post" pos="0.254 0.1615 0" quat="0.707107 0 0 0.707107" material="print"/>
+      <geom class="visual" type="mesh" mesh="fence_post" pos="-0.1615 0.254 0" quat="0 0 0 1" material="print"/>
+      <geom class="visual" type="mesh" mesh="cable_clip" pos="-0.088 0 0" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="cable_clip" pos="-0.016 0 0" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="cable_clip" pos="0.056 0 0" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_bottom" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_top" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_back" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_left" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_right" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_front" pos="0 0.54 0.0031" rgba="0.358 0.372 0.39 1"/>
+      <geom class="visual" type="mesh" mesh="box_block_low" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_block_low" pos="0.286 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_block_high" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_block_high" pos="0.286 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_cube_tl" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_cube_tr" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_cube_bl" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_cube_br" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_bar" pos="0 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="box_bar" pos="0.14 0.54 0.0031" rgba="0.424 0.541 0.465 1"/>
+      <geom class="visual" type="mesh" mesh="wall" pos="0 0 0" material="black"/>
+      <geom class="visual" type="mesh" mesh="wall" pos="0 0 0" quat="0.707107 0 0 0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="wall" pos="0 0 0" quat="0 0 0 1" material="black"/>
+      <geom class="visual" type="mesh" mesh="wall" pos="0 0 0" quat="0.707107 0 0 -0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="cover_half" pos="0 0 0" material="black"/>
+      <geom class="visual" type="mesh" mesh="cover_half" pos="0 0 0" quat="0 0 0 1" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_guide_left" pos="0 0 0" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_guide_left" pos="0 0 0" quat="0 0 0 1" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_guide_right" pos="0 0 0" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_guide_right" pos="0 0 0" quat="0 0 0 1" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_plain_left" pos="0 0 0" quat="0.707107 0 0 0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_plain_left" pos="0 0 0" quat="0.707107 0 0 -0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_plain_right" pos="0 0 0" quat="0.707107 0 0 0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="fence_plain_right" pos="0 0 0" quat="0.707107 0 0 -0.707107" material="black"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="-0.159996 -0.152 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="-0.159996 0.152 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="-0.0319956 -0.16 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="-0.0319956 0.16 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="0.159996 0.152 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="0.159996 -0.152 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="0.0319956 0.16 0" material="print"/>
+      <geom class="visual" type="mesh" mesh="pillar" pos="0.0319956 -0.16 0" material="print"/>
+    </body>
+  </worldbody>
+</mujoco>

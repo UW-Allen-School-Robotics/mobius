@@ -1,0 +1,33 @@
+<mujoco model="franka-fr3-duo">
+  <!-- Two Franka FR3 arms with Franka Hands, at the angles of Franka's own Duo mount. The origin is the mount's: each base stands 50.18 mm to its side.
+       The angles are from kinematics.yaml of fr3_duo_mount_v0_3 in github.com/frankarobotics/franka_description. The block and the post are plain
+       stand-ins for the mount. The arms are MuJoCo Menagerie's, under the Apache 2.0 licence in menagerie/franka_fr3. -->
+  <compiler angle="radian"/>
+  <option integrator="implicitfast"/>
+
+  <asset>
+    <model name="arm" file="../menagerie/franka_fr3/fr3_franka_hand.xml"/>
+  </asset>
+
+  <worldbody>
+    <body name="duo">
+      <geom type="box" size="0.0825 0.105 0.1075" pos="-0.0595 0 0.0575" rgba="0.93 0.94 0.95 1" name="mount_block"/>
+      <geom type="box" size="0.06 0.06 0.084" pos="-0.037 0 -0.146" rgba="0.66 0.69 0.73 1" name="mount_post"/>
+      <geom type="box" size="0.11 0.11 0.006" pos="-0.037 0 -0.056" rgba="0.66 0.69 0.73 1" name="mount_plate"/>
+      <geom type="box" size="0.128 0.125 0.01" pos="-0.036 0 -0.24" rgba="0.80 0.82 0.85 1" name="mount_foot"/>
+      <frame pos="0 0.05018 0" quat="0.865807 -0.436878 0.0222879 -0.242939">
+        <attach model="arm" body="base" prefix="left/"/>
+      </frame>
+      <frame pos="0 -0.05018 0" quat="0.865807 0.436878 0.0222879 0.242939">
+        <attach model="arm" body="base" prefix="right/"/>
+      </frame>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="duo" body2="left/fr3_link1"/>
+    <exclude body1="duo" body2="left/fr3_link2"/>
+    <exclude body1="duo" body2="right/fr3_link1"/>
+    <exclude body1="duo" body2="right/fr3_link2"/>
+  </contact>
+</mujoco>

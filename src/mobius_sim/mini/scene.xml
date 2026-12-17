@@ -1,0 +1,66 @@
+<mujoco model="mobius-mini">
+  <!-- MÖBIUS Mini with a Franka FR3 Duo. Open it in MuJoCo's viewer:  python -m mujoco.viewer --mjcf=scene.xml
+       The belts run from the first step. Press "Load key" to put the arms at their start, where they wait over belt A.
+       mobius_sim.mini_scene() gives the same scene in Python, at its start. -->
+  <compiler angle="radian"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="5"/>
+  <statistic center="-0.25 0 0.2" extent="1.5"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1200" azimuth="140" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.25 0.25 0.25" specular="0 0 0"/>
+    <quality shadowsize="4096"/>
+    <map znear="0.005" shadowclip="1.5"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.93 0.94 0.95" rgb2="0.78 0.81 0.84" width="256" height="256"/>
+    <model name="loop" file="loop.xml"/>
+    <model name="duo" file="duo.xml"/>
+    <model name="round-peg" file="pegs/round-peg/round-peg.xml"/>
+    <model name="hexagon-peg" file="pegs/hexagon-peg/hexagon-peg.xml"/>
+    <model name="rectangle-peg" file="pegs/rectangle-peg/rectangle-peg.xml"/>
+  </asset>
+
+  <worldbody>
+    <light pos="-0.6 0.8 2.2" dir="0.25 -0.3 -1" type="directional" diffuse="0.55 0.55 0.55" specular="0.15 0.15 0.15"/>
+    <light pos="0.8 -0.9 2.2" dir="-0.35 0.4 -1" type="directional" diffuse="0.25 0.25 0.25" specular="0 0 0" castshadow="false"/>
+    <geom name="floor" type="plane" size="4 4 0.1" pos="0 0 -0.706" rgba="0.74 0.76 0.78 1"/>
+    <camera name="view" pos="1.05 1.55 1.35" xyaxes="-0.75 0.66 0 -0.31 -0.35 0.88" fovy="48"/>
+    <attach model="loop" body="loop" prefix="loop/"/>
+    <body name="bench">
+      <geom type="box" size="0.254 0.61 0.01" pos="-0.662 0 0.284" rgba="0.80 0.62 0.42 1" name="bench_top"/>
+      <geom type="box" size="0.02 0.02 0.449" pos="-0.881 -0.574 -0.175" rgba="0.20 0.21 0.23 1"/>
+      <geom type="cylinder" size="0.041 0.012" pos="-0.881 -0.554 -0.665" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.19 0.19 1"/>
+      <geom type="box" size="0.02 0.02 0.449" pos="-0.881 0.574 -0.175" rgba="0.20 0.21 0.23 1"/>
+      <geom type="cylinder" size="0.041 0.012" pos="-0.881 0.554 -0.665" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.19 0.19 1"/>
+      <geom type="box" size="0.02 0.02 0.449" pos="-0.443 -0.574 -0.175" rgba="0.20 0.21 0.23 1"/>
+      <geom type="cylinder" size="0.041 0.012" pos="-0.443 -0.554 -0.665" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.19 0.19 1"/>
+      <geom type="box" size="0.02 0.02 0.449" pos="-0.443 0.574 -0.175" rgba="0.20 0.21 0.23 1"/>
+      <geom type="cylinder" size="0.041 0.012" pos="-0.443 0.554 -0.665" quat="0.70710678 0.70710678 0 0" rgba="0.88 0.19 0.19 1"/>
+      <geom type="box" size="0.199 0.001 0.13" pos="-0.662 -0.573 0.144" rgba="0.20 0.21 0.23 1"/>
+      <geom type="box" size="0.199 0.001 0.13" pos="-0.662 0.573 0.144" rgba="0.20 0.21 0.23 1"/>
+      <geom type="box" size="0.175 0.498 0.0075" pos="-0.662 0 -0.1255" rgba="0.80 0.62 0.42 1"/>
+      <geom type="box" size="0.009 0.384 0.131" pos="-0.399 0 0.137" rgba="0.95 0.85 0.64 1"/>
+      <geom type="box" size="0.019 0.384 0.0445" pos="-0.427 0 0.2295" rgba="0.95 0.85 0.64 1"/>
+      <geom type="box" size="0.178 0.241 0.0445" pos="-0.698 -0.16 -0.0615" rgba="0.20 0.21 0.23 1"/>
+    </body>
+    <frame pos="-0.72 0 0.544">
+      <attach model="duo" body="duo" prefix="duo/"/>
+    </frame>
+    <frame pos="-0.055 -0.254 0.120783" quat="0.997662 0 -0.0683416 0">
+      <attach model="round-peg" body="round-peg" prefix="peg_1/"/>
+    </frame>
+    <frame pos="0.254 -0.055 0.120783" quat="0.705454 0.0483248 -0.0483248 0.705454">
+      <attach model="hexagon-peg" body="hexagon-peg" prefix="peg_2/"/>
+    </frame>
+    <frame pos="0.055 0.254 0.120783" quat="0 0.0683416 0 0.997662">
+      <attach model="rectangle-peg" body="rectangle-peg" prefix="peg_3/"/>
+    </frame>
+  </worldbody>
+
+  <keyframe>
+    <key name="start" qpos="0.673 0.7006 0.1223 -2.1339 1.8569 2.4354 -2.3299 0.04 0.04 -0.0513 1.1486 -0.3923 -1.9011 1.7721 3.7001 2.186 0.04 0.04 -0.0590909 -0.254 0.150503 0.997662 0 -0.0683416 0 0.254 -0.0590909 0.150503 0.705454 0.0483248 -0.0483248 0.705454 0.0590909 0.254 0.150503 0 0.0683416 0 0.997662"
+      ctrl="0.673 0.7006 0.1223 -2.1339 1.8569 2.4354 -2.3299 255 -0.0513 1.1486 -0.3923 -1.9011 1.7721 3.7001 2.186 255"/>
+  </keyframe>
+</mujoco>
