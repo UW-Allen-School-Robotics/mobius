@@ -1,11 +1,12 @@
 # Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
 name: fmb-quadrant
-description: The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB).
+description: The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation
+  Benchmark (FMB). The hexagon hole is 1 mm smaller than FMB's, so the round peg stays out of it.
 category:
 - fixture
 - plate
 - fmb
-mass: 0.48675
+mass: 0.49026
 dimensions:
 - 0.133
 - 0.27506
@@ -50,9 +51,9 @@ mobius:
     - 0.05
     depth: 0.05
     opening:
-    - 0.0324
-    - 0.0374
-    clearance: 0.0015
+    - 0.0314
+    - 0.0363
+    clearance: 0.001
   - name: rectangle
     accepts: rectangle-peg
     top:
@@ -66,7 +67,7 @@ mobius:
     clearance: 0.0015
 provenance:
   geometry: plate.step, by The MÖBIUS Authors
-  step_sha256: 2237ffbe485b281791aec8c7aeb2640dc646c6c7c3b2ea7f4db8d4399281417e
+  step_sha256: c5c4fa3be6e1d22a72d14aa398d2a3800ec336af52bbd74aebee1993540216c7
   license: CC-BY-4.0
   unmeasured:
   - mass

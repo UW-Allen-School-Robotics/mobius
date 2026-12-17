@@ -95,7 +95,9 @@ def test_which_holes_a_peg_falls_through(plate, peg, guided):
     m = fit_check.world(ASSETS, plate, peg, guided, 0.002)
     d = mujoco.MjData(m)
     for h in ASSETS.get(plate)["mobius"]["holes"]:
-        assert h["clearance"] == 0.0015
+        own = ASSETS.get(h["accepts"])["geometric_properties"]
+        width = own["across_flats"] if own["type"] == "prism" else 2 * own["radius"] if own["type"] == "cylinder" else min(own["size"][:2])
+        assert h["clearance"] > 0 and abs(min(h["opening"]) - width - 2 * h["clearance"]) < 1e-4       # meta.yaml rounds sizes to 0.1 mm
         at = fit_check.start(ASSETS, peg, h)
         fell = any(fit_check.drop(ASSETS, m, d, peg, h, guided, at, yaw) for yaw in np.radians(range(0, 180, 15)))
         assert fell == ((peg, h["name"]) in PASSES), h["name"]

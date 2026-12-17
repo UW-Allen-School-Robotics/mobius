@@ -346,7 +346,7 @@ const CATALOG = {
     "trials": 12,
     "successes": 12,
     "arm_height_mm": 250,
-    "date": "2026-12-14"
+    "date": "2026-12-16"
    },
    "id": "drop-through",
    "clip": [
@@ -395,7 +395,7 @@ const CATALOG = {
     "benchmark": "FMB",
     "task": "Peg insertion",
     "kind": "direct",
-    "differs": "The holes are as deep as FMB's. Our pegs are 60 mm long, and FMB's are 100 or 150 mm.",
+    "differs": "The holes are as deep as FMB's. Our pegs are 60 mm long, and FMB's are 100 or 150 mm. The hexagon peg has 1.0 mm of room on each side, and FMB's has 1.5 mm.",
     "link": "https://functional-manipulation-benchmark.github.io/"
    },
    "simulated": {
@@ -404,7 +404,7 @@ const CATALOG = {
     "trials": 12,
     "successes": 12,
     "arm_height_mm": 250,
-    "date": "2026-12-14"
+    "date": "2026-12-16"
    },
    "id": "fmb-insertion",
    "clip": [
@@ -1791,7 +1791,7 @@ const CATALOG = {
    "kind": "quadrant",
    "standard": 1,
    "by": "The MÖBIUS Authors",
-   "summary": "The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB).",
+   "summary": "The three holes are 50 mm deep. They copy the small round, hexagon and rectangle from the Functional Manipulation Benchmark (FMB). The hexagon hole is 1 mm smaller than FMB's, so the round peg stays out of it.",
    "tasks": [
     "fmb-insertion"
    ],
@@ -2942,7 +2942,7 @@ const CATALOG = {
  "boards": [
   {
    "id": "drop",
-   "code": "MB-BFTXB",
+   "code": "MB-YV3Q8",
    "name": "Drop",
    "summary": "Put each peg through its own hole. The holes are shallow.",
    "trials": 400,
@@ -2976,7 +2976,7 @@ const CATALOG = {
   },
   {
    "id": "peg",
-   "code": "MB-43SK0",
+   "code": "MB-A17W0",
    "name": "Peg",
    "summary": "Put each peg through its own hole. The holes are 50 mm deep.",
    "trials": 400,
@@ -3039,7 +3039,7 @@ const CATALOG = {
   {
    "id": "two-yam-arms",
    "name": "Two YAM arms on the Peg test",
-   "test": "MB-43SK0",
+   "test": "MB-A17W0",
    "missing": 14
   }
  ],

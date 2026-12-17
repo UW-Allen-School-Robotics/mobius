@@ -26,10 +26,10 @@ assets.get("fmb-quadrant")["mobius"]["holes"]    # where each hole is, and which
 | Model | What it is |
 |---|---|
 | `round-peg`, `hexagon-peg`, `rectangle-peg` | Three pegs with the sections of FMB's small set, 60 mm long |
-| `fmb-quadrant` | The plate with their three holes, 50 mm deep, with 1.5 mm of clearance on each side |
+| `fmb-quadrant` | The plate with their three holes, 50 mm deep, with 1.5 mm of clearance on each side. The hexagon hole has 1.0 mm. |
 | `maze-quadrant` | The plate with a 3 mm steel pin in each of its three holes |
 | `maze-stairs-2`, `maze-forks-3` | Two parts with a maze cut into them. Their `meta.yaml` has the level, the seed and the route. |
-| `shapes-quadrant` | The easier plate. The hexagon hole is 10 mm deep, and sleeves make the rectangle and round holes 24 mm deep. |
+| `shapes-quadrant` | The easier plate. The hexagon hole is 10 mm deep, and sleeves make the rectangle and round holes 24 mm deep. The clearances are the same as on `fmb-quadrant`. |
 
 ## Before you use them
 
@@ -45,9 +45,12 @@ Every peg starts upright, so the check doesn't cover a tilted peg.
 
 | | Round hole | Hexagon hole | Rectangle hole |
 |---|---|---|---|
-| Round peg | Passes | Stops. The CAD sizes leave no clearance at all. | Stops |
+| Round peg | Passes | Stops. It is 0.5 mm too big on each side. | Stops |
 | Hexagon peg | **Passes**, with 0.7 mm on each side | Passes | Stops |
 | Rectangle peg | Stops | Stops | Passes |
+
+The check also drops each peg at its own hole 40 times, up to 1 mm and 2° off. The round and rectangle pegs fell in every time. The hexagon peg fell
+in 31 times, because its hole is the tightest.
 
 ## Add a model
 

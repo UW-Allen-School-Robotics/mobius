@@ -1,10 +1,11 @@
 # Written by tools/build_sim.py. Edit the CAD, entry.toml or the script instead.
 name: shapes-quadrant
-description: This is the easy version of the FMB quadrant, with the same three shapes. The hexagon hole is 10 mm deep, and the other two are 24 mm deep.
+description: This is the easy version of the FMB quadrant, with the same three shapes. The hexagon hole is 10 mm deep, and
+  the other two are 24 mm deep.
 category:
 - fixture
 - plate
-mass: 0.2542
+mass: 0.2549
 dimensions:
 - 0.133
 - 0.27506
@@ -37,9 +38,9 @@ mobius:
     - 0.01
     depth: 0.01
     opening:
-    - 0.0324
-    - 0.0374
-    clearance: 0.0015
+    - 0.0314
+    - 0.0363
+    clearance: 0.001
   - name: rectangle
     accepts: rectangle-peg
     top:
@@ -64,7 +65,7 @@ mobius:
     clearance: 0.0015
 provenance:
   geometry: plate.step, by The MÖBIUS Authors
-  step_sha256: c27595ee526751cdcda6ba202977653ba0588dca9d42dd68087ffee059d2d703
+  step_sha256: 413aecb09d5ea7ab096b50675ee7765cdb664c8a20c9cc5bcf71a025be2cd0c5
   license: CC-BY-4.0
   unmeasured:
   - mass

@@ -118,7 +118,7 @@ A second D405 is the robot's top camera. It sits where I2RT's
 between the two arms, 166 mm behind their bases, 954 mm above them and tilted 60° down. It belongs to the robot, so a policy may always use it. MÖBIUS's own
 overhead camera is for the experiments that allow it.
 
-The gains are the model's own, so the arm gives way by 1 to 2 mm under a load. The holes have 1.5 mm of clearance, so a policy has to correct for it.
+The gains are the model's own, so the arm gives way by 1 to 2 mm under a load. The holes have 1.0 to 1.5 mm of clearance, so a policy has to correct for it.
 
 To use another arm, describe it with `mobius_sim.Robot`: its MuJoCo file, its joints, its gripper, its cameras and where it stands.
 
