@@ -1,8 +1,8 @@
 {
  "standard": 1,
- "sha256": "2237ffbe485b281791aec8c7aeb2640dc646c6c7c3b2ea7f4db8d4399281417e",
+ "sha256": "c5c4fa3be6e1d22a72d14aa398d2a3800ec336af52bbd74aebee1993540216c7",
  "shape": {
-  "plate.step": "6ff48469128c"
+  "plate.step": "0a3c5cc1c63a"
  },
  "ok": true,
  "rules": [

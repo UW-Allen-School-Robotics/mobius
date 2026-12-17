@@ -22,4 +22,4 @@ policy = "A script that is told where the peg is"
 trials = 12
 successes = 12
 arm_height_mm = 250
-date = "2026-12-14"
+date = "2026-12-16"

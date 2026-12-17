@@ -10,13 +10,13 @@
      "peg": "hexagon-peg",
      "mode": "free",
      "drops": 40,
-     "passed": 40
+     "passed": 31
     },
     {
      "peg": "hexagon-peg",
      "mode": "guided",
      "drops": 40,
-     "passed": 40
+     "passed": 36
     },
     {
      "peg": "rectangle-peg",
@@ -62,9 +62,9 @@
      "own": true,
      "mode": "free",
      "drops": 72,
-     "passed": 39,
-     "gap_mm": 1.5,
-     "angles_with_a_gap": 33
+     "passed": 21,
+     "gap_mm": 1.0,
+     "angles_with_a_gap": 21
     },
     {
      "peg": "hexagon-peg",
@@ -95,9 +95,9 @@
      "own": true,
      "mode": "guided",
      "drops": 72,
-     "passed": 39,
-     "gap_mm": 1.5,
-     "angles_with_a_gap": 33
+     "passed": 21,
+     "gap_mm": 1.0,
+     "angles_with_a_gap": 21
     },
     {
      "peg": "hexagon-peg",
@@ -129,7 +129,7 @@
      "mode": "free",
      "drops": 72,
      "passed": 0,
-     "gap_mm": -0.95,
+     "gap_mm": -1.45,
      "angles_with_a_gap": 0
     },
     {
@@ -162,7 +162,7 @@
      "mode": "guided",
      "drops": 72,
      "passed": 0,
-     "gap_mm": -0.95,
+     "gap_mm": -1.45,
      "angles_with_a_gap": 0
     },
     {
@@ -195,7 +195,7 @@
      "mode": "free",
      "drops": 72,
      "passed": 0,
-     "gap_mm": 0.0,
+     "gap_mm": -0.5,
      "angles_with_a_gap": 0
     },
     {
@@ -228,7 +228,7 @@
      "mode": "guided",
      "drops": 72,
      "passed": 0,
-     "gap_mm": 0.0,
+     "gap_mm": -0.5,
      "angles_with_a_gap": 0
     },
     {
@@ -250,13 +250,13 @@
      "peg": "hexagon-peg",
      "mode": "free",
      "drops": 40,
-     "passed": 40
+     "passed": 31
     },
     {
      "peg": "hexagon-peg",
      "mode": "guided",
      "drops": 40,
-     "passed": 40
+     "passed": 36
     },
     {
      "peg": "rectangle-peg",
@@ -291,9 +291,9 @@
      "own": true,
      "mode": "free",
      "drops": 72,
-     "passed": 39,
-     "gap_mm": 1.5,
-     "angles_with_a_gap": 33
+     "passed": 21,
+     "gap_mm": 1.0,
+     "angles_with_a_gap": 21
     },
     {
      "peg": "hexagon-peg",
@@ -324,9 +324,9 @@
      "own": true,
      "mode": "guided",
      "drops": 72,
-     "passed": 39,
-     "gap_mm": 1.5,
-     "angles_with_a_gap": 33
+     "passed": 21,
+     "gap_mm": 1.0,
+     "angles_with_a_gap": 21
     },
     {
      "peg": "hexagon-peg",
@@ -358,7 +358,7 @@
      "mode": "free",
      "drops": 72,
      "passed": 0,
-     "gap_mm": -0.95,
+     "gap_mm": -1.45,
      "angles_with_a_gap": 0
     },
     {
@@ -391,7 +391,7 @@
      "mode": "guided",
      "drops": 72,
      "passed": 0,
-     "gap_mm": -0.95,
+     "gap_mm": -1.45,
      "angles_with_a_gap": 0
     },
     {
@@ -424,7 +424,7 @@
      "mode": "free",
      "drops": 72,
      "passed": 0,
-     "gap_mm": 0.0,
+     "gap_mm": -0.5,
      "angles_with_a_gap": 0
     },
     {
@@ -457,7 +457,7 @@
      "mode": "guided",
      "drops": 72,
      "passed": 0,
-     "gap_mm": 0.0,
+     "gap_mm": -0.5,
      "angles_with_a_gap": 0
     },
     {

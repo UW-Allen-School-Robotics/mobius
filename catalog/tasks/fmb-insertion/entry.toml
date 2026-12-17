@@ -19,7 +19,7 @@ proof = "site/img/insert.webp"
 benchmark = "FMB"
 task = "Peg insertion"
 kind = "direct"
-differs = "The holes are as deep as FMB's. Our pegs are 60 mm long, and FMB's are 100 or 150 mm."
+differs = "The holes are as deep as FMB's. Our pegs are 60 mm long, and FMB's are 100 or 150 mm. The hexagon peg has 1.0 mm of room on each side, and FMB's has 1.5 mm."
 link = "https://functional-manipulation-benchmark.github.io/"
 
 [simulated]
@@ -28,4 +28,4 @@ policy = "A script that is told where the peg is"
 trials = 12
 successes = 12
 arm_height_mm = 250
-date = "2026-12-14"
+date = "2026-12-16"
