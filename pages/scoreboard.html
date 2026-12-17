@@ -6,12 +6,13 @@ scripts: scoreboard.js
   <section class="panel" id="scores" aria-labelledby="sc-h">
     <header class="sechead">
       <h1 id="sc-h">Scoreboard</h1>
-      <p class="muted">Each test has its own table and its own code. Two scores share a table only when the tasks, the objects and every
-        condition match. The robot and its cameras can differ.</p>
+      <p class="muted">Each test has its own table and code. Scores are compared only when the tasks, objects and conditions match. Robots and cameras can differ.</p>
     </header>
     <div class="chips" role="group" aria-label="Which runs to show" id="score-kind"></div>
     <div class="boards" id="boards"></div>
     <p class="fine">MÖBIUS computes every score from the run's log. Progress is the average share of
       a task's steps that the robot completes. The range under each success rate is a 95% confidence interval. Robots share a place when their
       intervals overlap.</p>
+    <h2 class="subhead" id="new-setups">Coming next: a score on new setups</h2>
+    <p class="muted">Robots can memorize a task. Each test will get a second score on mazes, parts and starting positions the robot has never seen. The gap between the two scores shows how well its skills transfer. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/leaderboard.md#a-second-score-on-new-setups">Read the rules</a></p>
   </section>

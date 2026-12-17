@@ -97,6 +97,17 @@ The board shows the level beside each score. Every entry starts as Reported. Add
 - **An entry names its robot and its training.** It says whether the robot trained on the same plate.
 - **New plates test new skill.** From time to time, a plate that nobody has seen joins the board on a fixed date.
 
+## A second score, on new setups
+
+Robots can memorize a task. MÖBIUS can change the task between tries, so each test will get two scores: one on setups the robot trained on, and
+one on setups it has never seen. The gap between them shows how well its skills transfer.
+
+- **The setup changes.** The parts arrive in a new order, and the table stops at a new angle. New [mazes](maze.md) and new parts join the test.
+- **MÖBIUS controls any moving target.** The robot has to see the motion with its own sensors. Letting the robot turn the table is a separate test.
+- **The new setups stay secret until the test,** and they change each round.
+
+Every test still runs on one tabletop. To show that a skill works elsewhere, a lab trains on MÖBIUS and then tests the robot somewhere else.
+
 ## How someone enters
 
 1. Choose a test on MÖBIUS, and press start.

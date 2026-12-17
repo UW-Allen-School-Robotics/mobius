@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2fb01cfa">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html" aria-current="true">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="mini.html">Mini</a><a href="core.html">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html" aria-current="true">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
@@ -26,8 +26,7 @@
       
     </header>
       <h2 class="subhead">The trapped maze</h2>
-      <p>A peg with a groove goes in through a hole of its own shape, and the maze holds it by the groove. The robot slides it to the hole where it falls through. When
-        the robot can't reach any farther, the turntable turns with the peg still inside. A script generates new mazes, for one shape or for up to three that cross.
+      <p>The robot pushes a grooved peg into the maze and slides it to the exit. When it can't reach any farther, the turntable turns with the peg still inside. A script generates new mazes for up to three crossing shapes.
         The files are in the catalog, for <a href="catalog.html#plate-trapped-maze-deck">one shape</a> and for
         <a href="catalog.html#plate-trapped-maze-shapes-deck">three</a>.</p>
       <div class="films">
@@ -35,7 +34,7 @@
         <figure class="film"><video muted loop playsinline preload="none" width="960" height="720" poster="films/trapped-maze-cross.webp?v=0a877613" data-src="films/trapped-maze-cross.mp4?v=fae468c7" aria-label="An animation of the trapped maze with three shapes. A round, a hexagon and a rectangle peg each follow their own way, and the ways cross."></video><figcaption><b>Three shapes.</b> Each peg has its own way through, and the ways cross.</figcaption></figure>
       </div>
       <h2 class="subhead" id="moving">Plates that move</h2>
-      <p>A motor or a small arm on the plate moves the goal, so the robot has to chase it. The speed and the path set how hard it is.</p>
+      <p>A motor or small arm moves the goal, so the robot has to chase it. Change the speed or path to make it harder.</p>
       <div class="films">
         <figure class="film"><video muted loop playsinline preload="none" width="960" height="720" poster="films/runaway-button.webp?v=c8aa34d9" data-src="films/runaway-button.mp4?v=4853a850" aria-label="An animation of a red button that slides in and out on a plate while the turntable swings it sideways. A hand chases it and presses it twice, and it turns green each time."></video><figcaption><b>The runaway button.</b> A lead screw moves it in and out, and the turntable moves it sideways. The button reports each hit.</figcaption></figure>
         <figure class="film"><video muted loop playsinline preload="none" width="960" height="720" poster="films/moving-hole.webp?v=32e817cc" data-src="films/moving-hole.mp4?v=aabb5544" aria-label="An animation of a hole that slides from one end of a plate to the other. A hand with a peg follows it and drops the peg through."></video><figcaption><b>The moving hole.</b> It slides along 76 mm. The part drops through and rides the belts back.</figcaption></figure>
@@ -63,7 +62,7 @@
   </footer>
 </main>
 
-<script src="catalog.js?v=8941e046"></script>
+<script src="catalog.js?v=f40904af"></script>
 <script src="js/common.js?v=ffb7be01"></script>
 <script src="js/sketches.js?v=d9bb3944"></script>
 <script src="js/clips.js?v=566502e1"></script>

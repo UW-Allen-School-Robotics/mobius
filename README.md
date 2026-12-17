@@ -9,7 +9,7 @@ robot, and run our tasks or yours.
 - **Scores every trial.** A light beam, an NFC tag and a camera check the result.
 - **Compares across labs.** Each test has a code, so two labs can run exactly the same one.
 - **Novel tasks with adaptable difficulty.** The belts, the turntable and motorized plates change the task during a run.
-- **Runs tabletop experiments, policies and benchmarks.** [Report cards](docs/report-cards.md) say how much MÖBIUS would help with published benchmarks.
+- **Runs tabletop experiments, policies and benchmarks.** [Report cards](docs/report-cards.md) grade how much MÖBIUS would help with published benchmarks.
 - **Works with any robot.** Bring an arm, a mobile robot or a humanoid, and your own policy.
 - **Grows with your tasks.** The hardware is open. Print a plate, or design your own.
 
@@ -99,5 +99,5 @@ on their own. [docs/sim-mini.md](docs/sim-mini.md) has a whole scene: MÖBIUS Mi
 | The YAM arm's model | MIT, © I2RT Robotics, from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). Its [licence](src/mobius_sim/menagerie/i2rt_yam/LICENSE) is beside it. |
 | CAD files, catalog, documents and pictures | CC BY 4.0, in [LICENSE-DESIGN](LICENSE-DESIGN). An entry that builds on someone else's design can carry its own licence, and its card shows it. The SwapBot dock is CC BY-NC-SA 4.0, like SwapBot itself. |
 
-[AUTHORS](AUTHORS) lists the MÖBIUS Authors, and [CITATION.cff](CITATION.cff) says how to cite the project. We develop MÖBIUS at the University of
+See [AUTHORS](AUTHORS) for the MÖBIUS Authors and [CITATION.cff](CITATION.cff) to cite the project. We develop MÖBIUS at the University of
 Washington's Paul G. Allen School of Computer Science & Engineering.

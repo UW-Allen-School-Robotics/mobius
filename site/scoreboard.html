@@ -9,26 +9,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2fb01cfa">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html" aria-current="page">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="mini.html">Mini</a><a href="core.html">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html" aria-current="page">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
   <section class="panel" id="scores" aria-labelledby="sc-h">
     <header class="sechead">
       <h1 id="sc-h">Scoreboard</h1>
-      <p class="muted">Each test has its own table and its own code. Two scores share a table only when the tasks, the objects and every
-        condition match. The robot and its cameras can differ.</p>
+      <p class="muted">Each test has its own table and code. Scores are compared only when the tasks, objects and conditions match. Robots and cameras can differ.</p>
     </header>
     <div class="chips" role="group" aria-label="Which runs to show" id="score-kind"></div>
     <div class="boards" id="boards"></div>
     <p class="fine">MÖBIUS computes every score from the run's log. Progress is the average share of
       a task's steps that the robot completes. The range under each success rate is a 95% confidence interval. Robots share a place when their
       intervals overlap.</p>
+    <h2 class="subhead" id="new-setups">Coming next: a score on new setups</h2>
+    <p class="muted">Robots can memorize a task. Each test will get a second score on mazes, parts and starting positions the robot has never seen. The gap between the two scores shows how well its skills transfer. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/leaderboard.md#a-second-score-on-new-setups">Read the rules</a></p>
   </section>
 
   <footer class="foot muted">
@@ -37,7 +38,7 @@
   </footer>
 </main>
 
-<script src="catalog.js?v=8941e046"></script>
+<script src="catalog.js?v=f40904af"></script>
 <script src="js/common.js?v=ffb7be01"></script>
 <script src="js/scoreboard.js?v=056cda02"></script>
 </body>
