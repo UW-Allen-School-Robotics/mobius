@@ -30,6 +30,9 @@ RULES = [
         ("It says nothing. Cut it, or give the fact.", [r"\bnearly every\b", r"\bthese are the only\b"]),
     ("It names somebody who means nothing to a visitor.", [r"\bthe owner\b"]),
     ("Split it into two sentences.", [r";(?=\s)"]),
+    ("It explains a label, or tells it backwards. Say the fact itself, as you would to a friend, or let the label stand alone.", [
+        r"\b(?:mark|marks|label|labels|badge|badges|tag|color|colour)s? (?:on|beside|next to) (?:each|every) \w+ (?:says?|tells?|shows?)\b", r"\bsays (?:which|how to|what)\b", r"\b(?:join|joins) this (?:page|list)\b", r"\bby itself is the\b|\bis the \w+(?: of \w+)? by itself\b",
+    ]),
 ]
 
 
@@ -73,7 +76,7 @@ def test_the_rest_never_undermines_the_work(path):
 
 @pytest.mark.parametrize("line", ["One letter says how much MÖBIUS helps. It doesn't grade their work.", "It doesn't grade the work itself.", "We don't mark a task down for its height.",
                                   "This isn't a judgement of the authors.", "build.py works out every score, and nobody types one in.", "Nobody has built one yet.", "The controller's software doesn't exist yet.",
-                                  "We are designing the first unit, and the films are animations.", "We haven't measured that yet.", "Nearly every task we graded fits."])
+                                  "We are designing the first unit, and the films are animations.", "We haven't measured that yet.", "Nearly every task we graded fits.", "The mark on each part says which sizes use it.", "The files join this page when our first Mini runs."])
 def test_it_finds_a_line_to_cut(line):
     assert wrong(line)
 

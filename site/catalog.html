@@ -9,43 +9,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2fb01cfa">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html" aria-current="page">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="mini.html">Mini</a><a href="core.html">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html" aria-current="page">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
   <section class="panel" id="plates" aria-labelledby="pl-h">
     <header class="sechead">
       <h1 id="pl-h">Catalog</h1>
-      <p class="muted">Pick the pieces of your experiment. Download them, print them and fit them.</p>
+      <p class="muted">Choose, download and print the parts for your experiment.</p>
       <p class="muted">Nothing here for you? <a href="add.html">Add your own plate</a>.</p>
     </header>
     <div class="catbar"><div class="chips" role="group" aria-label="Which part of the catalog to show" id="kinds"></div><button class="chip pause-all" type="button"></button></div>
     <div class="shelf" data-shelf="plates">
-      <p class="muted">A plate fits on the turntable, and your robot works on it. Every plate here passed the same fit check.</p>
+      <p class="muted">Plates hold the tasks and mount on the turntable. All of these passed the same fit check.</p>
       <div class="cards" id="plate-cards"></div>
       <div id="wanted-part"><h3 class="subhead">Plates we would like to see</h3>
-      <p class="muted">We have sketched these tasks. Design the plate for one, and it joins the catalog.</p>
+      <p class="muted">These are sketches. Design a plate for one, and we'll add it to the catalog.</p>
       <div class="wanted" id="wanted"></div></div>
     </div>
     <div class="shelf" data-shelf="inserts" hidden>
-      <p class="muted">Each insert adds a function to the optional tabletop, such as a parts kit, a screw bench or a reader that the robot can ask. It drops into a
-        cut-out. Every task also works without the tabletop. The tabletop is still a sketch, so wait before you print an insert. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
+      <p class="muted">Inserts drop into the Tabletop and add functions such as a parts kit, screw bench or tag reader. The Tabletop is still a sketch, so don't print these yet. <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/insert-standard.md" rel="noopener">The insert standard</a> has the sizes.</p>
       <img class="shot whole" src="img/table.webp" width="1600" height="900" loading="lazy" alt="MÖBIUS on a metal frame with a wooden top and a low clear fence. Two arms work over the turntable. A tag reader and a motor with a lever sit in cut-outs beside them.">
       <div class="cards" id="insert-cards"></div>
     </div>
     <div class="shelf" data-shelf="objects" hidden>
-      <p class="muted">An object rides the belts, and your robot picks it up. Several plates share the same ones, so you print them once.</p>
-      <p class="muted">Each object carries NFC tags inside it, so MÖBIUS knows which one went by. The orange ones are flat and measure 12 × 19 mm. The green ones are
-        glass capsules and measure 2 × 12 mm. The pockets for the tags come in the next version of these files.</p>
+      <p class="muted">Objects ride the belts for your robot to pick up. Many plates use the same ones, so you only print them once.</p>
+      <p class="muted">NFC tags inside each object identify it. Orange tags are flat, 12 × 19 mm. Green tags are glass capsules, 2 × 12 mm. The next version of these files will have pockets for them.</p>
       <div class="cards small" id="object-cards"></div>
     </div>
     <div class="shelf" data-shelf="tools" hidden>
-      <p class="muted">A tool helps the robot with a task. The robot puts it back when it has finished, so a tool never rides the belts.</p>
+      <p class="muted">Robots pick up these tools for a task and put them back afterward. Tools don't ride the belts.</p>
       <div class="cards" id="tool-cards"></div>
     </div>
   </section>
@@ -56,7 +54,7 @@
   </footer>
 </main>
 
-<script src="catalog.js?v=8941e046"></script>
+<script src="catalog.js?v=f40904af"></script>
 <script src="js/common.js?v=ffb7be01"></script>
 <script src="js/plates.js?v=55f3d165"></script>
 <script src="js/sketches.js?v=d9bb3944"></script>

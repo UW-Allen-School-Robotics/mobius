@@ -1,15 +1,28 @@
-# MÖBIUS Mini's own parts
+# MÖBIUS Mini's walls
 
-Mini keeps the belts of MÖBIUS and leaves out the turntable. These files are the parts that only Mini has. [The Mini page](https://uw-allen-school-robotics.github.io/mobius/mini.html) has the film and the whole parts list.
+Files for Mini's walls, cover and wall mounts. [The Mini page](https://uw-allen-school-robotics.github.io/mobius/mini.html) has the film and the full parts list.
 
-| File | How many | Material |
+| Cut from 3 mm sheet | How many | Size |
 |---|---|---|
-| `mini-fence-guide-left`, `mini-fence-guide-right` | 2 of each | 6 mm black cast acrylic. They stand beside the two belts that have side guides. |
-| `mini-fence-plain-left`, `mini-fence-plain-right` | 2 of each | 6 mm black cast acrylic. They stand beside the other two belts. |
-| `mini-wall` | 4 | 3 mm black cast acrylic. One stands beside the inner edge of each belt. |
-| `mini-cover-half` | 2 | 3 mm black cast acrylic. They cover the middle, round the camera post. |
-| `mini-pillar` | 8 | PETG, printed standing up. They hold the cover, with an M4 heat-set insert at each end. |
+| `mini-right-wall.dxf` | 4 | 318 × 147 mm |
+| `mini-inner-wall.dxf` | 4 | 383 × 165 mm. Use a sheet thinner than 3.3 mm. |
+| `mini-cover.dxf` | 2 | 377 × 188 mm.  |
 
-Cut the sheets from the DXF files, in millimetres. Every sheet fits a 400 × 300 mm laser bed. The pillar is an STL for printing and a STEP for your CAD software.
+| Print in PETG | How many | Notes |
+|---|---|---|
+| `mini-left-wall.stl` | 4 | Add a 5 mm brim. |
+| `mini-left-wall-bracket.stl` | 4 |  |
+| `mini-right-wall-rail.stl` | 4 | Add a 5 mm brim. |
+| `mini-wall-post.stl` | 4 | |
+| `mini-corner-guide.stl` | 4 | Turn support on. |
+| `mini-wall-peg.stl` | 16 |  |
+| `mini-thumb-knob.stl` | 24 | Press onto an M4 × 12 cap screw |
+| `mini-cover-support.stl` | 8 | Fit the frame's 14 mm holes |
 
-**The sheets stand 30 mm over the belt.** That height comes from a simulation of parts that a robot knocks across the belt. Blocks from 30 to 80 mm stayed in at every speed up to 1 m/s.
+Print with 3 walls and 25% infill. The files are already in print orientation. The sheets fit a 400 × 300 mm laser bed, and all ten fit on one 24 × 48 in sheet.
+
+**To take a wall off,** undo its two thumb screws, lift it 10 mm and pull it straight out.
+
+**The walls stand 30 mm above the belt.** In simulation, that kept 30 to 80 mm blocks on the belt when a robot knocked them at up to 1 m/s.
+
+Make and fit one side before you make the rest.

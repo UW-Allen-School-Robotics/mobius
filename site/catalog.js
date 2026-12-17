@@ -3063,8 +3063,7 @@ const CATALOG = {
     {
      "qty": 4,
      "name": "Belt sensor",
-     "detail": "M5Stack Unit OP180. It counts the slots of a small wheel under each belt.",
-     "link": "https://docs.m5stack.com/en/unit/Unit_OP180"
+     "detail": "Not chosen yet"
     }
    ]
   },
@@ -3097,7 +3096,7 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "Plywood sheet",
-     "detail": "18 mm, 4 × 8 ft. It makes the notched shelf, the wall between the legs and the optional tabletop."
+     "detail": "18 mm, 4 × 8 ft"
     },
     {
      "qty": 4,
@@ -3108,13 +3107,12 @@ const CATALOG = {
     {
      "qty": 4,
      "name": "Step-down caster",
-     "detail": "A foot on each lever lifts the table to roll.",
      "link": "https://rockler.com/rockler-workbench-caster-kit-4-pack"
     },
     {
      "qty": 4,
      "name": "goBILDA U-channel, 264 mm",
-     "detail": "1120 Series, 10 hole. These are the uprights that a robot's wing bolts to.",
+     "detail": "1120 Series, 10 hole, for the uprights",
      "link": "https://www.servocity.com/1120-series-u-channel-10-hole-264mm-length/"
     },
     {
@@ -3126,23 +3124,22 @@ const CATALOG = {
     {
      "qty": 8,
      "name": "goBILDA steel bracket",
-     "detail": "1142 Series. Two hold each upright to the shelf.",
+     "detail": "1142 Series",
      "link": "https://www.servocity.com/1142-series-steel-angle-pattern-bracket-1-1-/"
     },
     {
      "qty": 8,
      "name": "M8 threaded insert for wood",
-     "detail": "With an M8 × 16 bolt and a 25 mm washer for each bracket"
+     "detail": "With M8 × 16 bolts and 25 mm washers"
     },
     {
      "qty": 16,
      "name": "M10 nutsert",
-     "detail": "For a 14 mm hole"
+     "detail": "Fits a 14 mm hole"
     },
     {
      "qty": 6,
-     "name": "M8 × 140 bolt",
-     "detail": "They clamp the wall between the legs."
+     "name": "M8 × 140 bolt"
     }
    ]
   },
@@ -3158,13 +3155,12 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "goBILDA 5-turn servo",
-     "detail": "2000-0025-0502. It turns the deck.",
+     "detail": "2000-0025-0502. Turns the turntable",
      "link": "https://www.servocity.com/2000-series-5-turn-dual-mode-servo-25-2-torque/"
     },
     {
      "qty": 1,
      "name": "goBILDA compact ServoBlock",
-     "detail": "It holds the servo.",
      "link": "https://www.servocity.com/compact-servoblock-27mm-width-for-standard-size-h25t-spline-servo-hub-shaft/"
     },
     {
@@ -3176,13 +3172,12 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "FEETECH FS90 servo",
-     "detail": "It unlocks the deck.",
+     "detail": "Locks the turntable",
      "link": "https://www.pololu.com/product/2818"
     },
     {
      "qty": 4,
-     "name": "M5 × 10 thumbscrew",
-     "detail": "One for each quadrant"
+     "name": "M5 × 10 thumbscrew"
     }
    ]
   },
@@ -3192,47 +3187,46 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "Arducam B0495 USB camera",
-     "detail": "Colour, with a global shutter. It films every run from above.",
+     "detail": "Color, global shutter",
      "link": "https://www.arducam.com/arducam-2-3mp-ar0234-color-global-shutter-usb-3-0-camera-module-with-enclosure.html"
     },
     {
      "qty": 1,
      "name": "goRAIL camera post, 912 mm",
-     "detail": "It stands still while the deck turns.",
+     "detail": "1109-0024-0912",
      "link": "https://www.servocity.com/gobilda-gorail/#gorail"
     },
     {
      "qty": 1,
-     "name": "USB 3 cable, right-angle USB-C to USB-A, 2 m",
-     "detail": "It runs from the camera down the post to the Raspberry Pi."
+     "name": "USB 3 cable, right-angle USB-C to USB-A, 2 m"
     },
     {
      "qty": 10,
      "name": "Light beam",
-     "detail": "Adafruit 2167. One after each belt, four in the front chute and one in each side chute.",
+     "detail": "Adafruit 2167",
      "link": "https://www.adafruit.com/product/2167"
     },
     {
      "qty": 3,
      "name": "M5Stack Unit NFC",
-     "detail": "It reads each object's tag.",
+     "detail": "Reads the tags",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/U216/29427558"
     },
     {
      "qty": 50,
      "name": "Flat NFC tag, 12 × 19 mm",
-     "detail": "NTAG213. Every object takes two.",
+     "detail": "NTAG213, two per object",
      "link": "https://shopnfc.com/en/nfc-stickers/32-12mm-micro-ntag213-stickers.html"
     },
     {
      "qty": 10,
      "name": "Glass capsule NFC tag, 2 × 12 mm",
-     "detail": "NTAG216. The tapped block takes one, and the short screw takes two."
+     "detail": "NTAG216"
     },
     {
      "qty": 1,
      "name": "Lever switch",
-     "detail": "Pololu 1402. It shows that the deck is locked.",
+     "detail": "Pololu 1402",
      "link": "https://www.pololu.com/product/1402"
     }
    ]
@@ -3243,43 +3237,43 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "M5Stack StamPLC",
-     "detail": "The controller. It runs the belts, the turntable and the sensors.",
+     "detail": "Main controller",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/K141/26459381"
     },
     {
      "qty": 1,
      "name": "M5Stack Unit 8Servos2-I2C",
-     "detail": "It drives the belts' controllers and the servos.",
+     "detail": "Drives the motor controllers and servos",
      "link": "https://docs.m5stack.com/en/unit/Unit_8Servos2-I2C"
     },
     {
      "qty": 1,
      "name": "M5Stack Unit PaHub v2.1",
-     "detail": "One port for each tag reader",
+     "detail": "Connects the tag readers",
      "link": "https://docs.m5stack.com/en/unit/Unit_PaHub_v2.1"
     },
     {
      "qty": 1,
      "name": "M5Stack Unit PbHub v1.1",
-     "detail": "It connects the belt sensors and the status light.",
+     "detail": "Connects the sensors and status light",
      "link": "https://docs.m5stack.com/en/unit/Unit_PbHub_v1.1"
     },
     {
      "qty": 13,
      "name": "Grove cable",
-     "detail": "M5Stack. Two of 0.2 m, three of 0.5 m, one of 1 m and seven of 2 m. Two of them are cut.",
+     "detail": "M5Stack: two 0.2 m, three 0.5 m, one 1 m, seven 2 m",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A034-E/16370064"
     },
     {
      "qty": 1,
      "name": "Status light",
-     "detail": "M5Stack Unit NeoHEX. It shows ready, moving and fault.",
+     "detail": "M5Stack Unit NeoHEX",
      "link": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A045-B/16679754"
     },
     {
      "qty": 1,
      "name": "Raspberry Pi 5",
-     "detail": "It runs the experiment and keeps the video.",
+     "detail": "Runs experiments and stores video",
      "link": "https://www.raspberrypi.com/products/raspberry-pi-5/"
     },
     {
@@ -3291,13 +3285,13 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "Emergency stop button",
-     "detail": "Latching, 22 mm hole, one closed and one open contact. It works with a 24 V relay.",
+     "detail": "Latching, 22 mm, one NC and one NO contact, with a 24 V relay",
      "link": "https://a.co/d/06LlECZF"
     },
     {
      "qty": 5,
      "name": "WAGO connector, ten levers",
-     "detail": "221-420, with a 221-549 carrier for each. They share out the power and the grounds.",
+     "detail": "221-420, with 221-549 mounting carriers",
      "link": "https://www.wago.com/us/wire-splicing-connectors/mounting-carrier-with-strain-relief/p/221-549"
     },
     {
@@ -3314,7 +3308,7 @@ const CATALOG = {
     {
      "qty": 1,
      "name": "24 V power supply",
-     "detail": "Sealed desktop supply of about 150 W"
+     "detail": "Desktop supply, about 150 W"
     }
    ]
   },
@@ -3323,18 +3317,13 @@ const CATALOG = {
    "parts": [
     {
      "qty": 8,
-     "name": "Conveyor stand",
-     "detail": "PETG. Each conveyor takes one low stand and one high stand."
+     "name": "Belt stand",
+     "detail": "PETG, four low and four high"
     },
     {
      "qty": 4,
-     "name": "Corner foot and scoop",
+     "name": "Corner base and scoop",
      "detail": "PETG, for a 256 mm print bed"
-    },
-    {
-     "qty": 4,
-     "name": "Belt sensor bracket and wheel",
-     "detail": "PETG"
     },
     {
      "qty": 1,

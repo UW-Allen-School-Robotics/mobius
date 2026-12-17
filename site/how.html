@@ -9,19 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2fb01cfa">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html" aria-current="page">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html" aria-current="page">How it works</a><a href="mini.html">Mini</a><a href="core.html">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
   <section class="panel" id="how" aria-labelledby="how-h">
     <header class="sechead"><h1 id="how-h">How it works</h1>
-      <p class="muted">The belts bring each part to your robot and take it away again. The turntable brings the next task.
-        A person sets it up, chooses the tasks and clears any jams. It works with any robot that can reach the belt and the turntable and can grasp the parts.</p></header>
+      <p class="muted">The belts bring parts to your robot and take them away. The turntable brings the next task. A person sets it up, picks the tasks and clears jams. Any robot that can reach and grasp the parts will work.</p></header>
     <div class="split loopsplit">
       <figure class="sketch">
         <svg id="sk-loop" viewBox="-345 -462 690 1110" role="img" aria-label="MÖBIUS from above. Parts ride four belts round a square. Two arms pick each part and put it through the turntable, and a chute returns it to the belts. Light beams, tag readers and a camera watch them."></svg>
@@ -62,18 +61,20 @@
         <li><img src="img/module-wing.svg" width="187" height="187" loading="lazy" alt="A cart with one robot arm on it, from above."><b>Wing</b><span>Your robot, on wheels. A Wing rolls up to either end of the Core.</span></li>
         <li><img src="img/module-tabletop.svg" width="187" height="187" loading="lazy" alt="A square sheet with a round opening."><b><a href="tabletop.html">Tabletop</a></b><span>A work surface over the belts, with the turntable in its middle.</span></li>
         <li><img src="img/module-insert.svg" width="187" height="187" loading="lazy" alt="Three small square units."><b><a href="catalog.html#inserts">Insert</a></b><span>A function that drops into the Tabletop, such as a tag reader or a tool holder.</span></li>
-        <li><img src="img/module-walls.svg" width="187" height="187" loading="lazy" alt="Three walls, from above."><b><a href="tabletop.html">Walls</a></b><span>A plain background, with a soft door that the turntable passes through.</span></li>
+        <li><img src="img/module-walls.svg" width="187" height="187" loading="lazy" alt="Three walls, from above."><b><a href="tabletop.html">Walls</a></b><span>A plain background with a soft door for the turntable.</span></li>
     </ul>
-    <div class="paths setups">
-      <article class="pathcard"><img src="img/module-basic.svg" width="374" height="202" loading="lazy" alt="The Core with one Wing beside it. The robot reaches the belts and the turntable."><h3>Basic MÖBIUS</h3><p>The Core, one Wing and your Plates. The robot picks straight from the belts.</p></article>
+    <h2 class="subhead" id="sizes">Start small and build up</h2>
+    <div class="paths setups three">
+      <article class="pathcard"><img src="img/module-mini.svg" width="187" height="187" loading="lazy" alt="Four belts in a square, with a camera post in the middle."><h3>MÖBIUS Mini</h3><p>Just the belts, for picking and sorting. Most of its parts are reused in the Core. <a href="mini.html">Build the Mini</a></p></article>
+      <article class="pathcard"><img src="img/module-basic.svg" width="374" height="202" loading="lazy" alt="The Core with one Wing beside it. The robot reaches the belts and the turntable."><h3>MÖBIUS Core</h3><p>The Core, one Wing and your Plates. The robot picks straight from the belts. <a href="core.html">See the Core</a></p></article>
       <article class="pathcard"><img src="img/module-full.svg" width="374" height="202" loading="lazy" alt="The Core under a Tabletop, with a Wing at each end, two Inserts and Walls."><h3>MÖBIUS Tabletop</h3><p>The Core, the Tabletop, a Wing at each end, Inserts and Walls. One robot works while the other resets the next scene. <a href="tabletop.html">See it go together</a></p></article>
     </div>
     <p><b>Either side can be in charge.</b> MÖBIUS can run the experiment and tell your robot what comes next. Or your robot's own program can run the belts and the turntable, as if they were part of the robot. <a href="experiment.html">See both</a></p>
     <div class="catbar"><h2 class="subhead" id="robots">Bring the robot you have</h2><button class="chip pause-all" type="button"></button></div>
-    <p class="muted">MÖBIUS works the same from both sides. Two robots can share it, or a robot that drives can pick on one side and do its task on the other.</p>
+    <p class="muted">Robots can work from either side. Two can share MÖBIUS, or one mobile robot can pick on one side and do its task on the other.</p>
     <div class="films">
-      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp?v=e19863d0" data-src="films/sides.mp4?v=d9d97230" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> The peg that one drops rides round to the other.</figcaption></figure>
-      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp?v=58a964eb" data-src="films/mobile.mp4?v=4e31cd0e" aria-label="An animation of one mobile robot. It picks a peg on side A, carries it through a doorway, finds the table again on side B and puts the peg in its hole. On the next trial the peg falls on the way, and MÖBIUS sends a message that it hasn't come back."></video><figcaption><b>One robot that drives between the sides.</b> It picks a part, drives through a door, localizes and does the task on the far side. If the part never comes back to the belts, MÖBIUS infers that the robot dropped it on the way and alerts you.</figcaption></figure>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/sides.webp?v=e19863d0" data-src="films/sides.mp4?v=d9d97230" aria-label="An animation of two mobile robots on opposite sides. Each picks a peg off the belt and puts it through the turntable."></video><figcaption><b>Two robots, one on each side.</b> A peg dropped by one rides around to the other.</figcaption></figure>
+      <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/mobile.webp?v=58a964eb" data-src="films/mobile.mp4?v=4e31cd0e" aria-label="An animation of one mobile robot. It picks a peg on side A, carries it through a doorway, finds the table again on side B and puts the peg in its hole. On the next trial the peg falls on the way, and MÖBIUS sends a message that it hasn't come back."></video><figcaption><b>One robot that drives between the sides.</b> It picks a part, drives through a door and does the task on the far side. If the part never reaches the belts, MÖBIUS alerts you that it was probably dropped.</figcaption></figure>
     </div>
     <p class="next">Want a surface to work on? <a href="tabletop.html">Make it a tabletop experiment</a></p>
   </section>
@@ -84,7 +85,7 @@
   </footer>
 </main>
 
-<script src="catalog.js?v=8941e046"></script>
+<script src="catalog.js?v=f40904af"></script>
 <script src="js/common.js?v=ffb7be01"></script>
 <script src="js/sketches.js?v=d9bb3944"></script>
 <script src="js/clips.js?v=566502e1"></script>

@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Written by build.py from pages/core.html. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core · MÖBIUS</title>
+<meta name="description" content="The belts, the turntable and the chutes that bring every part back, with its film and what it adds to Mini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="mini.html">Mini</a><a href="core.html" aria-current="page">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html">Tasks</a><a href="report-cards.html">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+</nav>
+
+<main class="page">
+  <section class="panel" id="core" aria-labelledby="core-h">
+    <header class="sechead">
+      <h1 id="core-h">MÖBIUS Core</h1>
+      <p class="muted">The Core adds a turntable to the belts. It brings tasks to your robot, and chutes return every part to the belts.</p>
+    </header>
+    <nav class="grow" aria-label="The three sizes of MÖBIUS">
+      <a href="mini.html"><img src="img/module-mini.svg" width="187" height="187" alt=""><span><b>Mini</b><small>Just the belts</small></span></a>
+      <a href="core.html" aria-current="page"><img src="img/module-core.svg" width="187" height="187" alt=""><span><b>Core</b><small>Adds a turntable and tasks</small></span></a>
+      <a href="tabletop.html"><img src="img/module-full.svg" width="187" height="101" alt=""><span><b>Tabletop</b><small>Adds a work surface and walls</small></span></a>
+    </nav>
+    <figure class="film"><video muted loop playsinline preload="none" width="1280" height="720" poster="films/basic.webp?v=82ff4b79" data-src="films/basic.mp4?v=df0c8bbe" aria-label="An animation of the Core with one pair of robot arms. Parts ride round four belts. An arm picks a part and puts it through a hole in the turntable, and the part slides down a chute to a belt again."></video><figcaption><b>The Core with one robot.</b> It picks parts from the belts and works on the turntable.</figcaption></figure>
+    <div class="paths">
+      <article class="pathcard"><h3>Automatic task changes</h3><p>The turntable holds up to four tasks and rotates the next one to your robot. <a href="tasks.html">See the tasks</a></p></article>
+      <article class="pathcard"><h3>Automatic scoring</h3><p>Light beams and tag readers log which part went through which hole, and when. <a href="how.html">See how it works</a></p></article>
+    </div>
+    <h2 class="subhead" id="from-mini">Upgrade from Mini</h2>
+    <p class="muted">You'll keep almost all of your Mini. Take the frame off its board once, because the chutes bolt on from below.</p>
+    <div class="tablewrap"><table class="spec">
+      <thead><tr><th></th><th>Parts</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Keep</th><td>Belts, stands, frame, corners, outer walls, belt sensors, camera, status light and control box</td></tr>
+        <tr><th scope="row">Remove</th><td>Inner walls and middle cover</td></tr>
+        <tr><th scope="row">Add</th><td>Turntable, Plates, chutes, light beams, tag readers, new inner walls and two clear screens</td></tr>
+      </tbody>
+    </table></div>
+    <h2 class="subhead">Build one</h2>
+    <div class="guides">
+      <a class="file" href="build.html"><b>Get the parts</b><small>The parts list and the 3D model</small></a>
+      <a class="file" href="wiring.html"><b>Make the cables</b><small>Wiring drawings for all 48 cables</small></a>
+      <a class="file" href="catalog.html"><b>Choose your Plates</b><small>With files to print</small></a>
+      <a class="file" href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/wing-standard.md" rel="noopener"><b>Bring your own robot</b><small>The wing standard, for a bench that docks to the belts</small></a>
+    </div>
+    <p class="next">Want a surface to work on? <a href="tabletop.html">Add the Tabletop</a></p>
+  </section>
+
+  <footer class="foot muted">
+    <span>MÖBIUS · Manipulation Open Benchmark for Infinite, Unattended Sorting</span>
+    <span>© 2026 The MÖBIUS Authors, at the University of Washington's Paul G. Allen School</span>
+  </footer>
+</main>
+
+<script src="catalog.js?v=f40904af"></script>
+<script src="js/common.js?v=ffb7be01"></script>
+<script src="js/clips.js?v=566502e1"></script>
+</body>
+</html>

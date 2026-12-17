@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=2fb01cfa">
+<link rel="stylesheet" href="site.css?v=fe3729ff">
 </head>
 <body>
 <nav class="topnav">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 32" aria-hidden="true"><path d="M30 16C22 4 6 2 6 16s16 12 24 0 24-14 24 0-16 12-24 0z" fill="none" stroke="#e8590c" stroke-width="7"/></svg>MÖBIUS</a>
-  <span class="navlinks"><a href="how.html">How it works</a><a href="tasks.html">Tasks</a><a href="tabletop.html">Tabletop</a><a href="report-cards.html" aria-current="page">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
+  <span class="navlinks"><a href="how.html">How it works</a><a href="mini.html">Mini</a><a href="core.html">Core</a><a href="tabletop.html">Tabletop</a><a href="tasks.html">Tasks</a><a href="report-cards.html" aria-current="page">Report cards</a><a href="experiment.html">Run an experiment</a><a href="scoreboard.html">Scoreboard</a><a href="catalog.html">Catalog</a><a href="build.html">Build it</a><a href="https://github.com/UW-Allen-School-Robotics/mobius" rel="noopener">GitHub</a></span>
 </nav>
 
 <main class="page">
@@ -23,16 +23,15 @@
       <h1 id="pub-h">Report cards</h1>
     </header>
     <dl class="gkey" id="grade-key"></dl>
-    <p class="muted">Each card takes the grade that at least half of its tasks earn.</p>
+    <p class="muted">A benchmark's grade is the best one that at least half of its tasks reach.</p>
     <div id="cards-list" class="rcards"></div>
     <h2 class="subhead">What would raise the most grades</h2>
     <div class="tablewrap" id="lifts"></div>
     <h2 class="subhead">Five ways a scene returns to its start</h2>
-    <p class="muted">They run from the cheapest to the dearest. The first three need only MÖBIUS. Self spends your robot's own time, and a confederate is another robot or a person.</p>
+    <p class="muted">From cheapest to most expensive. The first three need only MÖBIUS. Self uses your robot's own time. A confederate is another robot or a person.</p>
     <dl class="rways" id="reset-ways"></dl>
     <h2 class="subhead">What fits</h2>
-    <p class="muted">We may pack a task's
-      parts closer together than its authors did, and a policy trained on their layout may notice.</p>
+    <p class="muted">Some parts sit closer together than in the original task, which could affect a policy trained on the original layout.</p>
     <div class="tablewrap" id="limits"></div>
     <p class="next">Is yours missing? <a href="https://github.com/UW-Allen-School-Robotics/mobius/blob/main/docs/report-cards.md" rel="noopener">Grade it yourself</a>, and open a pull request with the card.</p>
   </section>
@@ -43,7 +42,7 @@
   </footer>
 </main>
 
-<script src="catalog.js?v=8941e046"></script>
+<script src="catalog.js?v=f40904af"></script>
 <script src="js/common.js?v=ffb7be01"></script>
 <script src="js/report-cards.js?v=302d14b3"></script>
 </body>
