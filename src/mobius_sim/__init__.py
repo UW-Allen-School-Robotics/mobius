@@ -8,11 +8,12 @@ import gymnasium as gym
 
 from .cell import SimCell
 from .env import AbcObservation, InsertionEnv, TwoArmEnv
+from .mini import mini_scene, mini_spec
 from .robots import Robot, yam
 from .scoring import OUTCOMES, Judge
 from .yam_cell import BottlesScene
 
-__all__ = ["AbcObservation", "BottlesScene", "InsertionEnv", "Judge", "OUTCOMES", "Robot", "SimCell", "TwoArmEnv", "yam"]
+__all__ = ["AbcObservation", "BottlesScene", "InsertionEnv", "Judge", "OUTCOMES", "Robot", "SimCell", "TwoArmEnv", "mini_scene", "mini_spec", "yam"]
 
 gym.register("mobius/fmb-insertion-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="fmb-quadrant"))
 gym.register("mobius/drop-through-v0", entry_point="mobius_sim.env:InsertionEnv", kwargs=dict(plate="shapes-quadrant"))

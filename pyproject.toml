@@ -4,8 +4,8 @@ version = "0.1.0"
 description = "MuJoCo models of the MÖBIUS benchmark's objects and task plates, and its tasks in simulation"
 readme = "docs/sim-assets.md"
 requires-python = ">=3.11"
-# MIT is the YAM's, from MuJoCo Menagerie
-license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-NC-SA-4.0 AND MIT"
+# From MuJoCo Menagerie: MIT is the YAM's, and the Franka's licence file holds a BSD notice beside Apache 2.0
+license = "Apache-2.0 AND BSD-3-Clause AND CC-BY-4.0 AND CC-BY-NC-SA-4.0 AND MIT"
 license-files = ["LICENSE-CODE", "LICENSE-DESIGN", "AUTHORS", "src/mobius_sim/menagerie/*/LICENSE"]
 authors = [{ name = "The MÖBIUS Authors" }]
 # asset_manager isn't on PyPI. The address is here, not under [tool.uv.sources], so that pip finds it too.

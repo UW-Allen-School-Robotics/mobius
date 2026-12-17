@@ -41,7 +41,7 @@ Then open http://localhost:8772.
 ## Try the simulation
 
 [docs/sim-env.md](docs/sim-env.md) shows how to run a policy on a task. [docs/sim-assets.md](docs/sim-assets.md) shows how to load the plates and the objects
-on their own.
+on their own. [docs/sim-mini.md](docs/sim-mini.md) has a whole scene: MÖBIUS Mini with moving belts and two Franka arms.
 
 ## What is here
 
