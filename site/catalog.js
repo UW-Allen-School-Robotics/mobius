@@ -5734,6 +5734,8 @@ const CATALOG = {
     "counted": "20 scenes from ABC's simulator. Jenga and the sorting toy are scenes with no published task, and the rest are tasks",
     "basis": "We compared each scene's objects and fixtures with what the machine can hold. tools/pack.py checked what fits the turntable, for the tasks whose sizes are in ABC's scene files. The mugs, plates, tower blocks and markers are typical sizes.",
     "says": "Most of its tasks move loose objects on a table. The ones with small parts gain the most, because the belts can bring small parts back.",
+    "ran": "ABC's own policy already works on MÖBIUS's flat top in simulation. It put every bottle in the bin in 36 of 40 trials, with no training on MÖBIUS.",
+    "also": "The policy trained on two more simulated tasks, sweeping up paper and hanging mugs. It can barely do them in either scene: 1 or 2 trials worked in each.",
     "group": [
      {
       "items": [
@@ -6041,7 +6043,10 @@ const CATALOG = {
       "trials": 40,
       "successes": 36,
       "date": "2026-12-15",
-      "note": "The same policy finishes 18 of 20 trials in ABC's own simulator."
+      "home_trials": 20,
+      "home_successes": 18,
+      "see": "experiments/abc-bottles",
+      "note": "Each trial had 2 or 3 bottles here, and 2 to 6 in ABC's scene."
      },
      {
       "item": "Turn a mug right side up",
@@ -6051,7 +6056,10 @@ const CATALOG = {
       "trials": 40,
       "successes": 20,
       "date": "2026-12-15",
-      "note": "ABC's own judge scored it. The same policy finishes 11 of 20 trials in ABC's own scene. The judge can pass a trial while a gripper still holds the last mug. After the gripper let go, 16 of the 20 still passed."
+      "home_trials": 20,
+      "home_successes": 11,
+      "see": "experiments/abc-other-tasks",
+      "note": "On MÖBIUS, 16 still count after the gripper lets go of the last mug."
      },
      {
       "item": "Load plates into a dish rack",
@@ -6061,7 +6069,10 @@ const CATALOG = {
       "trials": 40,
       "successes": 23,
       "date": "2026-12-15",
-      "note": "ABC's own judge scored it. The same policy finishes 13 of 20 trials in ABC's own scene. The judge passes a trial as soon as the gripper's fingers leave the last plate, before the plate settles. Two seconds after the arms were taken away, 17 of the 23 still passed."
+      "home_trials": 20,
+      "home_successes": 13,
+      "see": "experiments/abc-other-tasks",
+      "note": "On MÖBIUS, 17 still count two seconds after the arms are taken away."
      }
     ],
     "id": "abc",

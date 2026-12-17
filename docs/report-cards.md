@@ -119,6 +119,11 @@ trials = 20                                # count every trial, and include thos
 successes = 12
 date = "2026-12-15"
 note = "Anything a reader needs to know."  # optional
+home_trials = 20                           # optional: the same policy in the benchmark's own scene. The card then shows both side by side
+home_successes = 11
+see = "experiments/your-folder"            # optional: the folder here with the scripts and every trial
 ```
+
+A card can also say what already runs, in one or two sentences: `ran = "..."`, beside `says`.
 
 For a real robot, use `level = "tested"` and `run`, the name of the run's folder in `results/`.

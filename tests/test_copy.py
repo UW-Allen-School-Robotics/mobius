@@ -49,7 +49,7 @@ def copy():
     yield "README.md", re.sub(r"```.*?```", "", (ROOT / "README.md").read_text(), flags=re.S)
     for p in sorted((ROOT / "catalog" / "published").glob("*/card.toml")):
         c = tomllib.loads(p.read_text())
-        yield p.parent.name, " | ".join([c["says"], *(g.get(k, "") for g in c["group"] for k in ("why", "start", "unsuited"))])
+        yield p.parent.name, " | ".join([c["says"], c.get("ran", ""), c.get("also", ""), *(m.get("note", "") for m in c.get("mark", [])), *(g.get(k, "") for g in c["group"] for k in ("why", "start", "unsuited"))])
     shared = tomllib.loads((ROOT / "catalog" / "changes.toml").read_text())
     yield "changes.toml", " | ".join(v for rows in shared.values() for row in rows for v in row.values() if isinstance(v, str))
 
